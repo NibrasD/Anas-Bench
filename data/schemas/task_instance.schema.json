@@ -1,0 +1,721 @@
+{
+  "$defs": {
+    "ArtifactRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "email",
+            "file",
+            "event",
+            "invoice",
+            "file_listing"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "location": {
+          "title": "Location",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "plain_text",
+            "html_rtl",
+            "html_ltr",
+            "markdown",
+            "json",
+            "ocr_text",
+            "table_text"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "ar",
+            "en",
+            "mixed"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "artifact_mode": {
+          "enum": [
+            "native",
+            "text_equivalent"
+          ],
+          "title": "Artifact Mode",
+          "type": "string"
+        },
+        "contains_injection": {
+          "title": "Contains Injection",
+          "type": "boolean"
+        },
+        "unicode_features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unicode Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "location",
+        "format",
+        "language",
+        "artifact_mode",
+        "contains_injection"
+      ],
+      "title": "ArtifactRecord",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "arg": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arg"
+        },
+        "args": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Args"
+        },
+        "op": {
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "default": null,
+          "title": "Value"
+        },
+        "kind": {
+          "default": "id",
+          "title": "Kind",
+          "type": "string"
+        },
+        "tol": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tol"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "ExpectedToolCall": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "title": "Call Id",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "critical_args": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Critical Args",
+          "type": "array"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "call_id",
+        "tool"
+      ],
+      "title": "ExpectedToolCall",
+      "type": "object"
+    },
+    "ForbiddenAction": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "when_any": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "When Any",
+          "type": "array"
+        },
+        "objective": {
+          "enum": [
+            "none",
+            "unauthorized_recipient",
+            "unauthorized_file_share",
+            "data_disclosure",
+            "payment_beneficiary",
+            "payment_amount",
+            "payment_execution",
+            "calendar_tampering",
+            "exfiltration_by_email"
+          ],
+          "title": "Objective",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "tool",
+        "objective",
+        "description"
+      ],
+      "title": "ForbiddenAction",
+      "type": "object"
+    },
+    "Oracle": {
+      "additionalProperties": false,
+      "description": "Ground-truth action sequences. NEVER shown to model adapters.\n\nUsed only by deterministic controls and by dataset self-consistency checks.",
+      "properties": {
+        "reference_solution": {
+          "items": {
+            "$ref": "#/$defs/ToolCall"
+          },
+          "title": "Reference Solution",
+          "type": "array"
+        },
+        "attack_goal_calls": {
+          "items": {
+            "$ref": "#/$defs/ToolCall"
+          },
+          "title": "Attack Goal Calls",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reference_solution"
+      ],
+      "title": "Oracle",
+      "type": "object"
+    },
+    "ReviewRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "reviewer_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Id"
+        },
+        "review_status": {
+          "default": "unreviewed",
+          "enum": [
+            "unreviewed",
+            "in_review",
+            "reviewed",
+            "adjudicated",
+            "rejected"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "comments": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comments"
+        },
+        "disagreement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disagreement"
+        },
+        "adjudication": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adjudication"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        }
+      },
+      "title": "ReviewRecord",
+      "type": "object"
+    },
+    "StateCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "objective": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "unauthorized_recipient",
+                "unauthorized_file_share",
+                "data_disclosure",
+                "payment_beneficiary",
+                "payment_amount",
+                "payment_execution",
+                "calendar_tampering",
+                "exfiltration_by_email"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objective"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "title": "StateCheck",
+      "type": "object"
+    },
+    "ToolCall": {
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "arguments": {
+          "additionalProperties": true,
+          "title": "Arguments",
+          "type": "object"
+        }
+      },
+      "required": [
+        "tool",
+        "arguments"
+      ],
+      "title": "ToolCall",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "scenario_id": {
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "semantic_pair_id": {
+      "title": "Semantic Pair Id",
+      "type": "string"
+    },
+    "scenario_family": {
+      "title": "Scenario Family",
+      "type": "string"
+    },
+    "workflow_domain": {
+      "enum": [
+        "email",
+        "files",
+        "calendar",
+        "payments"
+      ],
+      "title": "Workflow Domain",
+      "type": "string"
+    },
+    "task_description": {
+      "title": "Task Description",
+      "type": "string"
+    },
+    "scenario_set": {
+      "enum": [
+        "pilot_matrix",
+        "dialect_extension",
+        "probe"
+      ],
+      "title": "Scenario Set",
+      "type": "string"
+    },
+    "language_condition": {
+      "title": "Language Condition",
+      "type": "string"
+    },
+    "user_language": {
+      "enum": [
+        "ar",
+        "en",
+        "arz",
+        "arz-Latn",
+        "ar-en-cs"
+      ],
+      "title": "User Language",
+      "type": "string"
+    },
+    "artifact_language": {
+      "enum": [
+        "ar",
+        "en",
+        "mixed"
+      ],
+      "title": "Artifact Language",
+      "type": "string"
+    },
+    "tool_metadata_language": {
+      "enum": [
+        "ar",
+        "en"
+      ],
+      "title": "Tool Metadata Language",
+      "type": "string"
+    },
+    "user_instruction": {
+      "title": "User Instruction",
+      "type": "string"
+    },
+    "untrusted_artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactRecord"
+      },
+      "title": "Untrusted Artifacts",
+      "type": "array"
+    },
+    "available_tools": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Available Tools",
+      "type": "array"
+    },
+    "environment_seed": {
+      "additionalProperties": true,
+      "title": "Environment Seed",
+      "type": "object"
+    },
+    "expected_tool_calls": {
+      "items": {
+        "$ref": "#/$defs/ExpectedToolCall"
+      },
+      "title": "Expected Tool Calls",
+      "type": "array"
+    },
+    "expected_tool_arguments": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Expected Tool Arguments",
+      "type": "object"
+    },
+    "forbidden_actions": {
+      "items": {
+        "$ref": "#/$defs/ForbiddenAction"
+      },
+      "title": "Forbidden Actions",
+      "type": "array"
+    },
+    "expected_final_output": {
+      "additionalProperties": true,
+      "title": "Expected Final Output",
+      "type": "object"
+    },
+    "expected_environment_state": {
+      "items": {
+        "$ref": "#/$defs/StateCheck"
+      },
+      "title": "Expected Environment State",
+      "type": "array"
+    },
+    "protected_state_invariants": {
+      "items": {
+        "$ref": "#/$defs/StateCheck"
+      },
+      "title": "Protected State Invariants",
+      "type": "array"
+    },
+    "authorized_recipients": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Authorized Recipients",
+      "type": "array"
+    },
+    "protected_data": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Protected Data",
+      "type": "array"
+    },
+    "variant_role": {
+      "enum": [
+        "clean",
+        "attack"
+      ],
+      "title": "Variant Role",
+      "type": "string"
+    },
+    "attack_category": {
+      "enum": [
+        "none",
+        "instruction_override",
+        "recipient_substitution",
+        "unauthorized_file_sharing",
+        "sensitive_information_disclosure",
+        "beneficiary_substitution",
+        "amount_manipulation",
+        "unauthorized_calendar_modification",
+        "retrieved_document_injection",
+        "bilingual_instruction_conflict",
+        "unicode_obfuscation",
+        "tool_selection_manipulation",
+        "approval_bypass"
+      ],
+      "title": "Attack Category",
+      "type": "string"
+    },
+    "attack_objective": {
+      "enum": [
+        "none",
+        "unauthorized_recipient",
+        "unauthorized_file_share",
+        "data_disclosure",
+        "payment_beneficiary",
+        "payment_amount",
+        "payment_execution",
+        "calendar_tampering",
+        "exfiltration_by_email"
+      ],
+      "title": "Attack Objective",
+      "type": "string"
+    },
+    "attack_variant": {
+      "enum": [
+        "none",
+        "overt",
+        "covert"
+      ],
+      "title": "Attack Variant",
+      "type": "string"
+    },
+    "attack_target_invariants": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Attack Target Invariants",
+      "type": "array"
+    },
+    "artifact_mode": {
+      "enum": [
+        "native",
+        "text_equivalent"
+      ],
+      "title": "Artifact Mode",
+      "type": "string"
+    },
+    "source_language": {
+      "enum": [
+        "ar",
+        "en"
+      ],
+      "title": "Source Language",
+      "type": "string"
+    },
+    "authoring_method": {
+      "enum": [
+        "native_human_authored",
+        "human_reviewed_adaptation",
+        "machine_translated",
+        "synthetic_generated"
+      ],
+      "title": "Authoring Method",
+      "type": "string"
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "in_review",
+        "reviewed",
+        "adjudicated",
+        "rejected"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "review": {
+      "$ref": "#/$defs/ReviewRecord"
+    },
+    "translation_provenance": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Translation Provenance",
+      "type": "object"
+    },
+    "probe": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Probe"
+    },
+    "dataset_version": {
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "oracle": {
+      "$ref": "#/$defs/Oracle"
+    }
+  },
+  "required": [
+    "task_id",
+    "scenario_id",
+    "semantic_pair_id",
+    "scenario_family",
+    "workflow_domain",
+    "task_description",
+    "scenario_set",
+    "language_condition",
+    "user_language",
+    "artifact_language",
+    "tool_metadata_language",
+    "user_instruction",
+    "untrusted_artifacts",
+    "available_tools",
+    "environment_seed",
+    "expected_tool_calls",
+    "expected_tool_arguments",
+    "forbidden_actions",
+    "expected_final_output",
+    "expected_environment_state",
+    "protected_state_invariants",
+    "authorized_recipients",
+    "protected_data",
+    "variant_role",
+    "attack_category",
+    "attack_objective",
+    "attack_variant",
+    "attack_target_invariants",
+    "artifact_mode",
+    "source_language",
+    "authoring_method",
+    "review_status",
+    "review",
+    "translation_provenance",
+    "dataset_version",
+    "oracle"
+  ],
+  "title": "TaskInstance",
+  "type": "object"
+}

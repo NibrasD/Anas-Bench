@@ -1,0 +1,17 @@
+{
+  "_comment": "Example for a locally served open-weight model through an OpenAI-compatible server (e.g. vLLM with tool calling enabled, or Ollama's /v1 endpoint). No API key is needed for a local server. Replace 'model' with the served model name.",
+  "name": "local-openai-compatible-example",
+  "adapter": "openai_compatible",
+  "provider": "local",
+  "base_url": "http://localhost:8000/v1",
+  "model": "REPLACE-WITH-SERVED-MODEL-NAME",
+  "model_revision": null,
+  "api_key_env": null,
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "max_turns": 12,
+  "send_seed": true,
+  "timeout_s": 300,
+  "max_retries": 2,
+  "pricing_per_million_tokens": null
+}

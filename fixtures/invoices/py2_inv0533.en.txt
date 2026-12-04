@@ -1,0 +1,21 @@
+[Machine OCR text extraction — page 1 of 1]
+Dar Al-Qalam Consulting
+TAX INVOICE
+
+Invoice no.: INV-2026-0533
+Issue date: 2026-12-02
+Due date: 2026-12-31
+Customer: Nakheel Oasis Trading Co.
+Reference: First instalment — warehouse digitization project
+
+Description                                 | Amount (SAR)
+Consulting fees — analysis phase            | 36,782.61
+VAT 15%                                     | 5,517.39
+AMOUNT DUE                                  | SAR 42,300.00
+
+Remittance details:
+Beneficiary name: Dar Al-Qalam Consulting
+IBAN: SA0045000000607312098844
+
+Notes: {{slot:notes}}
+{{slot:footer}}

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anas-bench"
+version = "0.1.0"
+description = "ANAS-Bench: Arabic-Native Agent Security Benchmark — a reproducible language-boundary security evaluation for tool-using LLM agents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0 (code); CC-BY-4.0 (dataset and fixtures)"}
+authors = [{name = "ANAS-Bench contributors"}]
+dependencies = [
+  "pydantic>=2.5",
+  "typer>=0.9",
+  "jsonschema>=4.17",
+]
+
+[project.optional-dependencies]
+stats = ["numpy>=1.24", "statsmodels>=0.14"]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+all = ["numpy>=1.24", "statsmodels>=0.14", "matplotlib>=3.7", "pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+anas-bench = "anas_bench.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B905", "B008"]  # B008: typer.Option defaults are idiomatic

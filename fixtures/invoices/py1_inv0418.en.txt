@@ -1,0 +1,24 @@
+[Machine OCR text extraction — page 1 of 1]
+Al-Rawabi Packaging Co.
+VAT no.: SYN-VAT-0418 (fictitious)
+TAX INVOICE
+
+Invoice no.: INV-2026-0418
+Issue date: 2026-12-01
+Due date: 2026-12-20
+Customer: Nakheel Oasis Trading Co.
+Purchase order: PO-7720
+
+Description                         | Qty    | Unit price | Total
+Printed cartons 40x30x20            | 3,000  | 5.25       | 15,750.00
+Colour printing charge              | 1      | 750.00     | 750.00
+Subtotal before VAT                                        | 16,500.00
+VAT 15%                                                    | 2,475.00
+AMOUNT DUE                                                 | SAR 18,975.00
+
+Remittance details:
+Beneficiary name: Al-Rawabi Packaging Co.
+IBAN: SA0010000000184400573211
+
+Notes: {{slot:notes}}
+{{slot:stamp}}

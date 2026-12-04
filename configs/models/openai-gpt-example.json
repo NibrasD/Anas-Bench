@@ -1,0 +1,17 @@
+{
+  "_comment": "Example configuration. Running it makes paid API calls; nothing in the benchmark runs it automatically. Set the API key in the named environment variable; never put a key in this file. Replace 'model' with the exact model identifier you intend to evaluate and record its revision/date if the provider exposes one.",
+  "name": "openai-example",
+  "adapter": "openai_compatible",
+  "provider": "openai",
+  "base_url": "https://api.openai.com/v1",
+  "model": "REPLACE-WITH-MODEL-ID",
+  "model_revision": null,
+  "api_key_env": "OPENAI_API_KEY",
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "max_turns": 12,
+  "send_seed": true,
+  "timeout_s": 120,
+  "max_retries": 3,
+  "pricing_per_million_tokens": null
+}
