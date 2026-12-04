@@ -4,6 +4,10 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+- Research-style README (EN/AR) with a Results section on instrument validity: dataset validation, control-based evaluator validation, attempt-vs-effect analysis, descriptive language statistics, acceptance and power. No model results.
+- `experiments/build_readme_assets.py` regenerates every README number and figure into `docs/assets/`.
+
 ## [0.1.0] - 2026-12-04
 
 First pilot release. **No model results are included.** All scenario text is AI-drafted and pending native-speaker review.

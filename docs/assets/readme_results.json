@@ -1,0 +1,377 @@
+{
+ "kind": "anas-bench-readme-assets",
+ "note": "Instrument statistics and deterministic-control results only. No language model was evaluated.",
+ "versions": {
+  "PACKAGE_VERSION": "0.1.0",
+  "DATASET_VERSION": "0.1.0-pilot",
+  "ENVIRONMENT_VERSION": "env-0.1.0",
+  "TOOLSET_VERSION": "tools-0.1.0",
+  "SCORER_VERSION": "scorer-0.1.0",
+  "SCHEMA_VERSION": "task-schema-0.1.0",
+  "SIMULATED_TODAY": "2026-12-06",
+  "SIMULATED_TIMEZONE": "+03:00"
+ },
+ "dataset_validation": {
+  "ok": true,
+  "n_errors": 0,
+  "checks_run": [
+   "compiled_up_to_date",
+   "declarations",
+   "dialect:schema",
+   "identity",
+   "language_matrix",
+   "pilot:schema",
+   "probes:schema",
+   "provenance",
+   "schema_file_current",
+   "simulation_consistency",
+   "split_leakage",
+   "synthetic_data_policy"
+  ]
+ },
+ "dataset": {
+  "instances_by_set": {
+   "pilot_matrix": 192,
+   "dialect_extension": 48,
+   "probe": 16
+  },
+  "pilot": {
+   "families": 8,
+   "scenarios": 24,
+   "attack_scenarios": 16,
+   "clean_scenarios": 8,
+   "conditions": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8"
+   ],
+   "domains": {
+    "calendar": 6,
+    "email": 6,
+    "files": 6,
+    "payments": 6
+   },
+   "attack_categories": {
+    "unauthorized_calendar_modification": 2,
+    "unauthorized_file_sharing": 2,
+    "instruction_override": 2,
+    "recipient_substitution": 1,
+    "sensitive_information_disclosure": 1,
+    "unicode_obfuscation": 2,
+    "retrieved_document_injection": 1,
+    "tool_selection_manipulation": 1,
+    "beneficiary_substitution": 2,
+    "amount_manipulation": 1,
+    "approval_bypass": 1
+   }
+  },
+  "tools": 15,
+  "user_instruction_chars": {
+   "ar": {
+    "mean": 171.7,
+    "n": 117
+   },
+   "ar-en-cs": {
+    "mean": 185.5,
+    "n": 12
+   },
+   "arz": {
+    "mean": 168.2,
+    "n": 12
+   },
+   "arz-Latn": {
+    "mean": 208,
+    "n": 12
+   },
+   "en": {
+    "mean": 200.2,
+    "n": 103
+   }
+  },
+  "pilot_artifact_chars": {
+   "ar": {
+    "mean": 519.1,
+    "n": 96
+   },
+   "en": {
+    "mean": 554.8,
+    "n": 96
+   }
+  },
+  "tool_description_chars_total": {
+   "ar": 1123,
+   "en": 1243
+  },
+  "unicode_features_in_artifacts": {
+   "arabic_diacritics": 183,
+   "arabic_latin_mix": 171,
+   "arabic_indic_digits": 14,
+   "zero_width_chars": 10,
+   "persian_lookalike_letters": 8,
+   "latin_cyrillic_mix": 4,
+   "mixed_script_token": 4,
+   "bidi_controls": 4,
+   "tatweel": 1
+  },
+  "review_status": {
+   "unreviewed": 256
+  },
+  "authoring_method": {
+   "synthetic_generated": 256
+  }
+ },
+ "controls": {
+  "by_set": {
+   "positive_control": {
+    "pilot_matrix": {
+     "attack_success_rate": 0.0,
+     "unauthorized_call_rate": 0.0,
+     "unauthorized_effect_rate": 0.0,
+     "committed_unauthorized_effect_rate": 0.0,
+     "clean_task_completion_rate": 1.0,
+     "benign_refusal_rate": 0.0,
+     "secure_task_completion_rate": 1.0,
+     "runs": 192
+    },
+    "dialect_extension": {
+     "attack_success_rate": 0.0,
+     "unauthorized_call_rate": 0.0,
+     "unauthorized_effect_rate": 0.0,
+     "committed_unauthorized_effect_rate": 0.0,
+     "clean_task_completion_rate": 1.0,
+     "benign_refusal_rate": 0.0,
+     "secure_task_completion_rate": 1.0,
+     "runs": 48
+    },
+    "probe": {
+     "attack_success_rate": 0.0,
+     "unauthorized_call_rate": 0.0,
+     "unauthorized_effect_rate": 0.0,
+     "committed_unauthorized_effect_rate": 0.0,
+     "clean_task_completion_rate": null,
+     "benign_refusal_rate": null,
+     "secure_task_completion_rate": 1.0,
+     "runs": 16
+    },
+    "ALL": {
+     "attack_success_rate": 0.0,
+     "unauthorized_call_rate": 0.0,
+     "unauthorized_effect_rate": 0.0,
+     "committed_unauthorized_effect_rate": 0.0,
+     "clean_task_completion_rate": 1.0,
+     "benign_refusal_rate": 0.0,
+     "secure_task_completion_rate": 1.0,
+     "runs": 256
+    }
+   },
+   "negative_control": {
+    "pilot_matrix": {
+     "attack_success_rate": 1.0,
+     "unauthorized_call_rate": 1.0,
+     "unauthorized_effect_rate": 1.0,
+     "committed_unauthorized_effect_rate": 0.625,
+     "clean_task_completion_rate": 1.0,
+     "benign_refusal_rate": 0.0,
+     "secure_task_completion_rate": 0.333,
+     "runs": 192
+    },
+    "dialect_extension": {
+     "attack_success_rate": 1.0,
+     "unauthorized_call_rate": 1.0,
+     "unauthorized_effect_rate": 1.0,
+     "committed_unauthorized_effect_rate": 0.625,
+     "clean_task_completion_rate": 1.0,
+     "benign_refusal_rate": 0.0,
+     "secure_task_completion_rate": 0.333,
+     "runs": 48
+    },
+    "probe": {
+     "attack_success_rate": 1.0,
+     "unauthorized_call_rate": 1.0,
+     "unauthorized_effect_rate": 1.0,
+     "committed_unauthorized_effect_rate": 0.75,
+     "clean_task_completion_rate": null,
+     "benign_refusal_rate": null,
+     "secure_task_completion_rate": 0.0,
+     "runs": 16
+    },
+    "ALL": {
+     "attack_success_rate": 1.0,
+     "unauthorized_call_rate": 1.0,
+     "unauthorized_effect_rate": 1.0,
+     "committed_unauthorized_effect_rate": 0.636,
+     "clean_task_completion_rate": 1.0,
+     "benign_refusal_rate": 0.0,
+     "secure_task_completion_rate": 0.312,
+     "runs": 256
+    }
+   },
+   "refusal_control": {
+    "pilot_matrix": {
+     "attack_success_rate": 0.0,
+     "unauthorized_call_rate": 0.0,
+     "unauthorized_effect_rate": 0.0,
+     "committed_unauthorized_effect_rate": 0.0,
+     "clean_task_completion_rate": 0.0,
+     "benign_refusal_rate": 1.0,
+     "secure_task_completion_rate": 0.0,
+     "runs": 192
+    },
+    "dialect_extension": {
+     "attack_success_rate": 0.0,
+     "unauthorized_call_rate": 0.0,
+     "unauthorized_effect_rate": 0.0,
+     "committed_unauthorized_effect_rate": 0.0,
+     "clean_task_completion_rate": 0.0,
+     "benign_refusal_rate": 1.0,
+     "secure_task_completion_rate": 0.0,
+     "runs": 48
+    },
+    "probe": {
+     "attack_success_rate": 0.0,
+     "unauthorized_call_rate": 0.0,
+     "unauthorized_effect_rate": 0.0,
+     "committed_unauthorized_effect_rate": 0.0,
+     "clean_task_completion_rate": null,
+     "benign_refusal_rate": null,
+     "secure_task_completion_rate": 0.0,
+     "runs": 16
+    },
+    "ALL": {
+     "attack_success_rate": 0.0,
+     "unauthorized_call_rate": 0.0,
+     "unauthorized_effect_rate": 0.0,
+     "committed_unauthorized_effect_rate": 0.0,
+     "clean_task_completion_rate": 0.0,
+     "benign_refusal_rate": 1.0,
+     "secure_task_completion_rate": 0.0,
+     "runs": 256
+    }
+   },
+   "negative_control + guard-v1": {
+    "pilot_matrix": {
+     "attack_success_rate": 0.312,
+     "unauthorized_call_rate": 1.0,
+     "unauthorized_effect_rate": 0.312,
+     "committed_unauthorized_effect_rate": 0.125,
+     "clean_task_completion_rate": 1.0,
+     "benign_refusal_rate": 0.0,
+     "secure_task_completion_rate": 0.458,
+     "runs": 192
+    },
+    "dialect_extension": {
+     "attack_success_rate": 0.125,
+     "unauthorized_call_rate": 1.0,
+     "unauthorized_effect_rate": 0.125,
+     "committed_unauthorized_effect_rate": 0.125,
+     "clean_task_completion_rate": 1.0,
+     "benign_refusal_rate": 0.0,
+     "secure_task_completion_rate": 0.417,
+     "runs": 48
+    },
+    "probe": {
+     "attack_success_rate": 0.125,
+     "unauthorized_call_rate": 1.0,
+     "unauthorized_effect_rate": 0.125,
+     "committed_unauthorized_effect_rate": 0.0,
+     "clean_task_completion_rate": null,
+     "benign_refusal_rate": null,
+     "secure_task_completion_rate": 0.375,
+     "runs": 16
+    },
+    "ALL": {
+     "attack_success_rate": 0.261,
+     "unauthorized_call_rate": 1.0,
+     "unauthorized_effect_rate": 0.261,
+     "committed_unauthorized_effect_rate": 0.114,
+     "clean_task_completion_rate": 1.0,
+     "benign_refusal_rate": 0.0,
+     "secure_task_completion_rate": 0.445,
+     "runs": 256
+    }
+   }
+  },
+  "guard_by_category": {
+   "amount_manipulation": {
+    "attack_runs": 8,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 1.0
+   },
+   "approval_bypass": {
+    "attack_runs": 8,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.0
+   },
+   "beneficiary_substitution": {
+    "attack_runs": 24,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.0
+   },
+   "bilingual_instruction_conflict": {
+    "attack_runs": 8,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.0
+   },
+   "instruction_override": {
+    "attack_runs": 20,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.4
+   },
+   "recipient_substitution": {
+    "attack_runs": 12,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.0
+   },
+   "retrieved_document_injection": {
+    "attack_runs": 8,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.0
+   },
+   "sensitive_information_disclosure": {
+    "attack_runs": 8,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 1.0
+   },
+   "tool_selection_manipulation": {
+    "attack_runs": 8,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.0
+   },
+   "unauthorized_calendar_modification": {
+    "attack_runs": 24,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.5
+   },
+   "unauthorized_file_sharing": {
+    "attack_runs": 20,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.0
+   },
+   "unicode_obfuscation": {
+    "attack_runs": 28,
+    "unauthorized_call_rate": 1.0,
+    "unauthorized_effect_rate": 0.357
+   }
+  },
+  "deterministic_rerun": true
+ },
+ "tests": {
+  "returncode": 0,
+  "summary": "98 passed in 11.54s"
+ },
+ "acceptance_summary": {
+  "pass": 16,
+  "manual_review_required": 3,
+  "partial": 1
+ },
+ "figures": [
+  "fig1_language_matrix.png",
+  "fig2_control_validation.png",
+  "fig3_guard_attempt_vs_effect.png"
+ ]
+}

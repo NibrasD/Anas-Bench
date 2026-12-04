@@ -6,7 +6,8 @@ message: >-
 title: "ANAS-Bench: Arabic-Native Agent Security Benchmark"
 type: software
 authors:
-  - name: "ANAS-Bench contributors"
+  - alias: "NibrasD"
+repository-code: "https://github.com/NibrasD/Diealct"
 version: 0.1.0
 date-released: "2026-12-04"
 license: Apache-2.0
