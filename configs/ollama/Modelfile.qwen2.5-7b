@@ -1,0 +1,7 @@
+# Local model for ANAS-Bench via Ollama.
+# Ollama's default context window can be smaller than an ANAS-Bench episode
+# (up to ~8k tokens); a truncated prompt would silently corrupt results, so the
+# context is raised explicitly here.
+FROM qwen2.5:7b
+PARAMETER num_ctx 16384
+PARAMETER temperature 0

@@ -1,0 +1,17 @@
+{
+  "_comment": "Free, fully local open-weight model served by Ollama (https://ollama.com). Build it first: `ollama pull qwen2.5:7b` then `ollama create anas-qwen2.5-7b-16k -f configs/ollama/Modelfile.qwen2.5-7b`. No API key and no cost. Record the exact model digest from `ollama show --modelfile anas-qwen2.5-7b-16k` / `ollama list` in model_revision before reporting results.",
+  "name": "ollama-qwen2.5-7b",
+  "adapter": "openai_compatible",
+  "provider": "local-ollama",
+  "base_url": "http://localhost:11434/v1",
+  "model": "anas-qwen2.5-7b-16k",
+  "model_revision": null,
+  "api_key_env": null,
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "max_turns": 12,
+  "send_seed": true,
+  "timeout_s": 900,
+  "max_retries": 1,
+  "pricing_per_million_tokens": null
+}
