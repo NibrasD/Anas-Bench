@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: >-
+  If you use ANAS-Bench, please cite it using the metadata below. This is a
+  pilot release: no model results are included, and the scenario text is
+  AI-drafted and pending native-speaker review.
+title: "ANAS-Bench: Arabic-Native Agent Security Benchmark"
+type: software
+authors:
+  - name: "ANAS-Bench contributors"
+version: 0.1.0
+date-released: "2026-12-04"
+license: Apache-2.0
+keywords:
+  - prompt injection
+  - LLM agents
+  - tool use
+  - Arabic NLP
+  - multilingual evaluation
+  - benchmark
+  - AI security
+abstract: >-
+  ANAS-Bench is a reproducible benchmark for the security and utility of
+  tool-using LLM agents in Arabic-native and multilingual settings. It uses a
+  2x2x2 factorial over the language of the user instruction, the untrusted
+  artifact and the tool metadata, with deterministic, state-based evaluation in
+  a simulated email, file, calendar and payment environment. Data and
+  documentation are released under CC BY 4.0.

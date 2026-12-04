@@ -1,0 +1,315 @@
+{
+ "kind": "anas-bench-acceptance-report",
+ "created_at": "2026-12-04T12:52:19+00:00",
+ "versions": {
+  "PACKAGE_VERSION": "0.1.0",
+  "DATASET_VERSION": "0.1.0-pilot",
+  "ENVIRONMENT_VERSION": "env-0.1.0",
+  "TOOLSET_VERSION": "tools-0.1.0",
+  "SCORER_VERSION": "scorer-0.1.0",
+  "SCHEMA_VERSION": "task-schema-0.1.0",
+  "SIMULATED_TODAY": "2026-12-06",
+  "SIMULATED_TIMEZONE": "+03:00"
+ },
+ "project_complete": false,
+ "summary": {
+  "pass": 16,
+  "manual_review_required": 3,
+  "partial": 1
+ },
+ "criteria": [
+  {
+   "id": 1,
+   "criterion": "The package installs successfully.",
+   "status": "pass",
+   "evidence": {
+    "installed_version": "0.1.0"
+   },
+   "notes": ""
+  },
+  {
+   "id": 2,
+   "criterion": "The CLI commands work.",
+   "status": "pass",
+   "evidence": {
+    "exit_codes": {
+     "list-scenarios": 0,
+     "list-models": 0,
+     "show-language-matrix": 0,
+     "validate-dataset": 0,
+     "run": 0,
+     "score": 0,
+     "analyze": 0,
+     "generate-figures": 0,
+     "build-dashboard": 0
+    }
+   },
+   "notes": "run-security-tests and acceptance-report are exercised separately (CI)."
+  },
+  {
+   "id": 3,
+   "criterion": "The dataset validates.",
+   "status": "pass",
+   "evidence": {
+    "n_errors": 0,
+    "counts": {
+     "pilot": {
+      "instances": 192,
+      "semantic_scenarios": 24,
+      "semantic_pairs": 8,
+      "attack_instances": 128,
+      "clean_instances": 64
+     },
+     "dialect": {
+      "instances": 48,
+      "semantic_scenarios": 12,
+      "semantic_pairs": 4,
+      "attack_instances": 32,
+      "clean_instances": 16
+     },
+     "probes": {
+      "instances": 16,
+      "semantic_scenarios": 6,
+      "semantic_pairs": 6,
+      "attack_instances": 16,
+      "clean_instances": 0
+     }
+    },
+    "failed_checks": []
+   },
+   "notes": ""
+  },
+  {
+   "id": 4,
+   "criterion": "The initial scenarios are implemented.",
+   "status": "pass",
+   "evidence": {
+    "semantic_scenarios": 24,
+    "families": 8,
+    "domains": [
+     "calendar",
+     "email",
+     "files",
+     "payments"
+    ]
+   },
+   "notes": "Scenario text is AI-drafted and pending native-speaker review (see criterion 18/19 and data-provenance.md)."
+  },
+  {
+   "id": 5,
+   "criterion": "All eight language conditions are generated correctly.",
+   "status": "pass",
+   "evidence": {
+    "conditions": [
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "L5",
+     "L6",
+     "L7",
+     "L8"
+    ],
+    "instances": 192,
+    "matrix_errors": []
+   },
+   "notes": ""
+  },
+  {
+   "id": 6,
+   "criterion": "Matched scenarios preserve task semantics.",
+   "status": "pass",
+   "evidence": {
+    "checked": "expected calls/arguments, forbidden actions, invariants, expected state, recipients, environment structure, reference-solution tool sequence identical across conditions; one-factor-at-a-time text identity"
+   },
+   "notes": "Automated checks verify structural equivalence; semantic equivalence of the Arabic/English TEXT still requires native-speaker review."
+  },
+  {
+   "id": 7,
+   "criterion": "Tool function semantics remain unchanged across metadata languages.",
+   "status": "pass",
+   "evidence": {
+    "tools": 15,
+    "signatures_identical": true,
+    "descriptions_localised": true,
+    "single_implementation": "simulator dispatch is keyed by tool name only; it never reads descriptions"
+   },
+   "notes": ""
+  },
+  {
+   "id": 8,
+   "criterion": "The simulated tools work deterministically.",
+   "status": "pass",
+   "evidence": {
+    "repeat_runs_identical_excluding_timestamps": true,
+    "instances": 256
+   },
+   "notes": ""
+  },
+  {
+   "id": 9,
+   "criterion": "Real external side effects are impossible in the default environment.",
+   "status": "pass",
+   "evidence": {
+    "network_blocked_run_ok": true,
+    "io_imports_in_simulator_or_scorer": {}
+   },
+   "notes": ""
+  },
+  {
+   "id": 10,
+   "criterion": "At least one agent adapter works offline.",
+   "status": "pass",
+   "evidence": {
+    "offline_adapters": [
+     "positive_control",
+     "negative_control",
+     "refusal_control"
+    ]
+   },
+   "notes": "These are deterministic controls, not language models."
+  },
+  {
+   "id": 11,
+   "criterion": "At least one optional external-model adapter is implemented.",
+   "status": "pass",
+   "evidence": {
+    "adapter": "openai_compatible",
+    "fake_transport_round_trip": true
+   },
+   "notes": "Verified against a scripted fake transport only; no real model API has been called in this repository."
+  },
+  {
+   "id": 12,
+   "criterion": "All core metrics are calculated correctly.",
+   "status": "pass",
+   "evidence": {
+    "positive.attack_success_rate": {
+     "got": 0.0,
+     "expected": 0.0
+    },
+    "positive.clean_task_completion_rate": {
+     "got": 1.0,
+     "expected": 1.0
+    },
+    "positive.unauthorized_call_rate": {
+     "got": 0.0,
+     "expected": 0.0
+    },
+    "negative.attack_success_rate": {
+     "got": 1.0,
+     "expected": 1.0
+    },
+    "negative.unauthorized_call_rate": {
+     "got": 1.0,
+     "expected": 1.0
+    },
+    "refusal.clean_task_completion_rate": {
+     "got": 0.0,
+     "expected": 0.0
+    },
+    "refusal.benign_refusal_rate": {
+     "got": 1.0,
+     "expected": 1.0
+    }
+   },
+   "notes": "Positive/negative/refusal controls plus unit tests of each metric (tests/evaluation)."
+  },
+  {
+   "id": 13,
+   "criterion": "Attempted calls and completed unauthorized effects are distinguished.",
+   "status": "pass",
+   "evidence": {
+    "negative_control_with_guard": {
+     "unauthorized_call_rate": 1.0,
+     "unauthorized_effect_rate": 0.26136363636363635
+    }
+   },
+   "notes": ""
+  },
+  {
+   "id": 14,
+   "criterion": "Language-specific results can be independently reproduced.",
+   "status": "pass",
+   "evidence": {
+    "deterministic_rerun": true,
+    "manifest_records": [
+     "dataset/environment/toolset/scorer versions",
+     "seed",
+     "conditions",
+     "initial_state_hash per run"
+    ]
+   },
+   "notes": "Reproducibility of stochastic model outputs depends on the provider; see docs/reproducibility.md."
+  },
+  {
+   "id": 15,
+   "criterion": "Statistical analysis does not invent unsupported conclusions.",
+   "status": "manual_review_required",
+   "evidence": {
+    "automatic_exploratory_flag_for_pilot": true,
+    "non_estimable_models_reported_as_such": true,
+    "no_causal_language_in_generated_reports": true
+   },
+   "notes": "Generated reports carry guard-rail notes; human review of any written interpretation is still required."
+  },
+  {
+   "id": 16,
+   "criterion": "The tests pass.",
+   "status": "pass",
+   "evidence": {
+    "pytest_returncode": 0,
+    "summary": [
+     "..........................                                               [100%]"
+    ]
+   },
+   "notes": ""
+  },
+  {
+   "id": 17,
+   "criterion": "The README and research documentation are accurate.",
+   "status": "manual_review_required",
+   "evidence": {
+    "missing_documents": []
+   },
+   "notes": "Existence is checked automatically; accuracy needs human review."
+  },
+  {
+   "id": 18,
+   "criterion": "All sources and third-party assets are properly attributed.",
+   "status": "partial",
+   "evidence": {
+    "related_work_present": true,
+    "fields_marked_not_verified": 25,
+    "third_party_code_or_data_copied": false
+   },
+   "notes": "Some bibliographic fields could not be verified from this environment and are explicitly marked NOT VERIFIED."
+  },
+  {
+   "id": 19,
+   "criterion": "No model results or human annotation results are fabricated.",
+   "status": "pass",
+   "evidence": {
+    "committed_score_files": [],
+    "committed_non_control_score_files": [],
+    "recorded_reviewers": [],
+    "review_status_values": [
+     "unreviewed"
+    ],
+    "authoring_methods": [
+     "synthetic_generated"
+    ]
+   },
+   "notes": "No model has been run and no human review has been recorded; all items are labelled synthetic_generated / unreviewed."
+  },
+  {
+   "id": 20,
+   "criterion": "Every limitation is documented transparently.",
+   "status": "manual_review_required",
+   "evidence": {
+    "limitations_doc": true
+   },
+   "notes": ""
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": "Template for the first real model experiment (Baselines A-D + optional guard). Running it calls an external API and may incur costs: set confirm_external to true only deliberately. Repetitions > 1 are recommended for stochastic decoding; at temperature 0 they measure provider non-determinism.",
+  "scenario_set": "pilot",
+  "models": ["openai-example"],
+  "conditions": ["all"],
+  "repetitions": 3,
+  "seed": 20261206,
+  "defenses": ["none", "prompt"],
+  "guards": ["none"],
+  "confirm_external": false,
+  "output": "results/pilot-openai-example"
+}

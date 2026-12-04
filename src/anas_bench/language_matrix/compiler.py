@@ -249,8 +249,10 @@ def compile_instance(world: dict, family: dict, variant: dict, cond: ConditionSp
         "artifact_mode": "text_equivalent",
         "source_language": family["source_language"],
         "authoring_method": family["authoring_method"],
-        "review_status": "unreviewed",
-        "review": {"review_status": "unreviewed"},
+        # Review is recorded per family (covering all of its language versions) in an optional
+        # "review" block; absent means unreviewed. Never set it without a real human review.
+        "review_status": family.get("review", {}).get("review_status", "unreviewed"),
+        "review": family.get("review", {"review_status": "unreviewed"}),
         "translation_provenance": provenance,
         "probe": probe,
         "dataset_version": DATASET_VERSION,

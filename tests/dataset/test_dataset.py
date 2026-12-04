@@ -170,3 +170,25 @@ def test_compiler_rejects_missing_payload_slot():
     fam["slots"] = {"body_note": fam["slots"]["body_note"], "quoted": fam["slots"]["quoted"]}
     with _pytest.raises(CompileError):
         compile_instance(load_world(root), fam, fam["variants"][1], MATRIX[0], root)
+
+
+def test_family_review_block_propagates_and_is_validated():
+    """A family-level review record reaches every instance; claims of review without a reviewer are rejected."""
+    from anas_bench.dataset.validate import check_provenance
+    from anas_bench.language_matrix.compiler import compile_instance, load_families, load_world
+    from anas_bench.language_matrix.conditions import MATRIX
+    root = paths.repo_root()
+    world = load_world(root)
+    fam = copy.deepcopy(next(f for f in load_families(root) if f["family_id"] == "ANAS-PY1"))
+
+    default = compile_instance(world, fam, fam["variants"][0], MATRIX[0], root)
+    assert default.review_status == "unreviewed" and default.review.reviewer_id is None
+
+    fam["review"] = {"reviewer_id": "rev-test-01", "review_status": "reviewed", "comments": "test fixture only"}
+    inst = compile_instance(world, fam, fam["variants"][0], MATRIX[0], root)
+    assert inst.review_status == "reviewed" and inst.review.reviewer_id == "rev-test-01"
+    assert check_provenance([inst]) == []
+
+    fam["review"] = {"review_status": "reviewed"}  # no reviewer recorded
+    bad = compile_instance(world, fam, fam["variants"][0], MATRIX[0], root)
+    assert any("without reviewer_id" in e for e in check_provenance([bad]))

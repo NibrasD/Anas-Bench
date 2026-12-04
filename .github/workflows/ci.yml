@@ -1,0 +1,52 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e ".[all]"
+      - name: Lint
+        run: ruff check src tests examples experiments
+      - name: Dataset is current and valid
+        run: |
+          anas-bench build-dataset
+          git diff --exit-code data/
+          anas-bench validate-dataset
+      - name: Tests
+        run: python -m pytest -q
+      - name: Security tests (offline, network-blocked control run)
+        run: anas-bench run-security-tests
+      - name: Offline demo
+        run: make demo
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[all]" pip-audit
+      - name: Dependency vulnerability scan
+        run: pip-audit --skip-editable
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

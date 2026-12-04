@@ -1,0 +1,11 @@
+{
+  "_comment": "Offline validation of the evaluator with deterministic controls over every scenario set. No API calls.",
+  "scenario_set": "all",
+  "models": ["positive_control", "negative_control", "refusal_control"],
+  "conditions": ["all"],
+  "repetitions": 1,
+  "seed": 20261206,
+  "defenses": ["none"],
+  "guards": ["none", "deterministic"],
+  "output": "results/pilot-controls"
+}
