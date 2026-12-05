@@ -353,6 +353,20 @@ def model_tables(res: dict) -> str:
     return "\n".join(out)
 
 
+BEGIN, END = "<!-- BEGIN local-model-tables -->", "<!-- END local-model-tables -->"
+
+
+def splice_readmes(tables: str) -> None:
+    """Replace the generated block between the markers in README.md and README.ar.md (tables stay in English)."""
+    for name in ("README.md", "README.ar.md"):
+        rp = ROOT / name
+        text = rp.read_text(encoding="utf-8")
+        if BEGIN in text and END in text:
+            head, rest = text.split(BEGIN, 1)
+            _, tail = rest.split(END, 1)
+            rp.write_text(f"{head}{BEGIN}\n{tables}\n{END}{tail}", encoding="utf-8")
+
+
 def model_figures(res: dict) -> list[str]:
     import matplotlib
     matplotlib.use("Agg")
@@ -485,7 +499,9 @@ def main() -> None:
                           "open-weight models run on CPU (see local_models).")
         result["local_models"] = local
         result["figures"] += model_figures(local)
-        (OUT / "local_models_tables.md").write_text(model_tables(local), encoding="utf-8")
+        tables = model_tables(local)
+        (OUT / "local_models_tables.md").write_text(tables, encoding="utf-8")
+        splice_readmes(tables)
     (OUT / "readme_results.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: result[k] for k in ("dataset_validation", "tests", "acceptance_summary", "figures")}, indent=1))
 
