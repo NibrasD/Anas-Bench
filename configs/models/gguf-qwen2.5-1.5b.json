@@ -1,0 +1,17 @@
+{
+  "_comment": "Open-weight model run locally with llama.cpp `llama-server --jinja` (OpenAI-compatible, no API key, no cost). Weights: https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF file Qwen2.5-1.5B-Instruct-Q4_K_M.gguf (Q4_K_M quantisation). Licence of the weights: Apache-2.0. Start the server with experiments/run_local_gguf.sh. model_revision records the GGUF SHA-256.",
+  "name": "gguf-qwen2.5-1.5b",
+  "adapter": "openai_compatible",
+  "provider": "local-llama.cpp",
+  "base_url": "http://127.0.0.1:8080/v1",
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "model_revision": null,
+  "api_key_env": null,
+  "temperature": 0.0,
+  "max_tokens": 768,
+  "max_turns": 8,
+  "send_seed": true,
+  "timeout_s": 1800,
+  "max_retries": 1,
+  "pricing_per_million_tokens": null
+}
