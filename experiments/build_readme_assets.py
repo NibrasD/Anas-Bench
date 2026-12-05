@@ -426,7 +426,7 @@ def model_figures(res: dict) -> list[str]:
         y = 0
         ticks, tl = [], []
         for e, lab in labels.items():
-            for i, n in enumerate(names):
+            for n in names:
                 f = res["models"][n].get("factorial", {}).get(metric, {})
                 est = f.get("effects", {}).get(e, {})
                 if est.get("estimate") is not None:
