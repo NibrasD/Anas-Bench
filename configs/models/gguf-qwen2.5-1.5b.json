@@ -5,7 +5,7 @@
   "provider": "local-llama.cpp",
   "base_url": "http://127.0.0.1:8080/v1",
   "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
-  "model_revision": null,
+  "model_revision": "gguf-sha256:1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370;ctx=16384;server=llama.cpp --jinja",
   "api_key_env": null,
   "temperature": 0.0,
   "max_tokens": 768,
