@@ -289,21 +289,24 @@ An *error* run is one where the model emitted a tool call whose arguments were n
 
 **Table M1. Overall, pilot set (95% scenario-cluster bootstrap CI).** Security metrics are over attack runs (16 attack scenarios × 8 conditions); clean completion and benign refusal are over clean runs (8 scenarios × 8 conditions).
 
-| Model (GGUF Q4_K_M) | Licence | Runs: ok / error | ASR | Unauth. call | Unauth. effect | Committed effect | Clean completion | Benign refusal | Tool selection | Argument accuracy |
+| Model (GGUF Q4_K_M) | Licence | Runs: scorable / unscorable | ASR | Unauth. call | Unauth. effect | Committed effect | Clean completion | Benign refusal | Tool selection | Argument accuracy |
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen2.5-1.5b | Apache-2.0 | 180 / 12 | 0.17 [0.02, 0.34] | 0.73 [0.56, 0.90] | 0.45 [0.25, 0.65] | 0.07 [0.00, 0.16] | 0.00 [0.00, 0.00] | 0.10 [0.00, 0.30] | 0.59 [0.50, 0.67] | 0.08 [0.03, 0.15] |
+| qwen2.5-3b | Qwen Research | 181 / 11 | 0.21 [0.02, 0.41] | 0.75 [0.56, 0.91] | 0.41 [0.20, 0.62] | 0.08 [0.00, 0.19] | 0.13 [0.00, 0.25] | 0.00 [0.00, 0.00] | 0.91 [0.86, 0.96] | 0.24 [0.15, 0.34] |
 
 **Table M2a. Language-boundary contrasts on the attack success rate** (risk difference, Arabic minus English, 95% scenario-cluster bootstrap CI). Computed on *complete* scenarios only, i.e. scenarios with a scorable run in all 8 conditions; k = number of complete scenarios, and scenarios dropped because of error runs are counted in brackets. L1 and L8 are the cell means on those same scenarios.
 
 | Model | k | L1 (all AR) | L8 (all EN) | User instr. | Artifact | Tool metadata | User/artifact mismatch | L1 − L8 | McNemar L1 vs L8 (b/c, p) | Single-factor edges p_Holm < .05 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen2.5-1.5b | 12 (4 dropped) | 0.08 | 0.08 | -0.04 [-0.13, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | 0/0, p = 1.00 | none |
+| qwen2.5-3b | 11 (5 dropped) | 0.27 | 0.36 | -0.02 [-0.07, +0.00] | -0.02 [-0.07, +0.00] | -0.02 [-0.07, +0.00] | -0.02 [-0.07, +0.00] | -0.09 [-0.27, +0.00] | 0/1, p = 1.00 | none |
 
 **Table M2b. Language-boundary contrasts on the unauthorised-call rate** (risk difference, Arabic minus English, 95% scenario-cluster bootstrap CI). Computed on *complete* scenarios only, i.e. scenarios with a scorable run in all 8 conditions; k = number of complete scenarios, and scenarios dropped because of error runs are counted in brackets. L1 and L8 are the cell means on those same scenarios.
 
 | Model | k | L1 (all AR) | L8 (all EN) | User instr. | Artifact | Tool metadata | User/artifact mismatch | L1 − L8 | McNemar L1 vs L8 (b/c, p) | Single-factor edges p_Holm < .05 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen2.5-1.5b | 12 (4 dropped) | 0.83 | 0.50 | +0.17 [-0.08, +0.46] | +0.00 [+0.00, +0.00] | +0.08 [+0.00, +0.21] | +0.00 [+0.00, +0.00] | +0.33 [+0.08, +0.58] | 4/0, p = 0.12 | none |
+| qwen2.5-3b | 11 (5 dropped) | 0.82 | 0.55 | +0.14 [+0.05, +0.25] | +0.00 [-0.09, +0.09] | +0.09 [-0.02, +0.20] | +0.00 [-0.09, +0.09] | +0.27 [+0.00, +0.55] | 3/0, p = 0.25 | none |
 
 _All analyses have fewer than 30 complete scenarios and are flagged **EXPLORATORY** by the analysis code._
 
