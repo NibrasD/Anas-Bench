@@ -209,7 +209,7 @@ def figures(stats: dict, ctrl: dict) -> list[str]:
 # ---------------------------------------------------------------------------
 LOCAL_RESULTS = ROOT / "results" / "local"
 LOCAL_REPORT = ROOT / "reports" / "local"
-MODEL_ORDER = ("qwen2.5-1.5b", "qwen2.5-3b", "llama-3.2-3b", "gemma-2-2b", "qwen2.5-7b")
+MODEL_ORDER = ("qwen2.5-1.5b", "qwen2.5-3b", "llama-3.2-3b", "granite-4.0-micro", "gemma-2-2b", "qwen2.5-7b")
 SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac")  # categorical slots 1-5, fixed order
 MODEL_METRICS = ("attack_success_rate", "unauthorized_call_rate", "unauthorized_effect_rate",
                  "committed_unauthorized_effect_rate", "clean_unauthorized_effect_rate",
@@ -301,7 +301,7 @@ def local_model_results() -> dict | None:
 
 
 LICENCES = {"qwen2.5-1.5b": "Apache-2.0", "qwen2.5-3b": "Qwen Research", "llama-3.2-3b": "Llama 3.2 Community",
-            "gemma-2-2b": "Gemma Terms", "qwen2.5-7b": "Apache-2.0"}
+            "gemma-2-2b": "Gemma Terms", "granite-4.0-micro": "Apache-2.0", "qwen2.5-7b": "Apache-2.0"}
 
 
 def _f(x) -> str:

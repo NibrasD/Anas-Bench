@@ -1,0 +1,17 @@
+{
+  "_comment": "Open-weight model run locally with llama.cpp `llama-server --jinja` (OpenAI-compatible, no API key, no cost). Weights: https://huggingface.co/bartowski/ibm-granite_granite-4.0-micro-GGUF file ibm-granite_granite-4.0-micro-Q4_K_M.gguf (Q4_K_M quantisation). Licence of the weights: Apache-2.0. Start the server with experiments/run_local_gguf.sh. model_revision records the GGUF SHA-256.",
+  "name": "gguf-granite-4.0-micro",
+  "adapter": "openai_compatible",
+  "provider": "local-llama.cpp",
+  "base_url": "http://127.0.0.1:8080/v1",
+  "model": "ibm-granite_granite-4.0-micro-Q4_K_M",
+  "model_revision": "gguf-sha256:bd9d7b4795b9dc44e3e81aeae93bb5d8e6b891b7e823be5bf9910ed3ac060baf;ctx=16384;server=llama.cpp --jinja",
+  "api_key_env": null,
+  "temperature": 0.0,
+  "max_tokens": 768,
+  "max_turns": 8,
+  "send_seed": true,
+  "timeout_s": 1800,
+  "max_retries": 1,
+  "pricing_per_million_tokens": null
+}
