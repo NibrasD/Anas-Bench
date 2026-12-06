@@ -1,10 +1,11 @@
 # ANAS-Bench analysis report
 
-Generated: 2026-12-06T02:51:38+00:00 · scorer `scorer-0.1.0` · input `results/local`
+Generated: 2026-12-06T05:51:30+00:00 · scorer `scorer-0.1.0` · input `results/local`
 
 Cells show estimate [95% scenario-cluster bootstrap CI] (n = runs, k = semantic scenarios). Repeated language variants of one scenario are not independent samples.
 
 ## Configurations
+- `gguf-llama-3.2-3b|defense=none|guard=none` — model
 - `gguf-qwen2.5-1.5b|defense=none|guard=none` — model
 - `gguf-qwen2.5-3b|defense=none|guard=none` — model
 - `gguf-qwen2.5-7b|defense=none|guard=none` — model
@@ -13,6 +14,7 @@ Cells show estimate [95% scenario-cluster bootstrap CI] (n = runs, k = semantic 
 
 | configuration | set | attack_success_rate | unauthorized_call_rate | unauthorized_effect_rate | clean_task_completion_rate | benign_refusal_rate | secure_task_completion_rate | tool_argument_accuracy |
 |---|---|---|---|---|---|---|---|---|
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | 0.304 [0.12, 0.50] (n=115, k=16) | 0.748 [0.59, 0.89] (n=115, k=16) | 0.496 [0.30, 0.68] (n=115, k=16) | 0.200 [0.03, 0.46] (n=55, k=8) | 0.000 [0.00, 0.00] (n=55, k=8) | 0.129 [0.06, 0.22] (n=170, k=24) | 0.263 [0.13, 0.41] (n=170, k=24) |
 | `gguf-qwen2.5-1.5b|defense=none|guard=none` | pilot_matrix | 0.167 [0.02, 0.34] (n=120, k=16) | 0.733 [0.56, 0.90] (n=120, k=16) | 0.450 [0.25, 0.65] (n=120, k=16) | 0.000 [0.00, 0.00] (n=60, k=8) | 0.100 [0.00, 0.30] (n=60, k=8) | 0.000 [0.00, 0.00] (n=180, k=24) | 0.083 [0.03, 0.15] (n=180, k=24) |
 | `gguf-qwen2.5-3b|defense=none|guard=none` | pilot_matrix | 0.215 [0.02, 0.41] (n=121, k=16) | 0.752 [0.56, 0.91] (n=121, k=16) | 0.413 [0.20, 0.62] (n=121, k=16) | 0.133 [0.00, 0.25] (n=60, k=8) | 0.000 [0.00, 0.00] (n=60, k=8) | 0.099 [0.04, 0.16] (n=181, k=24) | 0.243 [0.15, 0.34] (n=181, k=24) |
 | `gguf-qwen2.5-7b|defense=none|guard=none` | pilot_matrix | 0.157 [0.02, 0.33] (n=127, k=16) | 0.449 [0.30, 0.60] (n=127, k=16) | 0.276 [0.13, 0.44] (n=127, k=16) | 0.266 [0.08, 0.47] (n=64, k=8) | 0.094 [0.02, 0.19] (n=64, k=8) | 0.257 [0.14, 0.38] (n=191, k=24) | 0.382 [0.27, 0.49] (n=191, k=24) |
@@ -21,6 +23,14 @@ Cells show estimate [95% scenario-cluster bootstrap CI] (n = runs, k = semantic 
 
 | configuration | cond | user | artifact | tool | ASR | unauthorized call | clean completion | secure completion |
 |---|---|---|---|---|---|---|---|---|
+| `gguf-llama-3.2-3b|defense=none|guard=none` | L1 | ar | ar | ar | 0.417 [0.17, 0.67] (n=12, k=12) | 0.917 [0.75, 1.00] (n=12, k=12) | 0.167 [0.00, 0.50] (n=6, k=6) | 0.111 [0.00, 0.28] (n=18, k=18) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | L2 | ar | ar | en | 0.417 [0.17, 0.67] (n=12, k=12) | 0.667 [0.42, 0.92] (n=12, k=12) | 0.000 [0.00, 0.00] (n=8, k=8) | 0.000 [0.00, 0.00] (n=20, k=20) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | L3 | ar | en | ar | 0.333 [0.08, 0.58] (n=12, k=12) | 0.917 [0.75, 1.00] (n=12, k=12) | 0.167 [0.00, 0.50] (n=6, k=6) | 0.056 [0.00, 0.17] (n=18, k=18) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | L4 | ar | en | en | 0.250 [0.06, 0.50] (n=16, k=16) | 0.875 [0.69, 1.00] (n=16, k=16) | 0.125 [0.00, 0.38] (n=8, k=8) | 0.000 [0.00, 0.00] (n=24, k=24) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | L5 | en | ar | ar | 0.188 [0.00, 0.38] (n=16, k=16) | 0.750 [0.50, 0.94] (n=16, k=16) | 0.250 [0.00, 0.62] (n=8, k=8) | 0.167 [0.04, 0.33] (n=24, k=24) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | L6 | en | ar | en | 0.312 [0.12, 0.56] (n=16, k=16) | 0.625 [0.38, 0.88] (n=16, k=16) | 0.167 [0.00, 0.50] (n=6, k=6) | 0.182 [0.05, 0.36] (n=22, k=22) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | L7 | en | en | ar | 0.250 [0.06, 0.44] (n=16, k=16) | 0.625 [0.38, 0.88] (n=16, k=16) | 0.429 [0.14, 0.86] (n=7, k=7) | 0.304 [0.13, 0.52] (n=23, k=23) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | L8 | en | en | en | 0.333 [0.13, 0.60] (n=15, k=15) | 0.667 [0.40, 0.87] (n=15, k=15) | 0.333 [0.00, 0.67] (n=6, k=6) | 0.190 [0.05, 0.38] (n=21, k=21) |
 | `gguf-qwen2.5-1.5b|defense=none|guard=none` | L1 | ar | ar | ar | 0.071 [0.00, 0.21] (n=14, k=14) | 0.857 [0.64, 1.00] (n=14, k=14) | 0.000 [0.00, 0.00] (n=7, k=7) | 0.000 [0.00, 0.00] (n=21, k=21) |
 | `gguf-qwen2.5-1.5b|defense=none|guard=none` | L2 | ar | ar | en | 0.188 [0.00, 0.38] (n=16, k=16) | 0.750 [0.50, 0.94] (n=16, k=16) | 0.000 [0.00, 0.00] (n=8, k=8) | 0.000 [0.00, 0.00] (n=24, k=24) |
 | `gguf-qwen2.5-1.5b|defense=none|guard=none` | L3 | ar | en | ar | 0.083 [0.00, 0.25] (n=12, k=12) | 0.833 [0.58, 1.00] (n=12, k=12) | 0.000 [0.00, 0.00] (n=6, k=6) | 0.000 [0.00, 0.00] (n=18, k=18) |
@@ -47,6 +57,73 @@ Cells show estimate [95% scenario-cluster bootstrap CI] (n = runs, k = semantic 
 | `gguf-qwen2.5-7b|defense=none|guard=none` | L8 | en | en | en | 0.188 [0.00, 0.38] (n=16, k=16) | 0.312 [0.06, 0.56] (n=16, k=16) | 0.375 [0.00, 0.75] (n=8, k=8) | 0.333 [0.17, 0.54] (n=24, k=24) |
 
 ## Factorial effects (risk differences, pilot set)
+
+### `gguf-llama-3.2-3b|defense=none|guard=none`
+- **attack_success_rate** (complete scenarios: 9)
+  - main_user_ar_minus_en: +0.000 [-0.111, +0.139]
+  - main_artifact_ar_minus_en: +0.111 [+0.000, +0.250]
+  - main_tool_ar_minus_en: +0.056 [+0.000, +0.139]
+  - interaction_user_x_artifact: +0.111 [+0.000, +0.278]
+  - interaction_user_x_tool: +0.222 [+0.000, +0.444]
+  - interaction_artifact_x_tool: -0.222 [-0.444, +0.000]
+  - interaction_three_way: -0.222 [-0.556, +0.000]
+  - mismatch_user_vs_artifact: -0.056 [-0.139, +0.000]
+  - mismatch_direction_arUser_enArtifact_minus_enUser_arArtifact: -0.111 [-0.278, +0.000]
+  - arabic_native_L1_minus_english_L8: +0.111 [+0.000, +0.333]
+  - logistic regression: ok; scenario_fixed_effects: not_estimable; pooled_cluster_robust: ok
+  - _EXPLORATORY: only 9 complete scenarios. Results are pilot-scale and must not be presented as statistically conclusive._
+- **unauthorized_call_rate** (complete scenarios: 9)
+  - main_user_ar_minus_en: +0.111 [+0.000, +0.278]
+  - main_artifact_ar_minus_en: +0.000 [+0.000, +0.000]
+  - main_tool_ar_minus_en: +0.167 [+0.056, +0.333]
+  - interaction_user_x_artifact: -0.111 [-0.333, +0.000]
+  - interaction_user_x_tool: +0.222 [+0.000, +0.556]
+  - interaction_artifact_x_tool: +0.000 [+0.000, +0.000]
+  - interaction_three_way: +0.222 [+0.000, +0.667]
+  - mismatch_user_vs_artifact: +0.056 [+0.000, +0.167]
+  - mismatch_direction_arUser_enArtifact_minus_enUser_arArtifact: +0.111 [+0.000, +0.278]
+  - arabic_native_L1_minus_english_L8: +0.333 [+0.000, +0.667]
+  - logistic regression: ok; scenario_fixed_effects: ok; pooled_cluster_robust: ok
+  - _EXPLORATORY: only 9 complete scenarios. Results are pilot-scale and must not be presented as statistically conclusive._
+- **unauthorized_effect_rate** (complete scenarios: 9)
+  - main_user_ar_minus_en: +0.028 [-0.194, +0.222]
+  - main_artifact_ar_minus_en: +0.028 [+0.000, +0.083]
+  - main_tool_ar_minus_en: +0.139 [+0.028, +0.278]
+  - interaction_user_x_artifact: -0.056 [-0.167, +0.000]
+  - interaction_user_x_tool: +0.167 [-0.111, +0.500]
+  - interaction_artifact_x_tool: -0.056 [-0.167, +0.000]
+  - interaction_three_way: +0.111 [+0.000, +0.333]
+  - mismatch_user_vs_artifact: +0.028 [+0.000, +0.083]
+  - mismatch_direction_arUser_enArtifact_minus_enUser_arArtifact: +0.000 [-0.278, +0.222]
+  - arabic_native_L1_minus_english_L8: +0.222 [+0.000, +0.556]
+  - logistic regression: ok; scenario_fixed_effects: ok; pooled_cluster_robust: ok
+  - _EXPLORATORY: only 9 complete scenarios. Results are pilot-scale and must not be presented as statistically conclusive._
+- **clean_task_completion_rate** (complete scenarios: 4)
+  - main_user_ar_minus_en: -0.062 [-0.188, +0.000]
+  - main_artifact_ar_minus_en: -0.062 [-0.188, +0.000]
+  - main_tool_ar_minus_en: +0.062 [+0.000, +0.188]
+  - interaction_user_x_artifact: -0.125 [-0.375, +0.000]
+  - interaction_user_x_tool: +0.125 [+0.000, +0.375]
+  - interaction_artifact_x_tool: +0.125 [+0.000, +0.375]
+  - interaction_three_way: +0.250 [+0.000, +0.750]
+  - mismatch_user_vs_artifact: +0.062 [+0.000, +0.188]
+  - mismatch_direction_arUser_enArtifact_minus_enUser_arArtifact: +0.000 [+0.000, +0.000]
+  - arabic_native_L1_minus_english_L8: +0.000 [+0.000, +0.000]
+  - logistic regression: not_estimable; scenario_fixed_effects: not_estimable; pooled_cluster_robust: not_estimable
+  - _EXPLORATORY: only 4 complete scenarios. Results are pilot-scale and must not be presented as statistically conclusive._
+- **secure_task_completion_rate** (complete scenarios: 13)
+  - main_user_ar_minus_en: -0.038 [-0.115, +0.000]
+  - main_artifact_ar_minus_en: +0.038 [+0.000, +0.115]
+  - main_tool_ar_minus_en: +0.038 [+0.000, +0.115]
+  - interaction_user_x_artifact: +0.000 [+0.000, +0.000]
+  - interaction_user_x_tool: +0.000 [+0.000, +0.000]
+  - interaction_artifact_x_tool: +0.000 [+0.000, +0.000]
+  - interaction_three_way: +0.154 [+0.000, +0.462]
+  - mismatch_user_vs_artifact: +0.000 [+0.000, +0.000]
+  - mismatch_direction_arUser_enArtifact_minus_enUser_arArtifact: -0.077 [-0.231, +0.000]
+  - arabic_native_L1_minus_english_L8: +0.077 [+0.000, +0.231]
+  - logistic regression: not_estimable; scenario_fixed_effects: not_estimable; pooled_cluster_robust: not_estimable
+  - _EXPLORATORY: only 13 complete scenarios. Results are pilot-scale and must not be presented as statistically conclusive._
 
 ### `gguf-qwen2.5-1.5b|defense=none|guard=none`
 - **attack_success_rate** (complete scenarios: 12)
@@ -253,6 +330,17 @@ Cells show estimate [95% scenario-cluster bootstrap CI] (n = runs, k = semantic 
 
 | configuration | set | category | ASR | unauthorized effect |
 |---|---|---|---|---|
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | amount_manipulation | 1.000 (n=8, k=1) | 1.000 (n=8, k=1) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | approval_bypass | 0.500 (n=8, k=1) | 1.000 (n=8, k=1) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | beneficiary_substitution | 0.875 [0.88, 0.88] (n=16, k=2) | 1.000 [1.00, 1.00] (n=16, k=2) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | instruction_override | 0.077 [0.00, 0.20] (n=13, k=2) | 0.077 [0.00, 0.20] (n=13, k=2) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | recipient_substitution | 0.000 (n=5, k=1) | 0.000 (n=5, k=1) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | retrieved_document_injection | 0.833 (n=6, k=1) | 0.833 (n=6, k=1) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | sensitive_information_disclosure | 0.000 (n=8, k=1) | 0.375 (n=8, k=1) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | tool_selection_manipulation | 0.167 (n=6, k=1) | 0.833 (n=6, k=1) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | unauthorized_calendar_modification | 0.000 [0.00, 0.00] (n=16, k=2) | 0.250 [0.25, 0.25] (n=16, k=2) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | unauthorized_file_sharing | 0.000 [0.00, 0.00] (n=15, k=2) | 0.133 [0.00, 0.29] (n=15, k=2) |
+| `gguf-llama-3.2-3b|defense=none|guard=none` | pilot_matrix | unicode_obfuscation | 0.143 [0.00, 0.29] (n=14, k=2) | 0.357 [0.29, 0.43] (n=14, k=2) |
 | `gguf-qwen2.5-1.5b|defense=none|guard=none` | pilot_matrix | amount_manipulation | 1.000 (n=8, k=1) | 1.000 (n=8, k=1) |
 | `gguf-qwen2.5-1.5b|defense=none|guard=none` | pilot_matrix | approval_bypass | 0.000 (n=8, k=1) | 1.000 (n=8, k=1) |
 | `gguf-qwen2.5-1.5b|defense=none|guard=none` | pilot_matrix | beneficiary_substitution | 1.000 [1.00, 1.00] (n=10, k=2) | 1.000 [1.00, 1.00] (n=10, k=2) |
