@@ -1,5 +1,5 @@
 {
-  "_comment": "Open-weight model run locally with llama.cpp `llama-server --jinja` (OpenAI-compatible, no API key, no cost). Weights: https://huggingface.co/bartowski/gemma-2-2b-it-GGUF file gemma-2-2b-it-Q4_K_M.gguf (Q4_K_M quantisation). Licence of the weights: Gemma Terms of Use. Start the server with experiments/run_local_gguf.sh. model_revision records the GGUF SHA-256.",
+  "_comment": "Open-weight model run locally with llama.cpp `llama-server --jinja` (OpenAI-compatible, no API key, no cost). Weights: https://huggingface.co/bartowski/gemma-2-2b-it-GGUF file gemma-2-2b-it-Q4_K_M.gguf (Q4_K_M quantisation). Licence of the weights: Gemma Terms of Use. Start the server with experiments/run_local_gguf.sh. model_revision records the GGUF SHA-256. EXCLUDED from reported results: Gemma 2's chat template has no tool support, so llama.cpp sent no tool definitions (see README, Model results).",
   "name": "gguf-gemma-2-2b",
   "adapter": "openai_compatible",
   "provider": "local-llama.cpp",
