@@ -8,9 +8,9 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - Research-style README (EN/AR) with a Results section on instrument validity: dataset validation, control-based evaluator validation, attempt-vs-effect analysis, descriptive language statistics, acceptance and power.
 - `experiments/build_readme_assets.py` regenerates every README number and figure into `docs/assets/`.
 - Exploratory local open-weight model results:
-  - models: Qwen2.5-Instruct 1.5B, 3B and 7B, and Llama-3.2-3B-Instruct (GGUF Q4_K_M), served by llama.cpp on CPU, on the pilot set;
+  - models: Qwen2.5-Instruct 1.5B, 3B and 7B, Llama-3.2-3B-Instruct and Granite-4.0-micro (GGUF Q4_K_M), served by llama.cpp on CPU, on the pilot set;
   - raw traces in `results/local/`, analysis in `reports/local/`;
-  - Gemma-2-2B excluded after the run because its chat template dropped all tool definitions (0 tool calls in 192 runs); traces kept in `results/excluded/gemma-2-2b/`;
+  - Gemma-2-2B excluded after the run because its chat template dropped all tool definitions (0 tool calls in 192 runs); traces kept in `results/excluded/gemma-2-2b/`; Granite-4.0-micro added as the third family after that exclusion;
   - generated README tables M1–M3 and Figures 4–6;
   - `configs/models/gguf-*.json` and `experiments/run_local_gguf.sh`, with each model's GGUF SHA-256 recorded as `model_revision`.
 

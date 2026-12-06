@@ -80,7 +80,7 @@ A separate dialect extension varies the register of the user instruction.
 
 - **Design.** The same instances, seeds and protocol across at least two model families. Every result is keyed by configuration (model, defense, guard).
 - **Analysis.** Factorial contrasts estimated separately per model and compared, by the sign and overlap of the bootstrap CIs. A pooled model with a model × factor interaction is a planned extension once enough models have been run.
-- **Status.** Exploratory runs exist only for small local open-weight models (README, *Model results*). They cover three sizes of one family (Qwen2.5) and one model of a second family (Llama-3.2-3B). Gemma-2-2B was excluded because its chat template has no tool support (README, *Model results*). The direction of the user-instruction effect on unauthorised calls agrees across them, but the two families differ in how often they carry violations through to committed effects. A proper cross-family comparison with adequate power remains future work.
+- **Status.** Exploratory runs exist only for small local open-weight models (README, *Model results*). They cover three sizes of one family (Qwen2.5) and one model each from two more families (Llama-3.2-3B and Granite-4.0-micro). Gemma-2-2B was excluded because its chat template has no tool support (README, *Model results*). The direction of the user-instruction effect on unauthorised calls agrees across all five. The families differ markedly in overall security and in how often violations become committed effects, and only Granite shows a higher targeted ASR under Arabic instructions. A proper cross-family comparison with adequate power remains future work.
 
 ## Hypotheses
 
