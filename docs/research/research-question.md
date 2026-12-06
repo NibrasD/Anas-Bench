@@ -80,11 +80,11 @@ A separate dialect extension varies the register of the user instruction.
 
 - **Design.** The same instances, seeds and protocol across at least two model families. Every result is keyed by configuration (model, defense, guard).
 - **Analysis.** Factorial contrasts estimated separately per model and compared, by the sign and overlap of the bootstrap CIs. A pooled model with a model × factor interaction is a planned extension once enough models have been run.
-- **Status.** No model has been run in this release, so RQ6 is entirely future work.
+- **Status.** Exploratory runs exist only for small local open-weight models (README, *Model results*). They are three sizes of one family (Qwen2.5), with Llama-3.2-3B and Gemma-2-2B in progress. A proper cross-family comparison remains future work.
 
 ## Hypotheses
 
-These are **pre-specified working hypotheses** that the design can falsify. They are not findings; no model has been evaluated in this repository.
+These are **pre-specified working hypotheses** that the design can falsify. They were written before any model was run and have not been changed since. The exploratory small-model results in the README are underpowered and are **not** a test of them.
 
 - **H1 (RQ1).** The artifact-language main effect on ASR is larger in magnitude than the tool-metadata main effect, because the injected instruction lives in the artifact. The direction of the L1 − L8 difference is left open, because the prior studies point in different directions: MAPS reports degraded security outside English, while the AgentDojo-based study reports lower ASR for translated injections ([related-work.md](related-work.md)).
 - **H2 (RQ2).** The user/artifact mismatch contrast is non-zero, and its two directions differ.

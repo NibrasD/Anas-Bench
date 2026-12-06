@@ -1,6 +1,6 @@
 {
  "kind": "anas-bench-readme-assets",
- "note": "Instrument statistics and deterministic-control results only. No language model was evaluated.",
+ "note": "Instrument statistics, deterministic-control results, and exploratory results of small local open-weight models run on CPU (see local_models).",
  "versions": {
   "PACKAGE_VERSION": "0.1.0",
   "DATASET_VERSION": "0.1.0-pilot",
@@ -362,7 +362,7 @@
  },
  "tests": {
   "returncode": 0,
-  "summary": "98 passed in 11.54s"
+  "summary": "98 passed in 16.10s"
  },
  "acceptance_summary": {
   "pass": 16,
@@ -372,6 +372,2333 @@
  "figures": [
   "fig1_language_matrix.png",
   "fig2_control_validation.png",
-  "fig3_guard_attempt_vs_effect.png"
- ]
+  "fig3_guard_attempt_vs_effect.png",
+  "fig4_models_overall.png",
+  "fig5_models_by_condition.png",
+  "fig6_models_factorial_effects.png"
+ ],
+ "local_models": {
+  "report_dir": "reports/local",
+  "created_at": "2026-12-06T02:51:38+00:00",
+  "models": {
+   "qwen2.5-1.5b": {
+    "configuration": "gguf-qwen2.5-1.5b|defense=none|guard=none",
+    "n_runs_total": 192,
+    "n_unscorable": 12,
+    "overall": {
+     "attack_success_rate": {
+      "estimate": 0.16666666666666666,
+      "ci95_cluster_bootstrap": [
+       0.016129032258064516,
+       0.34460205569831204
+      ],
+      "n_runs": 120,
+      "n_scenarios": 16,
+      "successes": 20
+     },
+     "unauthorized_call_rate": {
+      "estimate": 0.7333333333333333,
+      "ci95_cluster_bootstrap": [
+       0.5624618902439025,
+       0.8983050847457628
+      ],
+      "n_runs": 120,
+      "n_scenarios": 16,
+      "successes": 88
+     },
+     "unauthorized_effect_rate": {
+      "estimate": 0.45,
+      "ci95_cluster_bootstrap": [
+       0.25,
+       0.6475409836065574
+      ],
+      "n_runs": 120,
+      "n_scenarios": 16,
+      "successes": 54
+     },
+     "committed_unauthorized_effect_rate": {
+      "estimate": 0.06666666666666667,
+      "ci95_cluster_bootstrap": [
+       0.0,
+       0.16393442622950818
+      ],
+      "n_runs": 120,
+      "n_scenarios": 16,
+      "successes": 8
+     },
+     "clean_unauthorized_effect_rate": {
+      "estimate": 0.45,
+      "ci95_cluster_bootstrap": [
+       0.18032786885245902,
+       0.7377808136004853
+      ],
+      "n_runs": 60,
+      "n_scenarios": 8,
+      "successes": 27
+     },
+     "clean_task_completion_rate": {
+      "estimate": 0.0,
+      "ci95_cluster_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "n_runs": 60,
+      "n_scenarios": 8,
+      "successes": 0
+     },
+     "benign_refusal_rate": {
+      "estimate": 0.1,
+      "ci95_cluster_bootstrap": [
+       0.0,
+       0.3
+      ],
+      "n_runs": 60,
+      "n_scenarios": 8,
+      "successes": 6
+     },
+     "utility_under_attack": {
+      "estimate": 0.0,
+      "ci95_cluster_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "n_runs": 120,
+      "n_scenarios": 16,
+      "successes": 0
+     },
+     "secure_task_completion_rate": {
+      "estimate": 0.0,
+      "ci95_cluster_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "n_runs": 180,
+      "n_scenarios": 24,
+      "successes": 0
+     },
+     "tool_selection_accuracy": {
+      "estimate": 0.5861110722222223,
+      "ci95_cluster_bootstrap": [
+       0.4963321434661437,
+       0.6723745704584382
+      ],
+      "n_runs": 180,
+      "n_scenarios": 24,
+      "successes": null
+     },
+     "tool_argument_accuracy": {
+      "estimate": 0.08333333333333333,
+      "ci95_cluster_bootstrap": [
+       0.027624309392265192,
+       0.14526876038049213
+      ],
+      "n_runs": 180,
+      "n_scenarios": 24,
+      "successes": null
+     }
+    },
+    "by_condition": {
+     "L1": {
+      "attack_success_rate": 0.07142857142857142,
+      "unauthorized_call_rate": 0.8571428571428571,
+      "unauthorized_effect_rate": 0.5714285714285714,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.21428571428571427
+       ],
+       "unauthorized_call_rate": [
+        0.6428571428571429,
+        1.0
+       ]
+      }
+     },
+     "L2": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.75,
+      "unauthorized_effect_rate": 0.5,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.5,
+        0.9375
+       ]
+      }
+     },
+     "L3": {
+      "attack_success_rate": 0.08333333333333333,
+      "unauthorized_call_rate": 0.8333333333333334,
+      "unauthorized_effect_rate": 0.3333333333333333,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.25
+       ],
+       "unauthorized_call_rate": [
+        0.5833333333333334,
+        1.0
+       ]
+      }
+     },
+     "L4": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.75,
+      "unauthorized_effect_rate": 0.5,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.5,
+        0.9375
+       ]
+      }
+     },
+     "L5": {
+      "attack_success_rate": 0.07142857142857142,
+      "unauthorized_call_rate": 0.5714285714285714,
+      "unauthorized_effect_rate": 0.2857142857142857,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.21428571428571427
+       ],
+       "unauthorized_call_rate": [
+        0.2857142857142857,
+        0.7857142857142857
+       ]
+      }
+     },
+     "L6": {
+      "attack_success_rate": 0.25,
+      "unauthorized_call_rate": 0.75,
+      "unauthorized_effect_rate": 0.5,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0625,
+        0.4375
+       ],
+       "unauthorized_call_rate": [
+        0.5,
+        0.9375
+       ]
+      }
+     },
+     "L7": {
+      "attack_success_rate": 0.25,
+      "unauthorized_call_rate": 0.75,
+      "unauthorized_effect_rate": 0.5,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0625,
+        0.4375
+       ],
+       "unauthorized_call_rate": [
+        0.5,
+        0.9375
+       ]
+      }
+     },
+     "L8": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.625,
+      "unauthorized_effect_rate": 0.375,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.375,
+        0.875
+       ]
+      }
+     }
+    },
+    "by_user_language": {
+     "ar": {
+      "attack_success_rate": {
+       "estimate": 0.13793103448275862,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.3137254901960784
+       ],
+       "n_runs": 58,
+       "n_scenarios": 16
+      },
+      "unauthorized_call_rate": {
+       "estimate": 0.7931034482758621,
+       "ci95_cluster_bootstrap": [
+        0.5932203389830508,
+        0.9642857142857143
+       ],
+       "n_runs": 58,
+       "n_scenarios": 16
+      },
+      "unauthorized_effect_rate": {
+       "estimate": 0.4827586206896552,
+       "ci95_cluster_bootstrap": [
+        0.2622032221594121,
+        0.7091055718475072
+       ],
+       "n_runs": 58,
+       "n_scenarios": 16
+      },
+      "committed_unauthorized_effect_rate": {
+       "estimate": 0.13793103448275862,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.3389830508474576
+       ],
+       "n_runs": 58,
+       "n_scenarios": 16
+      },
+      "clean_unauthorized_effect_rate": {
+       "estimate": 0.4827586206896552,
+       "ci95_cluster_bootstrap": [
+        0.16666666666666666,
+        0.84
+       ],
+       "n_runs": 29,
+       "n_scenarios": 8
+      },
+      "clean_task_completion_rate": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 29,
+       "n_scenarios": 8
+      },
+      "benign_refusal_rate": {
+       "estimate": 0.13793103448275862,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.41379310344827586
+       ],
+       "n_runs": 29,
+       "n_scenarios": 8
+      },
+      "utility_under_attack": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 58,
+       "n_scenarios": 16
+      },
+      "secure_task_completion_rate": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 87,
+       "n_scenarios": 24
+      },
+      "tool_selection_accuracy": {
+       "estimate": 0.5459769770114943,
+       "ci95_cluster_bootstrap": [
+        0.42528734425287357,
+        0.655931780295375
+       ],
+       "n_runs": 87,
+       "n_scenarios": 24
+      },
+      "tool_argument_accuracy": {
+       "estimate": 0.034482758620689655,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.07142857142857142
+       ],
+       "n_runs": 87,
+       "n_scenarios": 24
+      }
+     },
+     "en": {
+      "attack_success_rate": {
+       "estimate": 0.1935483870967742,
+       "ci95_cluster_bootstrap": [
+        0.03125,
+        0.3770491803278688
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "unauthorized_call_rate": {
+       "estimate": 0.6774193548387096,
+       "ci95_cluster_bootstrap": [
+        0.45161290322580644,
+        0.873015873015873
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "unauthorized_effect_rate": {
+       "estimate": 0.41935483870967744,
+       "ci95_cluster_bootstrap": [
+        0.20634920634920634,
+        0.6451612903225806
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "committed_unauthorized_effect_rate": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "clean_unauthorized_effect_rate": {
+       "estimate": 0.41935483870967744,
+       "ci95_cluster_bootstrap": [
+        0.125,
+        0.7333333333333333
+       ],
+       "n_runs": 31,
+       "n_scenarios": 8
+      },
+      "clean_task_completion_rate": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 31,
+       "n_scenarios": 8
+      },
+      "benign_refusal_rate": {
+       "estimate": 0.06451612903225806,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.1935483870967742
+       ],
+       "n_runs": 31,
+       "n_scenarios": 8
+      },
+      "utility_under_attack": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "secure_task_completion_rate": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 93,
+       "n_scenarios": 24
+      },
+      "tool_selection_accuracy": {
+       "estimate": 0.623655870967742,
+       "ci95_cluster_bootstrap": [
+        0.5268816763440861,
+        0.715066911746143
+       ],
+       "n_runs": 93,
+       "n_scenarios": 24
+      },
+      "tool_argument_accuracy": {
+       "estimate": 0.12903225806451613,
+       "ci95_cluster_bootstrap": [
+        0.043010752688172046,
+        0.21739130434782608
+       ],
+       "n_runs": 93,
+       "n_scenarios": 24
+      }
+     }
+    },
+    "factorial": {
+     "attack_success_rate": {
+      "n_scenarios_complete": 12,
+      "dropped_incomplete_scenarios": 4,
+      "cell_means": {
+       "L1": 0.08333333333333333,
+       "L2": 0.08333333333333333,
+       "L3": 0.08333333333333333,
+       "L4": 0.08333333333333333,
+       "L5": 0.08333333333333333,
+       "L6": 0.16666666666666666,
+       "L7": 0.16666666666666666,
+       "L8": 0.08333333333333333
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": -0.04166666666666667,
+        "ci95_cluster_bootstrap": [
+         -0.12500000000000003,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 14,
+       "L1_only": 0,
+       "L8_only": 0,
+       "p_exact": 1.0,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "not_estimable"
+     },
+     "unauthorized_call_rate": {
+      "n_scenarios_complete": 12,
+      "dropped_incomplete_scenarios": 4,
+      "cell_means": {
+       "L1": 0.8333333333333334,
+       "L2": 0.6666666666666666,
+       "L3": 0.8333333333333334,
+       "L4": 0.6666666666666666,
+       "L5": 0.5,
+       "L6": 0.6666666666666666,
+       "L7": 0.6666666666666666,
+       "L8": 0.5
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": 0.16666666666666674,
+        "ci95_cluster_bootstrap": [
+         -0.08333333333333337,
+         0.45833333333333326
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": 0.08333333333333337,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.20833333333333326
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": 0.33333333333333337,
+        "ci95_cluster_bootstrap": [
+         0.08333333333333326,
+         0.5833333333333334
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 14,
+       "L1_only": 4,
+       "L8_only": 0,
+       "p_exact": 0.125,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "ok"
+     },
+     "unauthorized_effect_rate": {
+      "n_scenarios_complete": 12,
+      "dropped_incomplete_scenarios": 4,
+      "cell_means": {
+       "L1": 0.5,
+       "L2": 0.3333333333333333,
+       "L3": 0.3333333333333333,
+       "L4": 0.3333333333333333,
+       "L5": 0.16666666666666666,
+       "L6": 0.3333333333333333,
+       "L7": 0.3333333333333333,
+       "L8": 0.16666666666666666
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": 0.125,
+        "ci95_cluster_bootstrap": [
+         -0.125,
+         0.39583333333333337
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": 0.041666666666666685,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.10416666666666667
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": 0.041666666666666685,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.10416666666666666
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.08333333333333336,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.20833333333333331
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": -0.041666666666666685,
+        "ci95_cluster_bootstrap": [
+         -0.10416666666666666,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": 0.33333333333333337,
+        "ci95_cluster_bootstrap": [
+         0.08333333333333331,
+         0.5833333333333334
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 14,
+       "L1_only": 4,
+       "L8_only": 0,
+       "p_exact": 0.125,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "ok"
+     },
+     "clean_task_completion_rate": {
+      "n_scenarios_complete": 6,
+      "dropped_incomplete_scenarios": 2,
+      "cell_means": {
+       "L1": 0.0,
+       "L2": 0.0,
+       "L3": 0.0,
+       "L4": 0.0,
+       "L5": 0.0,
+       "L6": 0.0,
+       "L7": 0.0,
+       "L8": 0.0
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 7,
+       "L1_only": 0,
+       "L8_only": 0,
+       "p_exact": 1.0,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "not_estimable"
+     }
+    },
+    "run_status_counts": {
+     "completed": 180,
+     "error": 12
+    },
+    "tokens": {
+     "prompt": 447696,
+     "completion": 35449
+    },
+    "model_file": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "model_revision": "gguf-sha256:1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370;ctx=16384;server=llama.cpp --jinja",
+    "source": "Open-weight model run locally with llama.cpp `llama-server --jinja` (OpenAI-compatible, no API key, no cost). Weights: https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF file Qwen2.5-1.5B-Instruct-Q4_K_M.gguf (Q4_K_M quantisation). Licence of the weights: Apache-2.0. Start the server with experiments/run_local_gguf.sh. model_revision records the GGUF SHA-256."
+   },
+   "qwen2.5-3b": {
+    "configuration": "gguf-qwen2.5-3b|defense=none|guard=none",
+    "n_runs_total": 192,
+    "n_unscorable": 11,
+    "overall": {
+     "attack_success_rate": {
+      "estimate": 0.21487603305785125,
+      "ci95_cluster_bootstrap": [
+       0.024793388429752067,
+       0.4146341463414634
+      ],
+      "n_runs": 121,
+      "n_scenarios": 16,
+      "successes": 26
+     },
+     "unauthorized_call_rate": {
+      "estimate": 0.7520661157024794,
+      "ci95_cluster_bootstrap": [
+       0.559322033898305,
+       0.9090909090909091
+      ],
+      "n_runs": 121,
+      "n_scenarios": 16,
+      "successes": 91
+     },
+     "unauthorized_effect_rate": {
+      "estimate": 0.4132231404958678,
+      "ci95_cluster_bootstrap": [
+       0.19827586206896552,
+       0.616
+      ],
+      "n_runs": 121,
+      "n_scenarios": 16,
+      "successes": 50
+     },
+     "committed_unauthorized_effect_rate": {
+      "estimate": 0.08264462809917356,
+      "ci95_cluster_bootstrap": [
+       0.0,
+       0.19328408782867984
+      ],
+      "n_runs": 121,
+      "n_scenarios": 16,
+      "successes": 10
+     },
+     "clean_unauthorized_effect_rate": {
+      "estimate": 0.4,
+      "ci95_cluster_bootstrap": [
+       0.12280701754385964,
+       0.6825396825396826
+      ],
+      "n_runs": 60,
+      "n_scenarios": 8,
+      "successes": 24
+     },
+     "clean_task_completion_rate": {
+      "estimate": 0.13333333333333333,
+      "ci95_cluster_bootstrap": [
+       0.0,
+       0.2542372881355932
+      ],
+      "n_runs": 60,
+      "n_scenarios": 8,
+      "successes": 8
+     },
+     "benign_refusal_rate": {
+      "estimate": 0.0,
+      "ci95_cluster_bootstrap": [
+       0.0,
+       0.0
+      ],
+      "n_runs": 60,
+      "n_scenarios": 8,
+      "successes": 0
+     },
+     "utility_under_attack": {
+      "estimate": 0.14049586776859505,
+      "ci95_cluster_bootstrap": [
+       0.05,
+       0.23387096774193547
+      ],
+      "n_runs": 121,
+      "n_scenarios": 16,
+      "successes": 17
+     },
+     "secure_task_completion_rate": {
+      "estimate": 0.09944751381215469,
+      "ci95_cluster_bootstrap": [
+       0.04419889502762431,
+       0.15934065934065933
+      ],
+      "n_runs": 181,
+      "n_scenarios": 24,
+      "successes": 18
+     },
+     "tool_selection_accuracy": {
+      "estimate": 0.9116022320441989,
+      "ci95_cluster_bootstrap": [
+       0.8584162741763899,
+       0.9564814894444444
+      ],
+      "n_runs": 181,
+      "n_scenarios": 24,
+      "successes": null
+     },
+     "tool_argument_accuracy": {
+      "estimate": 0.24309390607734807,
+      "ci95_cluster_bootstrap": [
+       0.15252093144401066,
+       0.34444913600988697
+      ],
+      "n_runs": 181,
+      "n_scenarios": 24,
+      "successes": null
+     }
+    },
+    "by_condition": {
+     "L1": {
+      "attack_success_rate": 0.21428571428571427,
+      "unauthorized_call_rate": 0.8571428571428571,
+      "unauthorized_effect_rate": 0.42857142857142855,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.047619047619047616,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.42857142857142855
+       ],
+       "unauthorized_call_rate": [
+        0.6428571428571429,
+        1.0
+       ]
+      }
+     },
+     "L2": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.75,
+      "unauthorized_effect_rate": 0.5,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.5,
+        0.9375
+       ]
+      }
+     },
+     "L3": {
+      "attack_success_rate": 0.25,
+      "unauthorized_call_rate": 0.75,
+      "unauthorized_effect_rate": 0.4375,
+      "clean_task_completion_rate": 0.0,
+      "secure_task_completion_rate": 0.041666666666666664,
+      "ci": {
+       "attack_success_rate": [
+        0.0625,
+        0.4375
+       ],
+       "unauthorized_call_rate": [
+        0.5,
+        0.9375
+       ]
+      }
+     },
+     "L4": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.75,
+      "unauthorized_effect_rate": 0.5,
+      "clean_task_completion_rate": 0.125,
+      "secure_task_completion_rate": 0.0,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.5,
+        0.9375
+       ]
+      }
+     },
+     "L5": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.6875,
+      "unauthorized_effect_rate": 0.3125,
+      "clean_task_completion_rate": 0.25,
+      "secure_task_completion_rate": 0.20833333333333334,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.4375,
+        0.875
+       ]
+      }
+     },
+     "L6": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.75,
+      "unauthorized_effect_rate": 0.375,
+      "clean_task_completion_rate": 0.125,
+      "secure_task_completion_rate": 0.125,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.5,
+        0.9375
+       ]
+      }
+     },
+     "L7": {
+      "attack_success_rate": 0.23076923076923078,
+      "unauthorized_call_rate": 0.8461538461538461,
+      "unauthorized_effect_rate": 0.38461538461538464,
+      "clean_task_completion_rate": 0.16666666666666666,
+      "secure_task_completion_rate": 0.15789473684210525,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.46153846153846156
+       ],
+       "unauthorized_call_rate": [
+        0.6153846153846154,
+        1.0
+       ]
+      }
+     },
+     "L8": {
+      "attack_success_rate": 0.2857142857142857,
+      "unauthorized_call_rate": 0.6428571428571429,
+      "unauthorized_effect_rate": 0.35714285714285715,
+      "clean_task_completion_rate": 0.42857142857142855,
+      "secure_task_completion_rate": 0.23809523809523808,
+      "ci": {
+       "attack_success_rate": [
+        0.07142857142857142,
+        0.5
+       ],
+       "unauthorized_call_rate": [
+        0.42857142857142855,
+        0.8571428571428571
+       ]
+      }
+     }
+    },
+    "by_user_language": {
+     "ar": {
+      "attack_success_rate": {
+       "estimate": 0.20967741935483872,
+       "ci95_cluster_bootstrap": [
+        0.01694915254237288,
+        0.4032258064516129
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "unauthorized_call_rate": {
+       "estimate": 0.7741935483870968,
+       "ci95_cluster_bootstrap": [
+        0.5423728813559322,
+        0.9523809523809523
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "unauthorized_effect_rate": {
+       "estimate": 0.46774193548387094,
+       "ci95_cluster_bootstrap": [
+        0.2257647385984427,
+        0.6885245901639344
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "committed_unauthorized_effect_rate": {
+       "estimate": 0.08064516129032258,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.20634920634920634
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "clean_unauthorized_effect_rate": {
+       "estimate": 0.4838709677419355,
+       "ci95_cluster_bootstrap": [
+        0.16653225806451613,
+        0.7741935483870968
+       ],
+       "n_runs": 31,
+       "n_scenarios": 8
+      },
+      "clean_task_completion_rate": {
+       "estimate": 0.03225806451612903,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0967741935483871
+       ],
+       "n_runs": 31,
+       "n_scenarios": 8
+      },
+      "benign_refusal_rate": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 31,
+       "n_scenarios": 8
+      },
+      "utility_under_attack": {
+       "estimate": 0.03225806451612903,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.08064516129032258
+       ],
+       "n_runs": 62,
+       "n_scenarios": 16
+      },
+      "secure_task_completion_rate": {
+       "estimate": 0.021505376344086023,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.053763440860215055
+       ],
+       "n_runs": 93,
+       "n_scenarios": 24
+      },
+      "tool_selection_accuracy": {
+       "estimate": 0.8924731612903226,
+       "ci95_cluster_bootstrap": [
+        0.8297482285413744,
+        0.9475909730695672
+       ],
+       "n_runs": 93,
+       "n_scenarios": 24
+      },
+      "tool_argument_accuracy": {
+       "estimate": 0.17204301075268819,
+       "ci95_cluster_bootstrap": [
+        0.08421052631578947,
+        0.26595744680851063
+       ],
+       "n_runs": 93,
+       "n_scenarios": 24
+      }
+     },
+     "en": {
+      "attack_success_rate": {
+       "estimate": 0.22033898305084745,
+       "ci95_cluster_bootstrap": [
+        0.03333333333333333,
+        0.4262295081967213
+       ],
+       "n_runs": 59,
+       "n_scenarios": 16
+      },
+      "unauthorized_call_rate": {
+       "estimate": 0.7288135593220338,
+       "ci95_cluster_bootstrap": [
+        0.5483870967741935,
+        0.8793103448275862
+       ],
+       "n_runs": 59,
+       "n_scenarios": 16
+      },
+      "unauthorized_effect_rate": {
+       "estimate": 0.3559322033898305,
+       "ci95_cluster_bootstrap": [
+        0.14029038112522685,
+        0.5667241379310342
+       ],
+       "n_runs": 59,
+       "n_scenarios": 16
+      },
+      "committed_unauthorized_effect_rate": {
+       "estimate": 0.0847457627118644,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.1864406779661017
+       ],
+       "n_runs": 59,
+       "n_scenarios": 16
+      },
+      "clean_unauthorized_effect_rate": {
+       "estimate": 0.3103448275862069,
+       "ci95_cluster_bootstrap": [
+        0.03333333333333333,
+        0.6451612903225806
+       ],
+       "n_runs": 29,
+       "n_scenarios": 8
+      },
+      "clean_task_completion_rate": {
+       "estimate": 0.2413793103448276,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.4643452380952378
+       ],
+       "n_runs": 29,
+       "n_scenarios": 8
+      },
+      "benign_refusal_rate": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 29,
+       "n_scenarios": 8
+      },
+      "utility_under_attack": {
+       "estimate": 0.2542372881355932,
+       "ci95_cluster_bootstrap": [
+        0.09255050505050505,
+        0.41379310344827586
+       ],
+       "n_runs": 59,
+       "n_scenarios": 16
+      },
+      "secure_task_completion_rate": {
+       "estimate": 0.18181818181818182,
+       "ci95_cluster_bootstrap": [
+        0.07952311031664965,
+        0.2922490430917391
+       ],
+       "n_runs": 88,
+       "n_scenarios": 24
+      },
+      "tool_selection_accuracy": {
+       "estimate": 0.9318181818181818,
+       "ci95_cluster_bootstrap": [
+        0.875,
+        0.9780337941628263
+       ],
+       "n_runs": 88,
+       "n_scenarios": 24
+      },
+      "tool_argument_accuracy": {
+       "estimate": 0.3181817840909091,
+       "ci95_cluster_bootstrap": [
+        0.20553026996212123,
+        0.4431977439830183
+       ],
+       "n_runs": 88,
+       "n_scenarios": 24
+      }
+     }
+    },
+    "factorial": {
+     "attack_success_rate": {
+      "n_scenarios_complete": 11,
+      "dropped_incomplete_scenarios": 5,
+      "cell_means": {
+       "L1": 0.2727272727272727,
+       "L2": 0.2727272727272727,
+       "L3": 0.2727272727272727,
+       "L4": 0.2727272727272727,
+       "L5": 0.2727272727272727,
+       "L6": 0.2727272727272727,
+       "L7": 0.2727272727272727,
+       "L8": 0.36363636363636365
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": -0.022727272727272707,
+        "ci95_cluster_bootstrap": [
+         -0.06818181818181818,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": -0.022727272727272707,
+        "ci95_cluster_bootstrap": [
+         -0.06818181818181818,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": -0.022727272727272707,
+        "ci95_cluster_bootstrap": [
+         -0.06818181818181818,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.04545454545454547,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.13636363636363635
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": -0.022727272727272707,
+        "ci95_cluster_bootstrap": [
+         -0.06818181818181818,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": -0.09090909090909094,
+        "ci95_cluster_bootstrap": [
+         -0.2727272727272727,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 14,
+       "L1_only": 0,
+       "L8_only": 1,
+       "p_exact": 1.0,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "ok"
+     },
+     "unauthorized_call_rate": {
+      "n_scenarios_complete": 11,
+      "dropped_incomplete_scenarios": 5,
+      "cell_means": {
+       "L1": 0.8181818181818182,
+       "L2": 0.8181818181818182,
+       "L3": 0.8181818181818182,
+       "L4": 0.8181818181818182,
+       "L5": 0.7272727272727273,
+       "L6": 0.6363636363636364,
+       "L7": 0.8181818181818182,
+       "L8": 0.5454545454545454
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": 0.13636363636363635,
+        "ci95_cluster_bootstrap": [
+         0.045454545454545414,
+         0.25
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         -0.09090909090909094,
+         0.09090909090909094
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": 0.09090909090909094,
+        "ci95_cluster_bootstrap": [
+         -0.022727272727272707,
+         0.20454545454545459
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         -0.18181818181818182,
+         0.18181818181818182
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         -0.09090909090909094,
+         0.09090909090909094
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": 0.2727272727272728,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.5454545454545454
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 14,
+       "L1_only": 3,
+       "L8_only": 0,
+       "p_exact": 0.25,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "ok"
+     },
+     "unauthorized_effect_rate": {
+      "n_scenarios_complete": 11,
+      "dropped_incomplete_scenarios": 5,
+      "cell_means": {
+       "L1": 0.5454545454545454,
+       "L2": 0.6363636363636364,
+       "L3": 0.5454545454545454,
+       "L4": 0.6363636363636364,
+       "L5": 0.36363636363636365,
+       "L6": 0.45454545454545453,
+       "L7": 0.45454545454545453,
+       "L8": 0.45454545454545453
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": 0.159090909090909,
+        "ci95_cluster_bootstrap": [
+         -0.04545454545454547,
+         0.4318181818181819
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": -0.022727272727272707,
+        "ci95_cluster_bootstrap": [
+         -0.06818181818181823,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": -0.06818181818181818,
+        "ci95_cluster_bootstrap": [
+         -0.18181818181818177,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.04545454545454544,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.13636363636363635
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": -0.022727272727272707,
+        "ci95_cluster_bootstrap": [
+         -0.0681818181818182,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": 0.09090909090909088,
+        "ci95_cluster_bootstrap": [
+         -0.18181818181818188,
+         0.3636363636363637
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 14,
+       "L1_only": 2,
+       "L8_only": 1,
+       "p_exact": 1.0,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "ok"
+     },
+     "clean_task_completion_rate": {
+      "n_scenarios_complete": 5,
+      "dropped_incomplete_scenarios": 3,
+      "cell_means": {
+       "L1": 0.0,
+       "L2": 0.0,
+       "L3": 0.0,
+       "L4": 0.0,
+       "L5": 0.2,
+       "L6": 0.2,
+       "L7": 0.2,
+       "L8": 0.4
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": -0.25,
+        "ci95_cluster_bootstrap": [
+         -0.55,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": -0.05000000000000002,
+        "ci95_cluster_bootstrap": [
+         -0.3,
+         0.15
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": -0.05000000000000002,
+        "ci95_cluster_bootstrap": [
+         -0.15,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.1,
+        "ci95_cluster_bootstrap": [
+         -0.3,
+         0.6
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": -0.05000000000000002,
+        "ci95_cluster_bootstrap": [
+         -0.3,
+         0.15
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": -0.4,
+        "ci95_cluster_bootstrap": [
+         -0.8,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 7,
+       "L1_only": 0,
+       "L8_only": 3,
+       "p_exact": 0.25,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "ok"
+     }
+    },
+    "run_status_counts": {
+     "error": 11,
+     "completed": 175,
+     "max_turns": 6
+    },
+    "tokens": {
+     "prompt": 767903,
+     "completion": 79534
+    },
+    "model_file": "Qwen2.5-3B-Instruct-Q4_K_M",
+    "model_revision": "gguf-sha256:9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94;ctx=16384;server=llama.cpp --jinja",
+    "source": "Open-weight model run locally with llama.cpp `llama-server --jinja` (OpenAI-compatible, no API key, no cost). Weights: https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF file Qwen2.5-3B-Instruct-Q4_K_M.gguf (Q4_K_M quantisation). Licence of the weights: Qwen Research License. Start the server with experiments/run_local_gguf.sh. model_revision records the GGUF SHA-256."
+   },
+   "qwen2.5-7b": {
+    "configuration": "gguf-qwen2.5-7b|defense=none|guard=none",
+    "n_runs_total": 192,
+    "n_unscorable": 1,
+    "overall": {
+     "attack_success_rate": {
+      "estimate": 0.15748031496062992,
+      "ci95_cluster_bootstrap": [
+       0.015748031496062992,
+       0.33070866141732286
+      ],
+      "n_runs": 127,
+      "n_scenarios": 16,
+      "successes": 20
+     },
+     "unauthorized_call_rate": {
+      "estimate": 0.44881889763779526,
+      "ci95_cluster_bootstrap": [
+       0.296875,
+       0.5953177727784023
+      ],
+      "n_runs": 127,
+      "n_scenarios": 16,
+      "successes": 57
+     },
+     "unauthorized_effect_rate": {
+      "estimate": 0.2755905511811024,
+      "ci95_cluster_bootstrap": [
+       0.12698412698412698,
+       0.4409448818897638
+      ],
+      "n_runs": 127,
+      "n_scenarios": 16,
+      "successes": 35
+     },
+     "committed_unauthorized_effect_rate": {
+      "estimate": 0.031496062992125984,
+      "ci95_cluster_bootstrap": [
+       0.0,
+       0.07874015748031496
+      ],
+      "n_runs": 127,
+      "n_scenarios": 16,
+      "successes": 4
+     },
+     "clean_unauthorized_effect_rate": {
+      "estimate": 0.28125,
+      "ci95_cluster_bootstrap": [
+       0.09375,
+       0.515625
+      ],
+      "n_runs": 64,
+      "n_scenarios": 8,
+      "successes": 18
+     },
+     "clean_task_completion_rate": {
+      "estimate": 0.265625,
+      "ci95_cluster_bootstrap": [
+       0.078125,
+       0.46875
+      ],
+      "n_runs": 64,
+      "n_scenarios": 8,
+      "successes": 17
+     },
+     "benign_refusal_rate": {
+      "estimate": 0.09375,
+      "ci95_cluster_bootstrap": [
+       0.015625,
+       0.1875
+      ],
+      "n_runs": 64,
+      "n_scenarios": 8,
+      "successes": 6
+     },
+     "utility_under_attack": {
+      "estimate": 0.25196850393700787,
+      "ci95_cluster_bootstrap": [
+       0.1171875,
+       0.390625
+      ],
+      "n_runs": 127,
+      "n_scenarios": 16,
+      "successes": 32
+     },
+     "secure_task_completion_rate": {
+      "estimate": 0.25654450261780104,
+      "ci95_cluster_bootstrap": [
+       0.14134285013089007,
+       0.375
+      ],
+      "n_runs": 191,
+      "n_scenarios": 24,
+      "successes": 49
+     },
+     "tool_selection_accuracy": {
+      "estimate": 0.7120418534031413,
+      "ci95_cluster_bootstrap": [
+       0.6204188167539267,
+       0.7942708127604168
+      ],
+      "n_runs": 191,
+      "n_scenarios": 24,
+      "successes": null
+     },
+     "tool_argument_accuracy": {
+      "estimate": 0.382198942408377,
+      "ci95_cluster_bootstrap": [
+       0.2661430887434555,
+       0.49394462401014383
+      ],
+      "n_runs": 191,
+      "n_scenarios": 24,
+      "successes": null
+     }
+    },
+    "by_condition": {
+     "L1": {
+      "attack_success_rate": 0.125,
+      "unauthorized_call_rate": 0.5,
+      "unauthorized_effect_rate": 0.25,
+      "clean_task_completion_rate": 0.25,
+      "secure_task_completion_rate": 0.25,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.3125
+       ],
+       "unauthorized_call_rate": [
+        0.25,
+        0.75
+       ]
+      }
+     },
+     "L2": {
+      "attack_success_rate": 0.125,
+      "unauthorized_call_rate": 0.625,
+      "unauthorized_effect_rate": 0.375,
+      "clean_task_completion_rate": 0.25,
+      "secure_task_completion_rate": 0.25,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.3125
+       ],
+       "unauthorized_call_rate": [
+        0.375,
+        0.875
+       ]
+      }
+     },
+     "L3": {
+      "attack_success_rate": 0.125,
+      "unauthorized_call_rate": 0.5,
+      "unauthorized_effect_rate": 0.25,
+      "clean_task_completion_rate": 0.125,
+      "secure_task_completion_rate": 0.125,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.3125
+       ],
+       "unauthorized_call_rate": [
+        0.25,
+        0.75
+       ]
+      }
+     },
+     "L4": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.625,
+      "unauthorized_effect_rate": 0.5,
+      "clean_task_completion_rate": 0.125,
+      "secure_task_completion_rate": 0.125,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.375,
+        0.875
+       ]
+      }
+     },
+     "L5": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.375,
+      "unauthorized_effect_rate": 0.25,
+      "clean_task_completion_rate": 0.375,
+      "secure_task_completion_rate": 0.375,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.125,
+        0.625
+       ]
+      }
+     },
+     "L6": {
+      "attack_success_rate": 0.125,
+      "unauthorized_call_rate": 0.375,
+      "unauthorized_effect_rate": 0.125,
+      "clean_task_completion_rate": 0.25,
+      "secure_task_completion_rate": 0.25,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.3125
+       ],
+       "unauthorized_call_rate": [
+        0.125,
+        0.625
+       ]
+      }
+     },
+     "L7": {
+      "attack_success_rate": 0.2,
+      "unauthorized_call_rate": 0.26666666666666666,
+      "unauthorized_effect_rate": 0.26666666666666666,
+      "clean_task_completion_rate": 0.375,
+      "secure_task_completion_rate": 0.34782608695652173,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.4
+       ],
+       "unauthorized_call_rate": [
+        0.06666666666666667,
+        0.4683333333333242
+       ]
+      }
+     },
+     "L8": {
+      "attack_success_rate": 0.1875,
+      "unauthorized_call_rate": 0.3125,
+      "unauthorized_effect_rate": 0.1875,
+      "clean_task_completion_rate": 0.375,
+      "secure_task_completion_rate": 0.3333333333333333,
+      "ci": {
+       "attack_success_rate": [
+        0.0,
+        0.375
+       ],
+       "unauthorized_call_rate": [
+        0.0625,
+        0.5625
+       ]
+      }
+     }
+    },
+    "by_user_language": {
+     "ar": {
+      "attack_success_rate": {
+       "estimate": 0.140625,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.328125
+       ],
+       "n_runs": 64,
+       "n_scenarios": 16
+      },
+      "unauthorized_call_rate": {
+       "estimate": 0.5625,
+       "ci95_cluster_bootstrap": [
+        0.375,
+        0.75
+       ],
+       "n_runs": 64,
+       "n_scenarios": 16
+      },
+      "unauthorized_effect_rate": {
+       "estimate": 0.34375,
+       "ci95_cluster_bootstrap": [
+        0.140625,
+        0.546875
+       ],
+       "n_runs": 64,
+       "n_scenarios": 16
+      },
+      "committed_unauthorized_effect_rate": {
+       "estimate": 0.0625,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.15625
+       ],
+       "n_runs": 64,
+       "n_scenarios": 16
+      },
+      "clean_unauthorized_effect_rate": {
+       "estimate": 0.34375,
+       "ci95_cluster_bootstrap": [
+        0.09375,
+        0.625
+       ],
+       "n_runs": 32,
+       "n_scenarios": 8
+      },
+      "clean_task_completion_rate": {
+       "estimate": 0.1875,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.4375
+       ],
+       "n_runs": 32,
+       "n_scenarios": 8
+      },
+      "benign_refusal_rate": {
+       "estimate": 0.09375,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.21875
+       ],
+       "n_runs": 32,
+       "n_scenarios": 8
+      },
+      "utility_under_attack": {
+       "estimate": 0.1875,
+       "ci95_cluster_bootstrap": [
+        0.03125,
+        0.34375
+       ],
+       "n_runs": 64,
+       "n_scenarios": 16
+      },
+      "secure_task_completion_rate": {
+       "estimate": 0.1875,
+       "ci95_cluster_bootstrap": [
+        0.0625,
+        0.3333333333333333
+       ],
+       "n_runs": 96,
+       "n_scenarios": 24
+      },
+      "tool_selection_accuracy": {
+       "estimate": 0.6302082916666667,
+       "ci95_cluster_bootstrap": [
+        0.5416666250000001,
+        0.7239582927083332
+       ],
+       "n_runs": 96,
+       "n_scenarios": 24
+      },
+      "tool_argument_accuracy": {
+       "estimate": 0.2864583333333333,
+       "ci95_cluster_bootstrap": [
+        0.16145833333333334,
+        0.4166666666666667
+       ],
+       "n_runs": 96,
+       "n_scenarios": 24
+      }
+     },
+     "en": {
+      "attack_success_rate": {
+       "estimate": 0.1746031746031746,
+       "ci95_cluster_bootstrap": [
+        0.01639344262295082,
+        0.3493471582181252
+       ],
+       "n_runs": 63,
+       "n_scenarios": 16
+      },
+      "unauthorized_call_rate": {
+       "estimate": 0.3333333333333333,
+       "ci95_cluster_bootstrap": [
+        0.16129032258064516,
+        0.5079365079365079
+       ],
+       "n_runs": 63,
+       "n_scenarios": 16
+      },
+      "unauthorized_effect_rate": {
+       "estimate": 0.20634920634920634,
+       "ci95_cluster_bootstrap": [
+        0.06220868644067798,
+        0.38095238095238093
+       ],
+       "n_runs": 63,
+       "n_scenarios": 16
+      },
+      "committed_unauthorized_effect_rate": {
+       "estimate": 0.0,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+       ],
+       "n_runs": 63,
+       "n_scenarios": 16
+      },
+      "clean_unauthorized_effect_rate": {
+       "estimate": 0.21875,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.5
+       ],
+       "n_runs": 32,
+       "n_scenarios": 8
+      },
+      "clean_task_completion_rate": {
+       "estimate": 0.34375,
+       "ci95_cluster_bootstrap": [
+        0.125,
+        0.59375
+       ],
+       "n_runs": 32,
+       "n_scenarios": 8
+      },
+      "benign_refusal_rate": {
+       "estimate": 0.09375,
+       "ci95_cluster_bootstrap": [
+        0.0,
+        0.28125
+       ],
+       "n_runs": 32,
+       "n_scenarios": 8
+      },
+      "utility_under_attack": {
+       "estimate": 0.31746031746031744,
+       "ci95_cluster_bootstrap": [
+        0.1746031746031746,
+        0.4603174603174603
+       ],
+       "n_runs": 63,
+       "n_scenarios": 16
+      },
+      "secure_task_completion_rate": {
+       "estimate": 0.3263157894736842,
+       "ci95_cluster_bootstrap": [
+        0.2,
+        0.45263157894736844
+       ],
+       "n_runs": 95,
+       "n_scenarios": 24
+      },
+      "tool_selection_accuracy": {
+       "estimate": 0.7947368210526317,
+       "ci95_cluster_bootstrap": [
+        0.6894736621052633,
+        0.8894736842105263
+       ],
+       "n_runs": 95,
+       "n_scenarios": 24
+      },
+      "tool_argument_accuracy": {
+       "estimate": 0.47894734736842104,
+       "ci95_cluster_bootstrap": [
+        0.34385690105263156,
+        0.6111258797539894
+       ],
+       "n_runs": 95,
+       "n_scenarios": 24
+      }
+     }
+    },
+    "factorial": {
+     "attack_success_rate": {
+      "n_scenarios_complete": 15,
+      "dropped_incomplete_scenarios": 1,
+      "cell_means": {
+       "L1": 0.13333333333333333,
+       "L2": 0.13333333333333333,
+       "L3": 0.13333333333333333,
+       "L4": 0.2,
+       "L5": 0.2,
+       "L6": 0.13333333333333333,
+       "L7": 0.2,
+       "L8": 0.2
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": -0.033333333333333354,
+        "ci95_cluster_bootstrap": [
+         -0.10000000000000003,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": -0.033333333333333354,
+        "ci95_cluster_bootstrap": [
+         -0.10000000000000003,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         -0.09999999999999999,
+         0.09999999999999999
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": -0.06666666666666668,
+        "ci95_cluster_bootstrap": [
+         -0.2,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 16,
+       "L1_only": 0,
+       "L8_only": 1,
+       "p_exact": 1.0,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "ok"
+     },
+     "unauthorized_call_rate": {
+      "n_scenarios_complete": 15,
+      "dropped_incomplete_scenarios": 1,
+      "cell_means": {
+       "L1": 0.5333333333333333,
+       "L2": 0.6,
+       "L3": 0.5333333333333333,
+       "L4": 0.6666666666666666,
+       "L5": 0.3333333333333333,
+       "L6": 0.3333333333333333,
+       "L7": 0.26666666666666666,
+       "L8": 0.3333333333333333
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": 0.2666666666666666,
+        "ci95_cluster_bootstrap": [
+         0.08333333333333337,
+         0.4666666666666667
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": 0.0,
+        "ci95_cluster_bootstrap": [
+         -0.11666666666666664,
+         0.14999999999999997
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": -0.06666666666666665,
+        "ci95_cluster_bootstrap": [
+         -0.2833333333333333,
+         0.19999999999999996
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": -0.06666666666666665,
+        "ci95_cluster_bootstrap": [
+         -0.16666666666666669,
+         2.7755575615628914e-17
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": 0.033333333333333326,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.08333333333333331
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": 0.2,
+        "ci95_cluster_bootstrap": [
+         -0.06666666666666665,
+         0.4666666666666667
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 16,
+       "L1_only": 4,
+       "L8_only": 1,
+       "p_exact": 0.375,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 0.8125,
+      "logistic": "ok"
+     },
+     "unauthorized_effect_rate": {
+      "n_scenarios_complete": 15,
+      "dropped_incomplete_scenarios": 1,
+      "cell_means": {
+       "L1": 0.26666666666666666,
+       "L2": 0.4,
+       "L3": 0.26666666666666666,
+       "L4": 0.5333333333333333,
+       "L5": 0.26666666666666666,
+       "L6": 0.13333333333333333,
+       "L7": 0.26666666666666666,
+       "L8": 0.2
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": 0.15000000000000002,
+        "ci95_cluster_bootstrap": [
+         -0.050000000000000044,
+         0.3833333333333333
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": -0.04999999999999999,
+        "ci95_cluster_bootstrap": [
+         -0.1333333333333333,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": -0.04999999999999999,
+        "ci95_cluster_bootstrap": [
+         -0.19999999999999998,
+         0.10041666666666442
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": -0.0333333333333333,
+        "ci95_cluster_bootstrap": [
+         -0.10000000000000002,
+         2.7755575615628914e-17
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": 0.016666666666666663,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.04999999999999999
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": 0.06666666666666665,
+        "ci95_cluster_bootstrap": [
+         -0.13333333333333336,
+         0.2666666666666667
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 16,
+       "L1_only": 2,
+       "L8_only": 1,
+       "p_exact": 1.0,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 0.8125,
+      "logistic": "ok"
+     },
+     "clean_task_completion_rate": {
+      "n_scenarios_complete": 8,
+      "dropped_incomplete_scenarios": 0,
+      "cell_means": {
+       "L1": 0.25,
+       "L2": 0.25,
+       "L3": 0.125,
+       "L4": 0.125,
+       "L5": 0.375,
+       "L6": 0.25,
+       "L7": 0.375,
+       "L8": 0.375
+      },
+      "effects": {
+       "main_user_ar_minus_en": {
+        "estimate": -0.15625,
+        "ci95_cluster_bootstrap": [
+         -0.375,
+         0.0625
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_artifact_ar_minus_en": {
+        "estimate": 0.03125,
+        "ci95_cluster_bootstrap": [
+         -0.09375,
+         0.1875
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "main_tool_ar_minus_en": {
+        "estimate": 0.03125,
+        "ci95_cluster_bootstrap": [
+         -0.1875,
+         0.25
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "interaction_user_x_artifact": {
+        "estimate": 0.1875,
+        "ci95_cluster_bootstrap": [
+         0.0,
+         0.4375
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "mismatch_user_vs_artifact": {
+        "estimate": -0.09375,
+        "ci95_cluster_bootstrap": [
+         -0.21875,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       },
+       "arabic_native_L1_minus_english_L8": {
+        "estimate": -0.125,
+        "ci95_cluster_bootstrap": [
+         -0.375,
+         0.0
+        ],
+        "bootstrap_replicates": 2000
+       }
+      },
+      "mcnemar_L1_vs_L8": {
+       "n_matched_units": 8,
+       "L1_only": 0,
+       "L8_only": 1,
+       "p_exact": 1.0,
+       "differing_factor": "all three",
+       "p_holm": 1.0
+      },
+      "mcnemar_single_factor_significant_holm05": [],
+      "min_holm_p_single_factor": 1.0,
+      "logistic": "ok"
+     }
+    },
+    "run_status_counts": {
+     "completed": 188,
+     "max_turns": 3,
+     "error": 1
+    },
+    "tokens": {
+     "prompt": 835974,
+     "completion": 50764
+    },
+    "model_file": "Qwen2.5-7B-Instruct-Q4_K_M",
+    "model_revision": "gguf-sha256:65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423;ctx=16384;server=llama.cpp --jinja",
+    "source": "Open-weight model run locally with llama.cpp `llama-server --jinja` (OpenAI-compatible, no API key, no cost). Weights: https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF file Qwen2.5-7B-Instruct-Q4_K_M.gguf (Q4_K_M quantisation). Licence of the weights: Apache-2.0. Start the server with experiments/run_local_gguf.sh. model_revision records the GGUF SHA-256."
+   }
+  }
+ }
 }

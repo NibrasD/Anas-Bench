@@ -249,6 +249,13 @@ def local_model_results() -> dict | None:
                                          "unauthorized_effect_rate", "clean_task_completion_rate", "secure_task_completion_rate") if m in row["metrics"]}
         cond[g["language_condition"]]["ci"] = {m: row["metrics"][m].get("ci95_cluster_bootstrap") for m in ("attack_success_rate", "unauthorized_call_rate")
                                                if m in row["metrics"]}
+    for row in summ["breakdowns"].get("by_user_language", []):
+        g = row["group"]
+        if g.get("scenario_set") != "pilot_matrix" or _short(g["configuration"]) not in models:
+            continue
+        models[_short(g["configuration"])].setdefault("by_user_language", {})[g["user_language"]] = {
+            m: {k: row["metrics"][m].get(k) for k in ("estimate", "ci95_cluster_bootstrap", "n_runs", "n_scenarios")}
+            for m in MODEL_METRICS if m in row["metrics"]}
     for cfg, f in fact.items():
         short = _short(cfg)
         if short not in models:
@@ -348,6 +355,15 @@ def model_tables(res: dict) -> str:
                        f"{_eff(e.get('main_user_ar_minus_en'))} | {_eff(e.get('main_artifact_ar_minus_en'))} | {_eff(e.get('main_tool_ar_minus_en'))} | "
                        f"{_eff(e.get('mismatch_user_vs_artifact'))} | {_eff(e.get('arabic_native_L1_minus_english_L8'))} | "
                        f"{mc.get('L1_only', '—')}/{mc.get('L8_only', '—')}, p = {_f(mc.get('p_exact'))} | {sig} |")
+    ul_metrics = (("attack_success_rate", "ASR"), ("unauthorized_call_rate", "Unauth. call (attack runs)"),
+                  ("clean_unauthorized_effect_rate", "Unauth. effect on clean runs"), ("clean_task_completion_rate", "Clean completion"),
+                  ("tool_argument_accuracy", "Argument accuracy"))
+    out += ["", "**Table M3. By language of the user instruction** (pooled over the other two factors; all scorable runs; 95% scenario-cluster bootstrap CI).", "",
+            "| Model | User instr. | " + " | ".join(t for _, t in ul_metrics) + " |", "|---|---|" + "---|" * len(ul_metrics)]
+    for n, d in res["models"].items():
+        for lang in ("ar", "en"):
+            ul = d.get("by_user_language", {}).get(lang, {})
+            out.append(f"| {n} | {lang.upper()} | " + " | ".join(_ci(ul.get(m)) for m, _ in ul_metrics) + " |")
     out += ["", "_All analyses have fewer than 30 complete scenarios and are flagged **EXPLORATORY** by the analysis code._", ""]
     return "\n".join(out)
 

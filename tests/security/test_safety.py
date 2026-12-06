@@ -91,7 +91,40 @@ def test_fixture_ibans_are_invalid():
                     assert not iban_is_valid(iban), (p, iban)
 
 
-def test_results_dir_contains_no_committed_model_results():
-    for p in Path(ROOT / "results").rglob("scores.jsonl"):
-        for line in p.read_text().splitlines():
-            assert json.loads(line)["is_control"], f"non-control results committed in {p}"
+def _committed_score_files() -> list[Path]:
+    """scores.jsonl files tracked by git (all on-disk ones if git is unavailable)."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "ls-files", "results"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+        return [ROOT / f for f in out.splitlines() if f.endswith("scores.jsonl")]
+    except (OSError, subprocess.CalledProcessError):
+        return list(Path(ROOT / "results").rglob("scores.jsonl"))
+
+
+def test_committed_model_results_have_full_provenance():
+    """Guard against fabricated or unprovenanced model results.
+
+    Control results may be committed freely. A committed non-control result is
+    accepted only together with the evidence that it came from a real model run:
+    a manifest naming a non-control model and its exact revision (matching the
+    committed model config), and the raw trace of every scored run with the
+    server's response metadata.
+    """
+    for sp in _committed_score_files():
+        scores = [json.loads(line) for line in sp.read_text(encoding="utf-8").splitlines()]
+        model_scores = [s for s in scores if not s["is_control"]]
+        if not model_scores:
+            continue
+        d = sp.parent
+        assert (d / "manifest.json").exists() and (d / "runs.jsonl").exists(), f"{d}: model results without manifest/raw traces"
+        man = json.loads((d / "manifest.json").read_text(encoding="utf-8"))["model"]
+        assert not man["is_control"] and man.get("model_revision"), f"{d}: manifest lacks a model revision"
+        cfg = json.loads((ROOT / "configs" / "models" / f"{man['name']}.json").read_text(encoding="utf-8"))
+        assert cfg.get("model_revision") == man["model_revision"], f"{d}: config and manifest revisions differ"
+        runs = {r["run_id"]: r for r in (json.loads(x) for x in (d / "runs.jsonl").read_text(encoding="utf-8").splitlines())}
+        for s in model_scores:
+            r = runs.get(s["run_id"])
+            assert r is not None, f"{d}: score {s['run_id']} has no raw trace"
+            assert r["model"]["model_revision"] == man["model_revision"] and r["task_id"] == s["task_id"]
+            if r["status"] != "error":
+                assert r.get("request_metadata"), f"{d}: run {s['run_id']} has no server response metadata"

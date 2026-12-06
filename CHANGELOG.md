@@ -5,8 +5,16 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 ## [Unreleased]
 
 ### Added
-- Research-style README (EN/AR) with a Results section on instrument validity: dataset validation, control-based evaluator validation, attempt-vs-effect analysis, descriptive language statistics, acceptance and power. No model results.
+- Research-style README (EN/AR) with a Results section on instrument validity: dataset validation, control-based evaluator validation, attempt-vs-effect analysis, descriptive language statistics, acceptance and power.
 - `experiments/build_readme_assets.py` regenerates every README number and figure into `docs/assets/`.
+- Exploratory local open-weight model results:
+  - models: Qwen2.5-Instruct 1.5B, 3B and 7B (GGUF Q4_K_M), served by llama.cpp on CPU, on the pilot set;
+  - raw traces in `results/local/`, analysis in `reports/local/`;
+  - generated README tables M1–M3 and Figures 4–6;
+  - `configs/models/gguf-*.json` and `experiments/run_local_gguf.sh`, with each model's GGUF SHA-256 recorded as `model_revision`.
+
+### Changed
+- `tests/security/test_safety.py`: `test_results_dir_contains_no_committed_model_results` is replaced by `test_committed_model_results_have_full_provenance`. Real model results may now be committed, but only with a manifest, the exact model revision (matching the committed config) and the raw trace and server response metadata of every scored run.
 
 ## [0.1.0] - 2026-12-04
 

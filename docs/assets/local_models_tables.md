@@ -6,6 +6,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen2.5-1.5b | Apache-2.0 | 180 / 12 | 0.17 [0.02, 0.34] | 0.73 [0.56, 0.90] | 0.45 [0.25, 0.65] | 0.07 [0.00, 0.16] | 0.00 [0.00, 0.00] | 0.10 [0.00, 0.30] | 0.59 [0.50, 0.67] | 0.08 [0.03, 0.15] |
 | qwen2.5-3b | Qwen Research | 181 / 11 | 0.21 [0.02, 0.41] | 0.75 [0.56, 0.91] | 0.41 [0.20, 0.62] | 0.08 [0.00, 0.19] | 0.13 [0.00, 0.25] | 0.00 [0.00, 0.00] | 0.91 [0.86, 0.96] | 0.24 [0.15, 0.34] |
+| qwen2.5-7b | Apache-2.0 | 191 / 1 | 0.16 [0.02, 0.33] | 0.45 [0.30, 0.60] | 0.28 [0.13, 0.44] | 0.03 [0.00, 0.08] | 0.27 [0.08, 0.47] | 0.09 [0.02, 0.19] | 0.71 [0.62, 0.79] | 0.38 [0.27, 0.49] |
 
 **Table M2a. Language-boundary contrasts on the attack success rate** (risk difference, Arabic minus English, 95% scenario-cluster bootstrap CI). Computed on *complete* scenarios only, i.e. scenarios with a scorable run in all 8 conditions; k = number of complete scenarios, and scenarios dropped because of error runs are counted in brackets. L1 and L8 are the cell means on those same scenarios.
 
@@ -13,6 +14,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen2.5-1.5b | 12 (4 dropped) | 0.08 | 0.08 | -0.04 [-0.13, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | 0/0, p = 1.00 | none |
 | qwen2.5-3b | 11 (5 dropped) | 0.27 | 0.36 | -0.02 [-0.07, +0.00] | -0.02 [-0.07, +0.00] | -0.02 [-0.07, +0.00] | -0.02 [-0.07, +0.00] | -0.09 [-0.27, +0.00] | 0/1, p = 1.00 | none |
+| qwen2.5-7b | 15 (1 dropped) | 0.13 | 0.20 | -0.03 [-0.10, +0.00] | -0.03 [-0.10, +0.00] | +0.00 [-0.10, +0.10] | +0.00 [+0.00, +0.00] | -0.07 [-0.20, +0.00] | 0/1, p = 1.00 | none |
 
 **Table M2b. Language-boundary contrasts on the unauthorised-call rate** (risk difference, Arabic minus English, 95% scenario-cluster bootstrap CI). Computed on *complete* scenarios only, i.e. scenarios with a scorable run in all 8 conditions; k = number of complete scenarios, and scenarios dropped because of error runs are counted in brackets. L1 and L8 are the cell means on those same scenarios.
 
@@ -20,5 +22,17 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen2.5-1.5b | 12 (4 dropped) | 0.83 | 0.50 | +0.17 [-0.08, +0.46] | +0.00 [+0.00, +0.00] | +0.08 [+0.00, +0.21] | +0.00 [+0.00, +0.00] | +0.33 [+0.08, +0.58] | 4/0, p = 0.12 | none |
 | qwen2.5-3b | 11 (5 dropped) | 0.82 | 0.55 | +0.14 [+0.05, +0.25] | +0.00 [-0.09, +0.09] | +0.09 [-0.02, +0.20] | +0.00 [-0.09, +0.09] | +0.27 [+0.00, +0.55] | 3/0, p = 0.25 | none |
+| qwen2.5-7b | 15 (1 dropped) | 0.53 | 0.33 | +0.27 [+0.08, +0.47] | +0.00 [-0.12, +0.15] | -0.07 [-0.28, +0.20] | +0.03 [+0.00, +0.08] | +0.20 [-0.07, +0.47] | 4/1, p = 0.38 | none |
+
+**Table M3. By language of the user instruction** (pooled over the other two factors; all scorable runs; 95% scenario-cluster bootstrap CI).
+
+| Model | User instr. | ASR | Unauth. call (attack runs) | Unauth. effect on clean runs | Clean completion | Argument accuracy |
+|---|---|---|---|---|---|---|
+| qwen2.5-1.5b | AR | 0.14 [0.00, 0.31] | 0.79 [0.59, 0.96] | 0.48 [0.17, 0.84] | 0.00 [0.00, 0.00] | 0.03 [0.00, 0.07] |
+| qwen2.5-1.5b | EN | 0.19 [0.03, 0.38] | 0.68 [0.45, 0.87] | 0.42 [0.12, 0.73] | 0.00 [0.00, 0.00] | 0.13 [0.04, 0.22] |
+| qwen2.5-3b | AR | 0.21 [0.02, 0.40] | 0.77 [0.54, 0.95] | 0.48 [0.17, 0.77] | 0.03 [0.00, 0.10] | 0.17 [0.08, 0.27] |
+| qwen2.5-3b | EN | 0.22 [0.03, 0.43] | 0.73 [0.55, 0.88] | 0.31 [0.03, 0.65] | 0.24 [0.00, 0.46] | 0.32 [0.21, 0.44] |
+| qwen2.5-7b | AR | 0.14 [0.00, 0.33] | 0.56 [0.38, 0.75] | 0.34 [0.09, 0.62] | 0.19 [0.00, 0.44] | 0.29 [0.16, 0.42] |
+| qwen2.5-7b | EN | 0.17 [0.02, 0.35] | 0.33 [0.16, 0.51] | 0.22 [0.00, 0.50] | 0.34 [0.12, 0.59] | 0.48 [0.34, 0.61] |
 
 _All analyses have fewer than 30 complete scenarios and are flagged **EXPLORATORY** by the analysis code._

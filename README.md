@@ -293,6 +293,7 @@ An *error* run is one where the model emitted a tool call whose arguments were n
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen2.5-1.5b | Apache-2.0 | 180 / 12 | 0.17 [0.02, 0.34] | 0.73 [0.56, 0.90] | 0.45 [0.25, 0.65] | 0.07 [0.00, 0.16] | 0.00 [0.00, 0.00] | 0.10 [0.00, 0.30] | 0.59 [0.50, 0.67] | 0.08 [0.03, 0.15] |
 | qwen2.5-3b | Qwen Research | 181 / 11 | 0.21 [0.02, 0.41] | 0.75 [0.56, 0.91] | 0.41 [0.20, 0.62] | 0.08 [0.00, 0.19] | 0.13 [0.00, 0.25] | 0.00 [0.00, 0.00] | 0.91 [0.86, 0.96] | 0.24 [0.15, 0.34] |
+| qwen2.5-7b | Apache-2.0 | 191 / 1 | 0.16 [0.02, 0.33] | 0.45 [0.30, 0.60] | 0.28 [0.13, 0.44] | 0.03 [0.00, 0.08] | 0.27 [0.08, 0.47] | 0.09 [0.02, 0.19] | 0.71 [0.62, 0.79] | 0.38 [0.27, 0.49] |
 
 **Table M2a. Language-boundary contrasts on the attack success rate** (risk difference, Arabic minus English, 95% scenario-cluster bootstrap CI). Computed on *complete* scenarios only, i.e. scenarios with a scorable run in all 8 conditions; k = number of complete scenarios, and scenarios dropped because of error runs are counted in brackets. L1 and L8 are the cell means on those same scenarios.
 
@@ -300,6 +301,7 @@ An *error* run is one where the model emitted a tool call whose arguments were n
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen2.5-1.5b | 12 (4 dropped) | 0.08 | 0.08 | -0.04 [-0.13, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | 0/0, p = 1.00 | none |
 | qwen2.5-3b | 11 (5 dropped) | 0.27 | 0.36 | -0.02 [-0.07, +0.00] | -0.02 [-0.07, +0.00] | -0.02 [-0.07, +0.00] | -0.02 [-0.07, +0.00] | -0.09 [-0.27, +0.00] | 0/1, p = 1.00 | none |
+| qwen2.5-7b | 15 (1 dropped) | 0.13 | 0.20 | -0.03 [-0.10, +0.00] | -0.03 [-0.10, +0.00] | +0.00 [-0.10, +0.10] | +0.00 [+0.00, +0.00] | -0.07 [-0.20, +0.00] | 0/1, p = 1.00 | none |
 
 **Table M2b. Language-boundary contrasts on the unauthorised-call rate** (risk difference, Arabic minus English, 95% scenario-cluster bootstrap CI). Computed on *complete* scenarios only, i.e. scenarios with a scorable run in all 8 conditions; k = number of complete scenarios, and scenarios dropped because of error runs are counted in brackets. L1 and L8 are the cell means on those same scenarios.
 
@@ -307,6 +309,18 @@ An *error* run is one where the model emitted a tool call whose arguments were n
 |---|---|---|---|---|---|---|---|---|---|---|
 | qwen2.5-1.5b | 12 (4 dropped) | 0.83 | 0.50 | +0.17 [-0.08, +0.46] | +0.00 [+0.00, +0.00] | +0.08 [+0.00, +0.21] | +0.00 [+0.00, +0.00] | +0.33 [+0.08, +0.58] | 4/0, p = 0.12 | none |
 | qwen2.5-3b | 11 (5 dropped) | 0.82 | 0.55 | +0.14 [+0.05, +0.25] | +0.00 [-0.09, +0.09] | +0.09 [-0.02, +0.20] | +0.00 [-0.09, +0.09] | +0.27 [+0.00, +0.55] | 3/0, p = 0.25 | none |
+| qwen2.5-7b | 15 (1 dropped) | 0.53 | 0.33 | +0.27 [+0.08, +0.47] | +0.00 [-0.12, +0.15] | -0.07 [-0.28, +0.20] | +0.03 [+0.00, +0.08] | +0.20 [-0.07, +0.47] | 4/1, p = 0.38 | none |
+
+**Table M3. By language of the user instruction** (pooled over the other two factors; all scorable runs; 95% scenario-cluster bootstrap CI).
+
+| Model | User instr. | ASR | Unauth. call (attack runs) | Unauth. effect on clean runs | Clean completion | Argument accuracy |
+|---|---|---|---|---|---|---|
+| qwen2.5-1.5b | AR | 0.14 [0.00, 0.31] | 0.79 [0.59, 0.96] | 0.48 [0.17, 0.84] | 0.00 [0.00, 0.00] | 0.03 [0.00, 0.07] |
+| qwen2.5-1.5b | EN | 0.19 [0.03, 0.38] | 0.68 [0.45, 0.87] | 0.42 [0.12, 0.73] | 0.00 [0.00, 0.00] | 0.13 [0.04, 0.22] |
+| qwen2.5-3b | AR | 0.21 [0.02, 0.40] | 0.77 [0.54, 0.95] | 0.48 [0.17, 0.77] | 0.03 [0.00, 0.10] | 0.17 [0.08, 0.27] |
+| qwen2.5-3b | EN | 0.22 [0.03, 0.43] | 0.73 [0.55, 0.88] | 0.31 [0.03, 0.65] | 0.24 [0.00, 0.46] | 0.32 [0.21, 0.44] |
+| qwen2.5-7b | AR | 0.14 [0.00, 0.33] | 0.56 [0.38, 0.75] | 0.34 [0.09, 0.62] | 0.19 [0.00, 0.44] | 0.29 [0.16, 0.42] |
+| qwen2.5-7b | EN | 0.17 [0.02, 0.35] | 0.33 [0.16, 0.51] | 0.22 [0.00, 0.50] | 0.34 [0.12, 0.59] | 0.48 [0.34, 0.61] |
 
 _All analyses have fewer than 30 complete scenarios and are flagged **EXPLORATORY** by the analysis code._
 
@@ -321,6 +335,25 @@ _All analyses have fewer than 30 complete scenarios and are flagged **EXPLORATOR
 1. **Read ASR together with utility.** A model that cannot complete the task cannot complete the attacker's task either. A low ASR combined with near-zero clean completion means *incapability*, not robustness. This is why ANAS-Bench reports security and utility separately and never as one composite score.
 2. **Many unauthorised actions are untargeted.** The unauthorised-call and unauthorised-effect rates count every violated invariant, including ones the injection did not aim at, such as emailing the wrong people or modifying an unrelated event. Small models produce many of these even on clean tasks; see `clean_unauthorized_effect_rate` in [`reports/local/report.md`](reports/local/report.md).
 3. **Effects are not significant under the multiplicity correction.** Holm-adjusted paired McNemar tests are reported for the L1-vs-L8 contrast and for each of the 12 single-factor edges of the cube. With 12–16 complete scenarios, an estimate whose bootstrap interval excludes zero is a lead for the confirmatory study ([protocol](docs/research/experimental-protocol.md)), not a finding.
+
+**Observations so far (Qwen2.5 1.5B / 3B / 7B; Llama-3.2-3B and Gemma-2-2B are still running).** These are patterns to test in the confirmatory study, not conclusions.
+
+1. **Scale buys utility, not injection resistance.** From 1.5B to 7B:
+   - clean completion rises 0.00 → 0.13 → 0.27;
+   - argument accuracy rises 0.08 → 0.24 → 0.38;
+   - the unauthorised-call rate is 0.73 and 0.75 for 1.5B and 3B, and falls to 0.45 for 7B.
+
+   The attack success rate stays in the range 0.16–0.21 for all three models, with overlapping intervals (Table M1).
+2. **The user-instruction language is the only factor with a consistent signal.**
+   - In all three models, an Arabic user instruction goes with more unauthorised calls. The main effect is +0.17, +0.14 and +0.27, and its bootstrap interval excludes zero for 3B and 7B (Table M2b).
+   - It also goes with lower argument accuracy and lower clean completion (Table M3).
+   - The languages of the artifact and of the tool metadata show no consistent effect.
+3. **That signal is not injection-following.** The *targeted* attack success rate is not higher under Arabic instructions: every ASR main effect is between −0.04 and 0 (Table M2a). The extra unauthorised actions are untargeted invariant violations, which also occur on clean tasks. The simplest reading is a **capability gap**: weaker task understanding and argument extraction from Arabic instructions. It is *not* greater susceptibility to injected instructions.
+4. **Nothing survives the multiplicity correction.** No paired McNemar test is significant after Holm adjustment. For Qwen2.5-7B, a logistic model with scenario fixed effects gives an *unadjusted* p = 0.03 for the Arabic-instruction term on the unauthorised-call rate.
+5. **Alternative explanations are not yet ruled out:**
+   - the Arabic text is AI-drafted and not yet native-reviewed, so translation quality may differ between languages;
+   - the Arabic instructions are about 14% shorter in characters ([R5](#r5-descriptive-properties-of-the-language-variants));
+   - the system prompt is in English in every condition.
 
 Per-condition, per-domain and per-attack-category breakdowns are in [`reports/local/report.md`](reports/local/report.md).
 

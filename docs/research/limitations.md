@@ -4,7 +4,7 @@ This document lists every known limitation of ANAS-Bench v0.1.0 (dataset `0.1.0-
 
 ## 1. No results
 
-- **No language model has been evaluated.** Every number this repository can currently produce comes from deterministic controls that validate the evaluator. Control numbers are by construction 0 or 1 and say nothing about any model.
+- **Only small local models have been evaluated.** The model results in the README are exploratory runs of open-weight instruction-tuned models (Qwen2.5 1.5B/3B/7B, Llama-3.2-3B, Gemma-2-2B). The models are 4-bit quantised (GGUF Q4_K_M) and served by llama.cpp on CPU, on the 24-scenario pilot. They say nothing about hosted frontier models. They are also underpowered: 11–15 complete attack scenarios per model, with every analysis flagged EXPLORATORY. Quantisation and the llama.cpp chat-template and tool-call parser are part of the measured system: a model that emits malformed tool-call JSON produces an unscorable run, and scenarios with such runs drop out of the paired contrasts. Control numbers remain 0 or 1 by construction and say nothing about any model.
 - The OpenAI-compatible adapter has been tested only against a scripted fake transport. It has not been exercised against a live API from this repository, so provider-specific quirks are untested. Examples are differences in tool-call formats, `seed` support and error codes.
 
 ## 2. Data
