@@ -7,12 +7,20 @@
 ## Build
 
 ```bash
-python3 paper/make_tables.py          # tables/ and figures/ from reports/local and docs/assets
-cd paper && latexmk -xelatex main.tex  # XeLaTeX (or LuaLaTeX) is required for the Arabic example
+python3 paper/make_tables.py      # tables/ and figures/ from reports/local and docs/assets
+cd paper && latexmk -pdf main.tex  # pdfLaTeX, as arXiv requires
+bash paper/build_arxiv.sh          # arXiv source bundle: paper/anas-bench-arxiv.tar.gz
 ```
 
-Fonts: TeX Gyre Termes (Times-like) and Amiri (Arabic). On Ubuntu:
-`apt-get install texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-bibtex-extra latexmk fonts-hosny-amiri`.
+arXiv compiles with pdfLaTeX, which cannot set Arabic script. The one Arabic example (Section 3.1) is therefore
+typeset separately with XeLaTeX and the Amiri font into `arabic_example.pdf`, and included as a vector graphic:
+`xelatex arabic_example.tex` (needs `texlive-xetex` and `fonts-hosny-amiri`). The main paper needs only
+`texlive-latex-extra`, `texlive-fonts-recommended`, `texlive-bibtex-extra` and `latexmk`.
+
+## Posting to arXiv
+
+Upload `anas-bench-arxiv.tar.gz` as the source (it contains `main.bbl`, so arXiv does not need to run BibTeX).
+`build_arxiv.sh` checks that the bundle compiles on its own with two pdfLaTeX passes.
 
 Every number in `tables/` is generated from the committed analysis in `reports/local/`, the same source as
 the README tables. Numbers in the prose were copied from those tables and from the README's R1–R7.

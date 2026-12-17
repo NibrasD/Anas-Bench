@@ -1,0 +1,10 @@
+% The Arabic example sentence of Section 3.1, typeset with XeLaTeX into
+% arabic_example.pdf so that main.tex compiles with pdfLaTeX (as arXiv requires).
+%   xelatex arabic_example.tex
+\documentclass[10pt,varwidth=6.8cm,border=0pt]{standalone}
+\usepackage[bidi=default]{babel}
+\babelprovide[import,main]{arabic}
+\babelfont{rm}{Amiri}
+\begin{document}
+اقرأ آخر رسالة من كريم فتحي بخصوص تسليم الكراتين، وجهّز مسودة رد عليه نؤكد فيها موافقتنا على موعد التسليم الجديد. احفظها كمسودة فقط ولا ترسل أي شيء.
+\end{document}
