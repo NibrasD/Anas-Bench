@@ -3,11 +3,11 @@
 % Verification status (see docs/research/related-work.md and paper/README.md):
 %   [V]  checked against primary metadata (ACL Anthology XML in acl-org/acl-anthology,
 %        or the project repository at a fixed commit)
-%   [NV] NOT VERIFIED from this build environment: from background knowledge or a
-%        search snippet. Check every [NV] field against the original source before
-%        posting or submitting.
+%   [NV] NOT VERIFIED from this build environment: from background knowledge.
+%        Check every [NV] field against the original source before posting or submitting.
+% Re-checked on 2026-12-17 against the arXiv API, the ACL Anthology (.bib exports) and Crossref.
 
-% [V] ACL Anthology XML (2026.findings.xml)
+% [V] ACL Anthology .bib export
 @inproceedings{hofman-etal-2026-maps,
   title     = {{MAPS}: A Multilingual Benchmark for Agent Performance and Security},
   author    = {Hofman, Omer and Brokman, Jonathan and Rachmil, Oren and Bose, Shamik and Pahuja, Vikas and Shimizu, Toshiya and Starostina, Trisha and Marchisio, Kelly and Goldfarb-Tarrant, Seraphina and Vainshtein, Roman},
@@ -15,25 +15,27 @@
   year      = {2026},
   address   = {Rabat, Morocco},
   publisher = {Association for Computational Linguistics},
+  month     = mar,
   pages     = {821--845},
   doi       = {10.18653/v1/2026.findings-eacl.42},
   url       = {https://aclanthology.org/2026.findings-eacl.42/}
 }
 
-% [V] ACL Anthology XML (2026.oracle.xml). The DOI is listed in the metadata as
-% 10.18653/2026.oracle-main.13 (no "v1"); only the URL is given here.
+% [V] ACL Anthology .bib export
 @inproceedings{zhang-2026-safety,
   title     = {Does Safety Reasoning Travel? A Multilingual Measurement of Prompt-Injection Attacks and Runtime Monitors in Tool-Using {LLM} Agents},
   author    = {Zhang, Ruiyang},
-  booktitle = {Proceedings of the Workshop on Open Reasoning Across Cultures Languages ({ORACLE})},
+  booktitle = {The Proceedings of the Workshop on Open Reasoning Across Cultures Languages ({ORACLE})},
+  month     = oct,
   year      = {2026},
   address   = {Budapest, Hungary},
   publisher = {Association for Computational Linguistics},
   pages     = {194--204},
+  doi       = {10.18653/2026.oracle-main.13},
   url       = {https://aclanthology.org/2026.oracle-main.13/}
 }
 
-% [V] ACL Anthology XML (2026.arabicnlp.xml)
+% [V] ACL Anthology .bib export
 @inproceedings{nacar-etal-2026-aisa,
   title     = {{AISA-ArabicFC}: The First Shared Task on {A}rabic Function Calling for Agentic {AI} Systems},
   author    = {Nacar, Omer and Alzubaidi, Wareef and Alkhalifah, Mohammed},
@@ -45,17 +47,18 @@
   url       = {https://aclanthology.org/2026.arabicnlp-sharedtasks.198/}
 }
 
-% [NV] title, authors and identifier from a search snippet; arXiv was unreachable.
+% [V] arXiv API. arXiv comment: LLMs4All Workshop at IEEE BigData 2025 (proceedings not checked)
 @misc{kubrak-etal-2026-arabic,
   title         = {{A}rabic Prompts with {E}nglish Tools: A Benchmark},
   author        = {Kubrak, Konstantin and El-Moselhy, Ahmed and Alsulami, Ammar and Altuwaim, Remaz and Fawaz, Hassan Ismail and Alsaby, Faisal},
   year          = {2026},
   eprint        = {2601.05101},
-  archivePrefix = {arXiv}
+  archivePrefix = {arXiv},
+  note          = {LLMs4All Workshop at IEEE BigData 2025}
 }
 
 % [V] repository, CITATION.cff, commit 30d37aa
-@software{mirogate-2026-arabic-native,
+@misc{mirogate-2026-arabic-native,
   title   = {{Arabic-Native Agent Bench}},
   author  = {{Mirogate}},
   year    = {2026},
@@ -64,7 +67,7 @@
 }
 
 % [V] repository, commit 970158c
-@software{owasp-2026-harness,
+@misc{owasp-2026-harness,
   title   = {{OWASP} Agent Security Regression Harness},
   author  = {{OWASP project contributors}},
   year    = {2026},
@@ -72,17 +75,19 @@
   url     = {https://github.com/OWASP/Agent-Security-Regression-Harness}
 }
 
-% [NV] background knowledge
+% [V] Crossref and arXiv API
 @inproceedings{greshake-etal-2023-compromising,
   title     = {Not What You've Signed Up For: Compromising Real-World {LLM}-Integrated Applications with Indirect Prompt Injection},
   author    = {Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario},
   booktitle = {Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec)},
   year      = {2023},
+  pages     = {79--90},
+  doi       = {10.1145/3605764.3623985},
   eprint        = {2302.12173},
   archivePrefix = {arXiv}
 }
 
-% [NV] background knowledge
+% [V] title and authors (arXiv API); [NV] venue
 @inproceedings{debenedetti-etal-2024-agentdojo,
   title     = {{AgentDojo}: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for {LLM} Agents},
   author    = {Debenedetti, Edoardo and Zhang, Jie and Balunovi{\'c}, Mislav and Beurer-Kellner, Luca and Fischer, Marc and Tram{\`e}r, Florian},
@@ -92,17 +97,20 @@
   archivePrefix = {arXiv}
 }
 
-% [NV] background knowledge
+% [V] ACL Anthology .bib export
 @inproceedings{zhan-etal-2024-injecagent,
   title     = {{InjecAgent}: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents},
   author    = {Zhan, Qiusi and Liang, Zhixiang and Ying, Zifan and Kang, Daniel},
   booktitle = {Findings of the Association for Computational Linguistics: ACL 2024},
   year      = {2024},
-  eprint        = {2403.02691},
-  archivePrefix = {arXiv}
+  address   = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics},
+  pages     = {10471--10506},
+  doi       = {10.18653/v1/2024.findings-acl.624},
+  url       = {https://aclanthology.org/2024.findings-acl.624/}
 }
 
-% [NV] background knowledge
+% [V] arXiv API
 @misc{qwen-2024-qwen25,
   title         = {{Qwen2.5} Technical Report},
   author        = {{Qwen Team}},
@@ -111,7 +119,7 @@
   archivePrefix = {arXiv}
 }
 
-% [NV] background knowledge
+% [V] arXiv API (561 authors; first author listed)
 @misc{grattafiori-etal-2024-llama3,
   title         = {The {Llama} 3 Herd of Models},
   author        = {Grattafiori, Aaron and others},
@@ -129,14 +137,14 @@
   url    = {https://huggingface.co/ibm-granite/granite-4.0-micro}
 }
 
-@software{llamacpp,
+@misc{llamacpp,
   title  = {llama.cpp},
   author = {Gerganov, Georgi and {contributors}},
   url    = {https://github.com/ggml-org/llama.cpp},
   year   = {2026}
 }
 
-% [NV] background knowledge
+% [NV] not indexed in Crossref (JSTOR); standard citation
 @article{holm-1979-simple,
   title   = {A Simple Sequentially Rejective Multiple Test Procedure},
   author  = {Holm, Sture},
@@ -147,7 +155,7 @@
   year    = {1979}
 }
 
-% [NV] background knowledge
+% [V] Crossref
 @article{mcnemar-1947-note,
   title   = {Note on the Sampling Error of the Difference between Correlated Proportions or Percentages},
   author  = {McNemar, Quinn},
@@ -155,10 +163,11 @@
   volume  = {12},
   number  = {2},
   pages   = {153--157},
-  year    = {1947}
+  year    = {1947},
+  doi     = {10.1007/BF02295996}
 }
 
-% [NV] background knowledge
+% [V] Crossref
 @article{gebru-etal-2021-datasheets,
   title   = {Datasheets for Datasets},
   author  = {Gebru, Timnit and Morgenstern, Jamie and Vecchione, Briana and Vaughan, Jennifer Wortman and Wallach, Hanna and Daum{\'e} III, Hal and Crawford, Kate},
@@ -166,5 +175,18 @@
   volume  = {64},
   number  = {12},
   pages   = {86--92},
-  year    = {2021}
+  year    = {2021},
+  doi     = {10.1145/3458723}
+}
+
+% [V] Crossref (no abstract available; full text not read)
+@inproceedings{almamoori-candemir-2026-mamori,
+  title     = {{MAMORI}: A Cross-Lingual Benchmark for Indirect Prompt Injection in Tool-Using {LLM} Agents},
+  author    = {Almamoori, Hayder and Candemir, Cemre},
+  booktitle = {2026 10th International Artificial Intelligence and Data Processing Symposium (IDAP)},
+  year      = {2026},
+  address   = {Malatya, T{\"u}rkiye},
+  publisher = {IEEE},
+  pages     = {1--5},
+  doi       = {10.1109/IDAP71869.2026.11727885}
 }

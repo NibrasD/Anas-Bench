@@ -9,6 +9,8 @@ The bibliographic details below were checked against primary sources where they 
 - **ACL Anthology metadata:** the official XML files in the `acl-org/acl-anthology` GitHub repository (`data/xml/2026.findings.xml`, `2026.oracle.xml`, `2026.arabicnlp.xml`), which are the data the Anthology pages are generated from.
 - **Software:** read-only clones of the public repositories at the commits given below.
 
+On 2026-12-17 the arXiv API, the ACL Anthology and Crossref became reachable, and sections 3 and 5 and the background works were re-checked against them.
+
 Every field is marked as one of:
 
 - **VERIFIED**: checked against the primary metadata, an abstract or a repository.
@@ -94,24 +96,26 @@ This paper's warning that MT pipeline defects and surface-form fragility can cre
 
 | Field | Content | Status |
 |---|---|---|
-| Title | Arabic Prompts with English Tools: A Benchmark | NOT VERIFIED (snippet; arXiv unreachable) |
-| Authors | Konstantin Kubrak, Ahmed El-Moselhy, Ammar Alsulami, Remaz Altuwaim, Hassan Ismail Fawaz, Faisal Alsaby | NOT VERIFIED |
-| Venue and date | arXiv preprint arXiv:2601.05101, January 2026; no peer-reviewed venue found | NOT VERIFIED |
-| URL | https://arxiv.org/abs/2601.05101 | URL as given in the project brief; content NOT VERIFIED |
+| Title | Arabic Prompts with English Tools: A Benchmark | VERIFIED (arXiv API, 2026-12-17) |
+| Authors | Konstantin Kubrak, Ahmed El-Moselhy, Ammar Alsulami, Remaz Altuwaim, Hassan Ismail Fawaz, Faisal Alsaby | VERIFIED (arXiv API) |
+| Venue and date | arXiv:2601.05101v1, 8 January 2026. The arXiv comment names the LLMs, Big Data, and Multilinguality for All (LLMs4All) Workshop at IEEE BigData 2025, Macau, 10 December 2025 | VERIFIED (arXiv metadata); workshop proceedings not checked |
+| URL | https://arxiv.org/abs/2601.05101 | VERIFIED |
 
-**Objective, method and languages** (all NOT VERIFIED; from search snippets). The paper reportedly adapts the Berkeley Function Calling Leaderboard to Arabic, with machine-translated queries, function descriptions and system prompts, and evaluates function-calling accuracy with Arabic and English tool descriptions.
+**Objective** (VERIFIED, abstract). The authors present a benchmark for the tool-calling and agentic capabilities of LLMs in Arabic, with a standardised framework for functional accuracy and robustness in Arabic agentic workflows.
 
-**Main findings** (NOT VERIFIED). Snippets report a 5–10% drop in tool-calling accuracy for Arabic prompts, and a "compounding" penalty when both the prompt and the tool descriptions are Arabic.
+**Method and languages.** Arabic and English user prompts, with Arabic or English tool descriptions (VERIFIED, abstract). Earlier search snippets said the benchmark adapts the Berkeley Function Calling Leaderboard with machine translation; the abstract does not say this, so it remains NOT VERIFIED.
 
-**Known limitations** (NOT VERIFIED). Reliance on machine translation.
+**Main findings** (VERIFIED, abstract). When users interact in Arabic, tool-calling accuracy drops by an average of 5–10%, "regardless of whether the tool descriptions themselves are in Arabic or English". An earlier version of this document, based on search snippets, reported a "compounding" penalty when both prompt and tool descriptions are Arabic. The abstract does not support that claim, and it has been removed.
+
+**Known limitations.** Not checked; the full text was not read.
 
 **How ANAS-Bench differs.**
 
-- That work measures function-calling *accuracy* (single-step call correctness).
+- That work measures tool-calling *accuracy* without an adversary.
 - ANAS-Bench measures *security* under indirect prompt injection in multi-step episodes, with utility measured alongside.
 - ANAS-Bench adds the artifact-language factor, which is where injections live.
 
-If the reported prompt × tool-description interaction is confirmed, it is directly relevant to ANAS-Bench's user × tool-metadata interaction term (RQ1–RQ2).
+Its finding is directly relevant to ANAS-Bench's user-instruction factor. ANAS-Bench's exploratory results show the same pattern: Arabic user instructions go with lower argument accuracy whatever the tool-metadata language.
 
 ## 4. Arabic-Native Agent Bench
 
@@ -174,14 +178,14 @@ No file, string or code from Arabic-Native Agent Bench was copied.
 
 | Field | Content | Status |
 |---|---|---|
-| Title | Possibly "MAMORI: A Cross-Lingual Benchmark for Indirect Prompt Injection in Tool-Using LLM Agents" | NOT VERIFIED (a single third-party listing; the IEEE page was unreachable) |
-| Authors | Possibly Hayder Almamoori, Cemre Candemir | NOT VERIFIED |
-| Venue and date | IEEE conference paper (IEEE Xplore document 11727885, per the project brief); date NOT VERIFIED | NOT VERIFIED |
-| URL | https://ieeexplore.ieee.org/abstract/document/11727885 | URL as given in the project brief; content NOT VERIFIED |
+| Title | MAMORI: A Cross-Lingual Benchmark for Indirect Prompt Injection in Tool-Using LLM Agents | VERIFIED (Crossref, 2026-12-17) |
+| Authors | Hayder Almamoori, Cemre Candemir | VERIFIED (Crossref) |
+| Venue and date | 2026 10th International Artificial Intelligence and Data Processing Symposium (IDAP), Malatya, Türkiye, September 2026, pp. 1–5. IEEE. DOI 10.1109/IDAP71869.2026.11727885 | VERIFIED (Crossref) |
+| URL | https://ieeexplore.ieee.org/document/11727885 | VERIFIED (DOI target) |
 
-**Objective, data, languages, findings and limitations.** NOT VERIFIED. The primary source could not be accessed, so no details are reported here. They must be filled in from the IEEE page before this document is used in a publication.
+**Objective, data, languages, findings and limitations.** NOT VERIFIED. Crossref has no abstract, and the IEEE page could not be read, so no details are reported here.
 
-**How ANAS-Bench differs.** This cannot be stated responsibly until the paper has been read. Based only on the unverified title, MAMORI appears to address cross-lingual indirect prompt injection. ANAS-Bench's contribution is specifically the factorial separation of user, artifact and tool-metadata language, with Arabic-specific obfuscations and state-based scoring.
+**How ANAS-Bench differs.** This cannot be stated responsibly until the paper has been read. Its title says that it addresses cross-lingual indirect prompt injection in tool-using agents. ANAS-Bench's contribution is specifically the factorial separation of user, artifact and tool-metadata language, with Arabic-specific obfuscations and state-based scoring.
 
 ## 6. OWASP Agent Security Regression Harness
 
@@ -242,13 +246,13 @@ Its finding that argument extraction, not tool selection, separates systems moti
 
 ---
 
-## Background works (not re-verified in this build)
+## Background works
 
-The following foundational works on indirect prompt injection and agent-security benchmarking inform the threat model. Their details are cited from general background knowledge and were **NOT VERIFIED** against primary sources in this build:
+Checked on 2026-12-17 against the arXiv API, the ACL Anthology and Crossref:
 
-- Greshake et al., on compromising LLM-integrated applications with indirect prompt injection (2023). NOT VERIFIED.
-- AgentDojo, a dynamic environment for evaluating prompt-injection attacks and defenses on LLM agents (Debenedetti et al., 2024). NOT VERIFIED.
-- InjecAgent, a benchmark of indirect prompt injections in tool-integrated LLM agents (Zhan et al., 2024). NOT VERIFIED.
+- Greshake, Abdelnabi, Mishra, Endres, Holz and Fritz, "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection", Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec 2023), pp. 79–90, DOI 10.1145/3605764.3623985; arXiv:2302.12173. VERIFIED.
+- Debenedetti, Zhang, Balunović, Beurer-Kellner, Fischer and Tramèr, "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents", arXiv:2406.13352. Title and authors VERIFIED. The venue (NeurIPS 2024 Datasets and Benchmarks Track) is NOT VERIFIED.
+- Zhan, Liang, Ying and Kang, "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents", Findings of ACL 2024, pp. 10471–10506, DOI 10.18653/v1/2024.findings-acl.624. VERIFIED.
 
 ## Summary of the ANAS-Bench contribution relative to prior work
 

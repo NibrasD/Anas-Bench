@@ -26,9 +26,10 @@ the README tables. Numbers in the prose were copied from those tables and from t
 - [ ] Replace `AUTHOR NAME`, `AFFILIATION` and `CONTACT EMAIL` in `main.tex`.
 - [ ] Read the whole paper and confirm every statement. The "Use of AI assistants" paragraph states that the
       author reviewed the outputs, so this must be true before posting.
-- [ ] Verify every bibliography entry marked `[NV]` in `references.bib` against its primary source,
-      especially Kubrak et al. (2026), whose title, authors and content come only from a search snippet.
-      MAMORI (see `docs/research/related-work.md`) is not cited because it could not be read.
+- [ ] Check the remaining `[NV]` fields in `references.bib`: the AgentDojo venue, Holm (1979) and the Granite
+      model-card year. All other entries were checked on 2026-12-17 against the arXiv API, the ACL Anthology
+      and Crossref.
+- [ ] Optionally read MAMORI (IEEE IDAP 2026). The paper cites it by title only, because its full text could not be read.
 - [ ] Make the repository public, or change the availability URL, before posting.
 - [ ] Choose the arXiv categories (likely cs.CL with cs.CR cross-list) and check whether an endorsement is needed.
 - [ ] Optional for v2: native-review sample, Arabic system-prompt condition, dialect extension, repetitions.
