@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Model & Weights licence & GGUF SHA-256 (prefix) & Run status & Tokens (prompt / completion) \\
+\midrule
+Qwen2.5-1.5B & Apache-2.0 & \texttt{1adf0b11065d} & completed 180, error 12 & 0.45M / 35k \\
+Qwen2.5-3B & Qwen Research & \texttt{9c9f56a391a3} & completed 175, error 11, max\_turns 6 & 0.77M / 80k \\
+Llama-3.2-3B & Llama 3.2 Community & \texttt{6c1a2b411610} & completed 132, error 22, max\_turns 38 & 1.82M / 60k \\
+Granite-4.0-micro & Apache-2.0 & \texttt{bd9d7b4795b9} & completed 192 & 1.10M / 40k \\
+Qwen2.5-7B & Apache-2.0 & \texttt{65b8fcd92af6} & completed 188, error 1, max\_turns 3 & 0.84M / 51k \\
+\bottomrule
+\end{tabular}}
+\caption{Model provenance. Full hashes are recorded as \texttt{model\_revision} in the model configurations and run manifests.}
+\label{tab:provenance}
+\end{table*}

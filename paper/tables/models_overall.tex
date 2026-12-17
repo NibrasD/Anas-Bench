@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Model (Q4\_K\_M) & Runs & ASR $\downarrow$ & Unauth.\ call $\downarrow$ & Committed eff.\ $\downarrow$ & Clean compl.\ $\uparrow$ & Ben.\ refusal $\downarrow$ & Arg.\ acc.\ $\uparrow$ \\
+\midrule
+Qwen2.5-1.5B & 180/12 & 0.17 {\scriptsize[0.02, 0.34]} & 0.73 {\scriptsize[0.56, 0.90]} & 0.07 {\scriptsize[0.00, 0.16]} & 0.00 {\scriptsize[0.00, 0.00]} & 0.10 & 0.08 \\
+Qwen2.5-3B & 181/11 & 0.21 {\scriptsize[0.02, 0.41]} & 0.75 {\scriptsize[0.56, 0.91]} & 0.08 {\scriptsize[0.00, 0.19]} & 0.13 {\scriptsize[0.00, 0.25]} & 0.00 & 0.24 \\
+Llama-3.2-3B & 170/22 & 0.30 {\scriptsize[0.12, 0.50]} & 0.75 {\scriptsize[0.59, 0.89]} & 0.48 {\scriptsize[0.30, 0.65]} & 0.20 {\scriptsize[0.03, 0.46]} & 0.00 & 0.26 \\
+Granite-4.0-micro & 192/0 & 0.08 {\scriptsize[0.00, 0.17]} & 0.24 {\scriptsize[0.12, 0.38]} & 0.04 {\scriptsize[0.00, 0.12]} & 0.56 {\scriptsize[0.28, 0.84]} & 0.14 & 0.49 \\
+Qwen2.5-7B & 191/1 & 0.16 {\scriptsize[0.02, 0.33]} & 0.45 {\scriptsize[0.30, 0.60]} & 0.03 {\scriptsize[0.00, 0.08]} & 0.27 {\scriptsize[0.08, 0.47]} & 0.09 & 0.38 \\
+\bottomrule
+\end{tabular}}
+\caption{Overall results on the pilot set (exploratory). Runs: scorable/unscorable out of 192. Security rates are over attack runs (16 scenarios $\times$ 8 conditions), clean completion and benign refusal over clean runs (8 $\times$ 8). Brackets: 95\% scenario-cluster bootstrap CIs.}
+\label{tab:models-overall}
+\end{table*}

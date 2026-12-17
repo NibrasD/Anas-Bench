@@ -14,6 +14,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
   - generated README tables M1–M3 and Figures 4–6;
   - `configs/models/gguf-*.json` and `experiments/run_local_gguf.sh`, with each model's GGUF SHA-256 recorded as `model_revision`.
 
+- `paper/`: arXiv preprint draft in the *ACL format (XeLaTeX), with `make_tables.py` generating its result tables from `reports/local` and a pre-posting checklist.
+
 ### Changed
 - `tests/security/test_safety.py`: `test_results_dir_contains_no_committed_model_results` is replaced by `test_committed_model_results_have_full_provenance`. Real model results may now be committed, but only with a manifest, the exact model revision (matching the committed config) and the raw trace and server response metadata of every scored run.
 

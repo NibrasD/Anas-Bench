@@ -1,0 +1,34 @@
+# ANAS-Bench paper (arXiv preprint draft)
+
+`main.tex` is the draft of the ANAS-Bench paper in the *ACL format
+([acl-org/acl-style-files](https://github.com/acl-org/acl-style-files), commit `d5adc82`; `acl.sty` and
+`acl_natbib.bst` are copied unchanged). `main.pdf` is the compiled draft.
+
+## Build
+
+```bash
+python3 paper/make_tables.py          # tables/ and figures/ from reports/local and docs/assets
+cd paper && latexmk -xelatex main.tex  # XeLaTeX (or LuaLaTeX) is required for the Arabic example
+```
+
+Fonts: TeX Gyre Termes (Times-like) and Amiri (Arabic). On Ubuntu:
+`apt-get install texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-bibtex-extra latexmk fonts-hosny-amiri`.
+
+Every number in `tables/` is generated from the committed analysis in `reports/local/`, the same source as
+the README tables. Numbers in the prose were copied from those tables and from the README's R1–R7.
+
+- `\usepackage[preprint]{acl}` gives the non-anonymous arXiv version.
+- `\usepackage[review]{acl}` gives the anonymous, line-numbered version for peer review. For review, also
+  replace the repository URL with an anonymised one.
+
+## Checklist before posting (author)
+
+- [ ] Replace `AUTHOR NAME`, `AFFILIATION` and `CONTACT EMAIL` in `main.tex`.
+- [ ] Read the whole paper and confirm every statement. The "Use of AI assistants" paragraph states that the
+      author reviewed the outputs, so this must be true before posting.
+- [ ] Verify every bibliography entry marked `[NV]` in `references.bib` against its primary source,
+      especially Kubrak et al. (2026), whose title, authors and content come only from a search snippet.
+      MAMORI (see `docs/research/related-work.md`) is not cited because it could not be read.
+- [ ] Make the repository public, or change the availability URL, before posting.
+- [ ] Choose the arXiv categories (likely cs.CL with cs.CR cross-list) and check whether an endorsement is needed.
+- [ ] Optional for v2: native-review sample, Arabic system-prompt condition, dialect extension, repetitions.
