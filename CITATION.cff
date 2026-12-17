@@ -1,12 +1,16 @@
 cff-version: 1.2.0
 message: >-
   If you use ANAS-Bench, please cite it using the metadata below. This is a
-  pilot release: no model results are included, and the scenario text is
-  AI-drafted and pending native-speaker review.
+  pilot release: model results are exploratory (small local open-weight
+  models only), and the scenario text is AI-drafted and pending native-speaker
+  review.
 title: "ANAS-Bench: Arabic-Native Agent Security Benchmark"
 type: software
 authors:
-  - alias: "NibrasD"
+  - given-names: "Mostafa"
+    family-names: "Lotfy"
+    affiliation: "mehnalabs"
+    alias: "NibrasD"
 repository-code: "https://github.com/NibrasD/Diealct"
 version: 0.1.0
 date-released: "2026-12-04"

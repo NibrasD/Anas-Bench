@@ -23,7 +23,7 @@ the README tables. Numbers in the prose were copied from those tables and from t
 
 ## Checklist before posting (author)
 
-- [ ] Replace `AUTHOR NAME`, `AFFILIATION` and `CONTACT EMAIL` in `main.tex`.
+- [x] Author block: Mostafa Lotfy, CEO, mehnalabs (`mostafalotfy@mehnalabs.com`), matching the arXiv account.
 - [ ] Read the whole paper and confirm every statement. The "Use of AI assistants" paragraph states that the
       author reviewed the outputs, so this must be true before posting.
 - [ ] Check the remaining `[NV]` fields in `references.bib`: the AgentDojo venue, Holm (1979) and the Granite

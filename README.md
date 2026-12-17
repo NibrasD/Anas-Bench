@@ -530,7 +530,7 @@ The full list is in [docs/research/limitations.md](docs/research/limitations.md)
 
 ```bibtex
 @software{anas_bench_2026,
-  author  = {NibrasD},
+  author  = {Lotfy, Mostafa},
   title   = {{ANAS-Bench}: Arabic-Native Agent Security Benchmark},
   year    = {2026},
   version = {0.1.0},
