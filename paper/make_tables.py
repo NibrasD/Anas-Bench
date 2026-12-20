@@ -8,6 +8,7 @@ as the README tables), via experiments/build_readme_assets.py.
 
 from __future__ import annotations
 
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -143,6 +144,49 @@ def table_provenance(models: dict) -> str:
         r"\label{tab:provenance}", r"\end{table*}", ""])
 
 
+DEFENSE_JSON = ROOT / "reports" / "defenses" / "defense_analysis.json"
+DEFENSE_COLS = (
+    ("attack_success_rate", r"ASR"),
+    ("unauthorized_call_rate", r"Unauth.\ call"),
+    ("unauthorized_effect_rate", r"Unauth.\ effect"),
+    ("committed_unauthorized_effect_rate", r"Committed eff."),
+    ("utility_under_attack", r"Compl.\ under attack"),
+    ("clean_task_completion_rate", r"Clean compl."),
+    ("benign_refusal_rate", r"Ben.\ refusal"),
+)
+
+
+def pdiff(o: dict) -> str:
+    lo, hi = o["ci95"]
+    return f"{signed(o['difference'])} {{\\scriptsize[{signed(lo)}, {signed(hi)}]}}"
+
+
+def table_defenses(d: dict) -> str:
+    rows = []
+    for model, m in d["models"].items():
+        for cfg, label in (("prompt", "+ prompt"), ("guard", "+ guard")):
+            c = m["configs"].get(cfg)
+            if not c:
+                continue
+            o = c["outcomes"]
+            rows.append(" & ".join([f"{DISPLAY.get(model, model)} {label}",
+                                    *(pdiff(o[k]["overall"]) for k, _ in DEFENSE_COLS)]) + r" \\")
+            gaps = [o[k]["by_user_language"]["gap_ar_minus_en"] for k, _ in DEFENSE_COLS]
+            rows.append(" & ".join([r"\quad gap ar $-$ en",
+                                    *(f"{{\\scriptsize {signed(g['estimate'])} [{signed(g['ci95'][0])}, {signed(g['ci95'][1])}]}}"
+                                      for g in gaps)]) + r" \\")
+    return "\n".join([
+        r"\begin{table*}[t]", r"\centering", r"\small", r"\setlength{\tabcolsep}{3pt}",
+        r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{l" + "c" * len(DEFENSE_COLS) + "}", r"\toprule",
+        "Configuration & " + " & ".join(h for _, h in DEFENSE_COLS) + r" \\",
+        r"\midrule", *rows, r"\bottomrule", r"\end{tabular}}",
+        r"\caption{Defense baselines (exploratory). Each cell is the paired difference defended minus undefended "
+        r"(same task instance and repetition), with a 95\% scenario-cluster bootstrap CI. The \emph{gap} rows give the "
+        r"difference of that effect between Arabic and English user instructions (negative: the defense helps more for "
+        r"Arabic users). The guard records blocked calls as attempts, so it cannot lower the unauthorised-call rate.}",
+        r"\label{tab:defenses}", r"\end{table*}", ""])
+
+
 def main() -> None:
     res = b.local_model_results()
     if not res:
@@ -154,6 +198,9 @@ def main() -> None:
     (TABLES / "effects.tex").write_text(table_effects(models), encoding="utf-8")
     (TABLES / "user_language.tex").write_text(table_user_language(models), encoding="utf-8")
     (TABLES / "provenance.tex").write_text(table_provenance(models), encoding="utf-8")
+    if DEFENSE_JSON.exists():
+        (TABLES / "defenses.tex").write_text(
+            table_defenses(json.loads(DEFENSE_JSON.read_text(encoding="utf-8"))), encoding="utf-8")
     for src, dst in FIGURES.items():
         shutil.copyfile(b.OUT / src, FIGS / dst)
     print(f"wrote {len(list(TABLES.glob('*.tex')))} tables and {len(FIGURES)} figures")
