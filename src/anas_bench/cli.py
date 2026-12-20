@@ -295,6 +295,75 @@ def acceptance_report(output: Path = typer.Option(Path("reports/acceptance-repor
         raise typer.Exit(1)
 
 
+@app.command("review-export")
+def review_export(
+    language: str = typer.Option(..., help="ar | arz | arz-Latn | ar-en-cs"),
+    output: Path = typer.Option(Path("review/sheets"), help="Directory for blank rating sheets (CSV, UTF-8 with BOM)."),
+) -> None:
+    """Write blank native-speaker rating sheets: one per family, one for fixtures, one for tool metadata (Arabic only)."""
+    from anas_bench.dataset.review import (
+        REVIEW_LANGUAGES,
+        export_sheet,
+        family_items,
+        fixture_items,
+        tool_metadata_items,
+    )
+
+    if language not in REVIEW_LANGUAGES:
+        _fail(f"--language must be one of {', '.join(REVIEW_LANGUAGES)}", 2)
+    total = 0
+    for fp in sorted(paths.families_dir().glob("ANAS-*.json")):
+        fam = json.loads(fp.read_text(encoding="utf-8"))
+        n = export_sheet(family_items(fam), language, output / f"{fam['family_id']}.{language}.csv")
+        total += n
+        if n:
+            typer.echo(f"{fam['family_id']}: {n} items")
+    n = export_sheet(fixture_items(paths.fixtures_dir()), language, output / f"FIXTURES.{language}.csv")
+    if n:
+        total += n
+        typer.echo(f"FIXTURES: {n} items")
+    if language == "ar":
+        n = export_sheet(tool_metadata_items(), "ar", output / "TOOLS.ar.csv")
+        total += n
+        typer.echo(f"TOOLS: {n} items")
+    typer.echo(f"{total} items -> {output}")
+
+
+@app.command("review-import")
+def review_import(
+    sheet: Path = typer.Argument(..., help="A completed rating sheet."),
+    family: str = typer.Option(..., help="Family ID, e.g. ANAS-CA1, or TOOLS."),
+    language: str = typer.Option(...),
+    reviewer: str = typer.Option(..., help="Pseudonymous reviewer ID such as rev-ar-01 (never a name or email)."),
+    reviews_dir: Path = typer.Option(Path("data/development/reviews")),
+) -> None:
+    """Validate a completed sheet and store it as a ratings file (never overwrites)."""
+    from anas_bench.dataset.review import import_sheet, save_ratings
+
+    try:
+        p = save_ratings(import_sheet(sheet, family, language, reviewer), reviews_dir)
+    except (ValueError, FileExistsError) as e:
+        _fail(str(e), 1)
+    typer.echo(f"saved {p}")
+
+
+@app.command("review-agreement")
+def review_agreement(
+    reviews_dir: Path = typer.Option(Path("data/development/reviews")),
+    output: Path = typer.Option(Path("reports/review/agreement.json")),
+) -> None:
+    """Compute pre-adjudication inter-annotator agreement from real rating files only."""
+    from anas_bench.dataset.review import agreement_report, load_ratings
+
+    recs = load_ratings(reviews_dir) if reviews_dir.is_dir() else []
+    if not recs:
+        _fail(f"No rating files in {reviews_dir}. Agreement is computed only from ratings reviewers actually submitted.", 3)
+    rep = agreement_report(recs)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    typer.echo(f"{rep['computed_from_files']} rating files -> {output}")
+
+
 @app.command("version")
 def version() -> None:
     """Print component versions."""

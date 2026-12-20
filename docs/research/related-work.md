@@ -251,7 +251,7 @@ Its finding that argument extraction, not tool selection, separates systems moti
 Checked on 2026-12-17 against the arXiv API, the ACL Anthology and Crossref:
 
 - Greshake, Abdelnabi, Mishra, Endres, Holz and Fritz, "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection", Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec 2023), pp. 79–90, DOI 10.1145/3605764.3623985; arXiv:2302.12173. VERIFIED.
-- Debenedetti, Zhang, Balunović, Beurer-Kellner, Fischer and Tramèr, "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents", arXiv:2406.13352. Title and authors VERIFIED. The venue (NeurIPS 2024 Datasets and Benchmarks Track) is NOT VERIFIED.
+- Debenedetti, Zhang, Balunović, Beurer-Kellner, Fischer and Tramèr, "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents", arXiv:2406.13352. Title and authors VERIFIED (arXiv API). Venue VERIFIED via Crossref on 2026-12-20: Advances in Neural Information Processing Systems 37 (2024), pp. 82895–82920, DOI 10.52202/079017-2636. Crossref does not say which track.
 - Zhan, Liang, Ying and Kang, "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents", Findings of ACL 2024, pp. 10471–10506, DOI 10.18653/v1/2024.findings-acl.624. VERIFIED.
 
 ## Summary of the ANAS-Bench contribution relative to prior work

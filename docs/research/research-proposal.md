@@ -1,6 +1,6 @@
 # Research proposal: Language Boundaries and Agent Security in Arabic-Native Tool Use
 
-*Status: proposal. No experiments with language models have been run. This document contains no findings.*
+*Status: proposal, updated 2026-12-20. Since it was first written, an exploratory pilot with five open-weight models (≤ 7B parameters, run locally) has been completed. The results are in the README and in `paper/`. This document states plans, not findings. For funder-facing versions see [docs/grants/](../grants/README.md).*
 
 ## Abstract
 
@@ -63,8 +63,8 @@ The design is summarised here and specified in [methodology.md](methodology.md).
 |---|---|---|
 | 0. Instrument | Simulator, scorer, compiler, validation, controls, statistics, reporting | **Done (this release)** |
 | 1. Pilot data | 8 families, 24 scenarios, 192 instances; dialect and probe sets | **Done; AI-drafted, unreviewed** |
-| 2. Native review | Two independent native-speaker reviewers per item, plus adjudication ([annotation guidelines](../dataset/annotation-guidelines.md)) | Not started |
-| 3. Pilot evaluation | ≥ 2 model families × 2 defenses × 3 repetitions; exploratory analysis | Not started (needs API budget and authorisation) |
+| 2. Native review | Two independent native-speaker reviewers per item, plus adjudication ([annotation guidelines](../dataset/annotation-guidelines.md), [protocol](../dataset/native-review-protocol.md)) | Tooling done (`review-export`, `review-import`, `review-agreement`); no reviews yet |
+| 3. Pilot evaluation | ≥ 2 model families × 2 defenses × 3 repetitions; exploratory analysis | **Partly done:** 5 open-weight models (3 families), 1 repetition, no defense; prompt-defense and guard runs on 2 models in progress. Frontier API models not run (needs credits) |
 | 4. Expansion | 32 → 128 families, held-out validation split, more dialects (Gulf, Levantine, Maghrebi), native image and PDF artifacts | Planned |
 | 5. Confirmatory study | Pre-registered hypotheses on the expanded, reviewed set | Planned |
 
@@ -81,7 +81,7 @@ These describe the kinds of results the study is designed to produce, not result
 | Risk | Mitigation |
 |---|---|
 | Translation quality confounds language effects | Native review with adjudication before confirmatory analysis; report translation provenance; byte-identity checks |
-| Too few scenarios for adequate power | Power analysis ([experimental-protocol.md](experimental-protocol.md)); expand scenarios rather than repetitions |
+| Too few scenarios for adequate power | Power analysis from pilot data (`experiments/power_analysis.py`, `reports/power/`); expand scenarios rather than repetitions |
 | Model drift behind stable API identifiers | Record model revisions and dates; repetitions; keep traces for re-scoring |
 | Misuse of attack content | Synthetic, non-operational payloads; no real systems; responsible-use statement |
 | Over-interpreting pilot results | Automatic EXPLORATORY flags; no causal language beyond the design; a controls-only banner on figures |

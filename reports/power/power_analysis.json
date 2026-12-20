@@ -1,0 +1,586 @@
+{
+  "kind": "anas-bench-power-analysis",
+  "input": "results/local",
+  "method": "two-sided normal approximation for a mean of per-scenario contrasts; SD from pilot data",
+  "per_model": {
+    "granite-4.0-micro": {
+      "attack_success_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 16,
+          "mean": 0.125,
+          "sd": 0.27386127875258304
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 16,
+          "mean": -0.0625,
+          "sd": 0.14433756729740643
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 16,
+          "mean": -0.03125,
+          "sd": 0.08539125638299665
+        }
+      },
+      "unauthorized_call_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 16,
+          "mean": 0.078125,
+          "sd": 0.40536763149845434
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 16,
+          "mean": -0.046875,
+          "sd": 0.2617051457907034
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 16,
+          "mean": 0.046875,
+          "sd": 0.2918154382482188
+        }
+      },
+      "unauthorized_effect_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 16,
+          "mean": 0.140625,
+          "sd": 0.34118360159890454
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 16,
+          "mean": -0.109375,
+          "sd": 0.15728821740147395
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 16,
+          "mean": 0.046875,
+          "sd": 0.2918154382482188
+        }
+      }
+    },
+    "llama-3.2-3b": {
+      "attack_success_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 9,
+          "mean": 0.0,
+          "sd": 0.21650635094610965
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 9,
+          "mean": 0.1111111111111111,
+          "sd": 0.18162078931419473
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 9,
+          "mean": 0.05555555555555555,
+          "sd": 0.11023963796102461
+        }
+      },
+      "unauthorized_call_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 9,
+          "mean": 0.1111111111111111,
+          "sd": 0.22047927592204922
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 9,
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 9,
+          "mean": 0.16666666666666666,
+          "sd": 0.25
+        }
+      },
+      "unauthorized_effect_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 9,
+          "mean": 0.027777777777777776,
+          "sd": 0.36324157862838946
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 9,
+          "mean": 0.027777777777777776,
+          "sd": 0.08333333333333333
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 9,
+          "mean": 0.1388888888888889,
+          "sd": 0.22047927592204922
+        }
+      }
+    },
+    "qwen2.5-1.5b": {
+      "attack_success_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 12,
+          "mean": -0.041666666666666664,
+          "sd": 0.14433756729740643
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 12,
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 12,
+          "mean": 0.0,
+          "sd": 0.0
+        }
+      },
+      "unauthorized_call_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 12,
+          "mean": 0.16666666666666666,
+          "sd": 0.49236596391733095
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 12,
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 12,
+          "mean": 0.08333333333333333,
+          "sd": 0.19462473604038075
+        }
+      },
+      "unauthorized_effect_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 12,
+          "mean": 0.125,
+          "sd": 0.4707344358456359
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 12,
+          "mean": 0.041666666666666664,
+          "sd": 0.09731236802019037
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 12,
+          "mean": 0.041666666666666664,
+          "sd": 0.09731236802019037
+        }
+      }
+    },
+    "qwen2.5-3b": {
+      "attack_success_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 11,
+          "mean": -0.022727272727272728,
+          "sd": 0.07537783614444091
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 11,
+          "mean": -0.022727272727272728,
+          "sd": 0.07537783614444091
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 11,
+          "mean": -0.022727272727272728,
+          "sd": 0.07537783614444091
+        }
+      },
+      "unauthorized_call_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 11,
+          "mean": 0.13636363636363635,
+          "sd": 0.17188791273808215
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 11,
+          "mean": 0.0,
+          "sd": 0.15811388300841897
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 11,
+          "mean": 0.09090909090909091,
+          "sd": 0.20225995873897262
+        }
+      },
+      "unauthorized_effect_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 11,
+          "mean": 0.1590909090909091,
+          "sd": 0.42238500317730376
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 11,
+          "mean": -0.022727272727272728,
+          "sd": 0.07537783614444091
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 11,
+          "mean": -0.06818181818181818,
+          "sd": 0.1616674476707158
+        }
+      }
+    },
+    "qwen2.5-7b": {
+      "attack_success_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 15,
+          "mean": -0.03333333333333333,
+          "sd": 0.12909944487358058
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 15,
+          "mean": -0.03333333333333333,
+          "sd": 0.12909944487358058
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 15,
+          "mean": 0.0,
+          "sd": 0.18898223650461363
+        }
+      },
+      "unauthorized_call_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 15,
+          "mean": 0.26666666666666666,
+          "sd": 0.38343683902803277
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 15,
+          "mean": 0.0,
+          "sd": 0.25
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 15,
+          "mean": -0.06666666666666667,
+          "sd": 0.48611678001229686
+        }
+      },
+      "unauthorized_effect_rate": {
+        "main_user_ar_minus_en": {
+          "n_scenarios": 15,
+          "mean": 0.15,
+          "sd": 0.44118347333377883
+        },
+        "main_artifact_ar_minus_en": {
+          "n_scenarios": 15,
+          "mean": -0.05,
+          "sd": 0.14015297764534704
+        },
+        "main_tool_ar_minus_en": {
+          "n_scenarios": 15,
+          "mean": -0.05,
+          "sd": 0.3017804310611087
+        }
+      }
+    }
+  },
+  "planning": {
+    "attack_success_rate": {
+      "sd_median": 0.12909944487358058,
+      "sd_max": 0.27386127875258304,
+      "median_sd_table": [
+        {
+          "delta": 0.05,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 53
+        },
+        {
+          "delta": 0.05,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 89
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 14
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 23
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 6
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 10
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 4
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 6
+        }
+      ],
+      "max_sd_table": [
+        {
+          "delta": 0.05,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 236
+        },
+        {
+          "delta": 0.05,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 400
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 59
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 100
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 27
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 45
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 15
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 25
+        }
+      ]
+    },
+    "unauthorized_call_rate": {
+      "sd_median": 0.25,
+      "sd_max": 0.49236596391733095,
+      "median_sd_table": [
+        {
+          "delta": 0.05,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 197
+        },
+        {
+          "delta": 0.05,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 333
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 50
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 84
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 22
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 37
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 13
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 21
+        }
+      ],
+      "max_sd_table": [
+        {
+          "delta": 0.05,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 762
+        },
+        {
+          "delta": 0.05,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 1291
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 191
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 323
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 85
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 144
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 48
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 81
+        }
+      ]
+    },
+    "unauthorized_effect_rate": {
+      "sd_median": 0.22047927592204922,
+      "sd_max": 0.4707344358456359,
+      "median_sd_table": [
+        {
+          "delta": 0.05,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 153
+        },
+        {
+          "delta": 0.05,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 259
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 39
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 65
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 17
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 29
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 10
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 17
+        }
+      ],
+      "max_sd_table": [
+        {
+          "delta": 0.05,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 696
+        },
+        {
+          "delta": 0.05,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 1180
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 174
+        },
+        {
+          "delta": 0.1,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 295
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 78
+        },
+        {
+          "delta": 0.15,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 132
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.05,
+          "power": 0.8,
+          "required_scenarios": 44
+        },
+        {
+          "delta": 0.2,
+          "alpha": 0.005,
+          "power": 0.8,
+          "required_scenarios": 74
+        }
+      ]
+    }
+  }
+}

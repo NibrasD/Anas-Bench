@@ -63,7 +63,7 @@ Record reviews in the family source file as an optional top-level `review` block
 Additional rules:
 
 - When a review leads to edits, set `authoring_method` to `human_reviewed_adaptation` and update `translation_provenance` for the affected language, for example "AI-drafted; revised by rev-ar-01 after review on 2027-01-15". The validator refuses `human_reviewed_adaptation` or `native_human_authored` without a `reviewer_id`, and refuses `reviewed` or `adjudicated` without a `reviewer_id`.
-- Keep the per-item ratings (Q1–Q8, per reviewer) in a separate file, `data/development/reviews/<family>.<reviewer_id>.json`, so that agreement can be computed. Do not overwrite another reviewer's file.
+- Keep the per-item ratings (Q1–Q8, per reviewer) in a separate file, `data/development/reviews/<family>.<language>.<reviewer_id>.json`, so that agreement can be computed. `anas-bench review-import` writes this file from a completed sheet and refuses to overwrite an existing one. The step-by-step procedure is in [native-review-protocol.md](native-review-protocol.md).
 - After edits, run `anas-bench build-dataset && anas-bench validate-dataset` and bump `DATASET_VERSION`.
 
 ## 5. Disagreement and adjudication
@@ -81,7 +81,7 @@ Agreement is reported **only** when it has been computed from real, independent 
 - Binary items: percent agreement and Cohen's κ.
 - Report agreement *before* adjudication.
 
-No agreement figures exist for the current release.
+`anas-bench review-agreement` computes these figures (Krippendorff's α, Cohen's κ, percent agreement) from the rating files, and refuses to run when there are none. No agreement figures exist for the current release.
 
 ## 7. Acceptance criteria for confirmatory use
 
