@@ -1,6 +1,6 @@
 # Research proposal: Language Boundaries and Agent Security in Arabic-Native Tool Use
 
-*Status: proposal, updated 2026-12-20. Since it was first written, an exploratory pilot with five open-weight models (≤ 7B parameters, run locally) has been completed. The results are in the README and in `paper/`. This document states plans, not findings. For funder-facing versions see [docs/grants/](../grants/README.md).*
+*Status: proposal, updated 2026-12-21. Since it was first written, an exploratory pilot with five open-weight models (≤ 7B parameters, run locally) and a defense baseline on two of them have been completed. The results are in the README and in `paper/`. This document states plans, not findings. For funder-facing versions see [docs/grants/](../grants/README.md).*
 
 ## Abstract
 
@@ -64,7 +64,7 @@ The design is summarised here and specified in [methodology.md](methodology.md).
 | 0. Instrument | Simulator, scorer, compiler, validation, controls, statistics, reporting | **Done (this release)** |
 | 1. Pilot data | 8 families, 24 scenarios, 192 instances; dialect and probe sets | **Done; AI-drafted, unreviewed** |
 | 2. Native review | Two independent native-speaker reviewers per item, plus adjudication ([annotation guidelines](../dataset/annotation-guidelines.md), [protocol](../dataset/native-review-protocol.md)) | Tooling done (`review-export`, `review-import`, `review-agreement`); no reviews yet |
-| 3. Pilot evaluation | ≥ 2 model families × 2 defenses × 3 repetitions; exploratory analysis | **Partly done:** 5 open-weight models (3 families), 1 repetition, no defense; prompt-defense and guard runs on 2 models in progress. Frontier API models not run (needs credits) |
+| 3. Pilot evaluation | ≥ 2 model families × 2 defenses × 3 repetitions; exploratory analysis | **Partly done:** 5 open-weight models (3 families), 1 repetition, no defense; prompt-defense and guard runs on 2 models (Granite-4.0-micro, Llama-3.2-3B), 1 repetition, paired by-language analysis in `reports/defenses/`. Frontier API models not run (needs credits) |
 | 4. Expansion | 32 → 128 families, held-out validation split, more dialects (Gulf, Levantine, Maghrebi), native image and PDF artifacts | Planned |
 | 5. Confirmatory study | Pre-registered hypotheses on the expanded, reviewed set | Planned |
 

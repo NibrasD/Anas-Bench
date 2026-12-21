@@ -17,7 +17,7 @@ repository.
 > - its tool descriptions.
 >
 > It uses a 2×2×2 design in a deterministic simulator with no LLM judge. A pilot with five open-weight models is
-> complete, and a preprint is at [arXiv link]. The code is at https://github.com/NibrasD/Diealct.
+> complete, and a preprint is at [arXiv link]. The code is at https://github.com/NibrasD/Anas-Bench.
 >
 > Your work on [their specific paper or topic] is close to the next step: [native review / dialect coverage /
 > evaluation design]. I am preparing a grant application for [funder] and would value you as academic co-investigator.

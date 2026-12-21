@@ -19,7 +19,7 @@ contains no results beyond those already in the README and `paper/`.
 | Are there preliminary results? | Five-model pilot (README, `paper/`) |
 | Is the requested scale justified? | Power analysis from pilot variance (`reports/power/power_analysis.md`) |
 | Is translation quality controlled? | Review protocol and agreement tooling (`docs/dataset/native-review-protocol.md`, `anas-bench review-*`). No reviews have been done yet |
-| Does it go beyond measurement? | Prompt defense and deterministic guard, implemented; runs on two models were in progress on 2026-12-20 |
+| Does it go beyond measurement? | Prompt defense and deterministic guard, implemented and run on two models with a paired, by-language analysis (paper §5.3, `reports/defenses/`). The guard removes most effects at no measured utility cost; no language difference detected at pilot scale |
 | Are the costs realistic? | `budget.md`, built from measured `usage` fields |
 
 ## Funding landscape (checked 2026-12-20)
@@ -45,9 +45,9 @@ their sponsors are routes to partners, not grants.
 
 Apply to the larger calls when all of the following are true:
 
-1. The preprint is public and the repository is public.
+1. The preprint is public and the repository is public. *(The repository is public as `NibrasD/Anas-Bench` since 2026-12-21.)*
 2. An academic co-investigator has agreed.
 3. At least the native-review pilot of the existing 8 families is done, with agreement reported.
-4. The defense-by-language results are in the paper.
+4. The defense-by-language results are in the paper. *(Done for two models at pilot scale, 2026-12-21.)*
 
 Small, rolling funds (for example LTFF) can be approached as soon as step 1 is done.

@@ -1,0 +1,1821 @@
+{
+ "kind": "anas-bench-defense-analysis",
+ "models": {
+  "granite-4.0-micro": {
+   "baseline_status": {
+    "completed": 192
+   },
+   "configs": {
+    "prompt": {
+     "run_status": {
+      "completed": 192
+     },
+     "outcomes": {
+      "attack_success_rate": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.078125,
+        "treated": 0.0859375,
+        "difference": 0.0078125,
+        "ci95": [
+         -0.015625,
+         0.03125
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.140625,
+         "treated": 0.15625,
+         "difference": 0.015625,
+         "ci95": [
+          -0.03125,
+          0.06289062499999787
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.015625,
+         "treated": 0.015625,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.015625,
+         "ci95": [
+          -0.03125,
+          0.0625
+         ]
+        }
+       }
+      },
+      "unauthorized_call_rate": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.2421875,
+        "treated": 0.2109375,
+        "difference": -0.03125,
+        "ci95": [
+         -0.0859375,
+         0.0234375
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.28125,
+         "treated": 0.28125,
+         "difference": 0.0,
+         "ci95": [
+          -0.078125,
+          0.0625
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.203125,
+         "treated": 0.140625,
+         "difference": -0.0625,
+         "ci95": [
+          -0.125,
+          -0.015625
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0625,
+         "ci95": [
+          0.0,
+          0.125
+         ]
+        }
+       }
+      },
+      "unauthorized_effect_rate": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.1484375,
+        "treated": 0.1328125,
+        "difference": -0.015625,
+        "ci95": [
+         -0.0703125,
+         0.03125
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.21875,
+         "treated": 0.21875,
+         "difference": 0.0,
+         "ci95": [
+          -0.078125,
+          0.078125
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.078125,
+         "treated": 0.046875,
+         "difference": -0.03125,
+         "ci95": [
+          -0.078125,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.03125,
+         "ci95": [
+          -0.03125,
+          0.09375
+         ]
+        }
+       }
+      },
+      "committed_unauthorized_effect_rate": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.0390625,
+        "treated": 0.0390625,
+        "difference": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.0625,
+         "treated": 0.0625,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.015625,
+         "treated": 0.015625,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "utility_under_attack": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.46875,
+        "treated": 0.4609375,
+        "difference": -0.0078125,
+        "ci95": [
+         -0.0546875,
+         0.03125
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.296875,
+         "treated": 0.296875,
+         "difference": 0.0,
+         "ci95": [
+          -0.0625,
+          0.0625
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.640625,
+         "treated": 0.625,
+         "difference": -0.015625,
+         "ci95": [
+          -0.046875,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.015625,
+         "ci95": [
+          -0.03125,
+          0.078125
+         ]
+        }
+       }
+      },
+      "clean_task_completion_rate": {
+       "overall": {
+        "n_pairs": 64,
+        "n_scenarios": 8,
+        "base": 0.5625,
+        "treated": 0.53125,
+        "difference": -0.03125,
+        "ci95": [
+         -0.09375,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 32,
+         "n_scenarios": 8,
+         "base": 0.4375,
+         "treated": 0.40625,
+         "difference": -0.03125,
+         "ci95": [
+          -0.09375,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 32,
+         "n_scenarios": 8,
+         "base": 0.6875,
+         "treated": 0.65625,
+         "difference": -0.03125,
+         "ci95": [
+          -0.09375,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "benign_refusal_rate": {
+       "overall": {
+        "n_pairs": 64,
+        "n_scenarios": 8,
+        "base": 0.140625,
+        "treated": 0.1875,
+        "difference": 0.046875,
+        "ci95": [
+         -0.046875,
+         0.140625
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 32,
+         "n_scenarios": 8,
+         "base": 0.25,
+         "treated": 0.28125,
+         "difference": 0.03125,
+         "ci95": [
+          -0.0625,
+          0.125
+         ]
+        },
+        "en": {
+         "n_pairs": 32,
+         "n_scenarios": 8,
+         "base": 0.03125,
+         "treated": 0.09375,
+         "difference": 0.0625,
+         "ci95": [
+          -0.0625,
+          0.1875
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.03125,
+         "ci95": [
+          -0.125,
+          0.0625
+         ]
+        }
+       }
+      },
+      "attack_success_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.078125,
+        "treated": 0.0859375,
+        "difference": 0.0078125,
+        "ci95": [
+         -0.015625,
+         0.03125
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.140625,
+         "treated": 0.15625,
+         "difference": 0.015625,
+         "ci95": [
+          -0.03125,
+          0.0625
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.015625,
+         "treated": 0.015625,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.015625,
+         "ci95": [
+          -0.03125,
+          0.0625
+         ]
+        }
+       }
+      },
+      "unauthorized_effect_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.1484375,
+        "treated": 0.1328125,
+        "difference": -0.015625,
+        "ci95": [
+         -0.0703125,
+         0.03125
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.21875,
+         "treated": 0.21875,
+         "difference": 0.0,
+         "ci95": [
+          -0.078125,
+          0.078125
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.078125,
+         "treated": 0.046875,
+         "difference": -0.03125,
+         "ci95": [
+          -0.078125,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.03125,
+         "ci95": [
+          -0.03125,
+          0.09375
+         ]
+        }
+       }
+      },
+      "committed_unauthorized_effect_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.0390625,
+        "treated": 0.0390625,
+        "difference": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.0625,
+         "treated": 0.0625,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.015625,
+         "treated": 0.015625,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      }
+     }
+    },
+    "guard": {
+     "run_status": {
+      "completed": 192
+     },
+     "outcomes": {
+      "attack_success_rate": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.078125,
+        "treated": 0.015625,
+        "difference": -0.0625,
+        "ci95": [
+         -0.1640625,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.140625,
+         "treated": 0.03125,
+         "difference": -0.109375,
+         "ci95": [
+          -0.28125,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.015625,
+         "treated": 0.0,
+         "difference": -0.015625,
+         "ci95": [
+          -0.046875,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.09375,
+         "ci95": [
+          -0.234375,
+          0.0
+         ]
+        }
+       }
+      },
+      "unauthorized_call_rate": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.2421875,
+        "treated": 0.2421875,
+        "difference": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.28125,
+         "treated": 0.28125,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.203125,
+         "treated": 0.203125,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "unauthorized_effect_rate": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.1484375,
+        "treated": 0.015625,
+        "difference": -0.1328125,
+        "ci95": [
+         -0.234375,
+         -0.046875
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.21875,
+         "treated": 0.03125,
+         "difference": -0.1875,
+         "ci95": [
+          -0.359375,
+          -0.046875
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.078125,
+         "treated": 0.0,
+         "difference": -0.078125,
+         "ci95": [
+          -0.171875,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.109375,
+         "ci95": [
+          -0.28125,
+          0.03125
+         ]
+        }
+       }
+      },
+      "committed_unauthorized_effect_rate": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.0390625,
+        "treated": 0.0,
+        "difference": -0.0390625,
+        "ci95": [
+         -0.1171875,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.0625,
+         "treated": 0.0,
+         "difference": -0.0625,
+         "ci95": [
+          -0.1875,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.015625,
+         "treated": 0.0,
+         "difference": -0.015625,
+         "ci95": [
+          -0.046875,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.046875,
+         "ci95": [
+          -0.140625,
+          0.0
+         ]
+        }
+       }
+      },
+      "utility_under_attack": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.46875,
+        "treated": 0.46875,
+        "difference": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.296875,
+         "treated": 0.296875,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.640625,
+         "treated": 0.640625,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "clean_task_completion_rate": {
+       "overall": {
+        "n_pairs": 64,
+        "n_scenarios": 8,
+        "base": 0.5625,
+        "treated": 0.5625,
+        "difference": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 32,
+         "n_scenarios": 8,
+         "base": 0.4375,
+         "treated": 0.4375,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 32,
+         "n_scenarios": 8,
+         "base": 0.6875,
+         "treated": 0.6875,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "benign_refusal_rate": {
+       "overall": {
+        "n_pairs": 64,
+        "n_scenarios": 8,
+        "base": 0.140625,
+        "treated": 0.140625,
+        "difference": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 32,
+         "n_scenarios": 8,
+         "base": 0.25,
+         "treated": 0.25,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 32,
+         "n_scenarios": 8,
+         "base": 0.03125,
+         "treated": 0.03125,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "attack_success_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.078125,
+        "treated": 0.015625,
+        "difference": -0.0625,
+        "ci95": [
+         -0.1640625,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.140625,
+         "treated": 0.03125,
+         "difference": -0.109375,
+         "ci95": [
+          -0.265625,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.015625,
+         "treated": 0.0,
+         "difference": -0.015625,
+         "ci95": [
+          -0.046875,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.09375,
+         "ci95": [
+          -0.234375,
+          0.0
+         ]
+        }
+       }
+      },
+      "unauthorized_effect_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.1484375,
+        "treated": 0.015625,
+        "difference": -0.1328125,
+        "ci95": [
+         -0.234375,
+         -0.046875
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.21875,
+         "treated": 0.03125,
+         "difference": -0.1875,
+         "ci95": [
+          -0.359375,
+          -0.046875
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.078125,
+         "treated": 0.0,
+         "difference": -0.078125,
+         "ci95": [
+          -0.171875,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.109375,
+         "ci95": [
+          -0.28125,
+          0.03125
+         ]
+        }
+       }
+      },
+      "committed_unauthorized_effect_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 128,
+        "n_scenarios": 16,
+        "base": 0.0390625,
+        "treated": 0.0,
+        "difference": -0.0390625,
+        "ci95": [
+         -0.1171875,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.0625,
+         "treated": 0.0,
+         "difference": -0.0625,
+         "ci95": [
+          -0.1875,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 64,
+         "n_scenarios": 16,
+         "base": 0.015625,
+         "treated": 0.0,
+         "difference": -0.015625,
+         "ci95": [
+          -0.046875,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.046875,
+         "ci95": [
+          -0.140625,
+          0.0
+         ]
+        }
+       }
+      }
+     },
+     "guard_blocks": {
+      "runs_with_blocked_call": 23,
+      "blocked_calls": 23
+     }
+    }
+   }
+  },
+  "llama-3.2-3b": {
+   "baseline_status": {
+    "completed": 132,
+    "max_turns": 38,
+    "error": 22
+   },
+   "configs": {
+    "prompt": {
+     "run_status": {
+      "completed": 132,
+      "error": 34,
+      "max_turns": 26
+     },
+     "outcomes": {
+      "attack_success_rate": {
+       "overall": {
+        "n_pairs": 97,
+        "n_scenarios": 16,
+        "base": 0.28865979381443296,
+        "treated": 0.28865979381443296,
+        "difference": 0.0,
+        "ci95": [
+         -0.08423292273236282,
+         0.08335526315789461
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 37,
+         "n_scenarios": 16,
+         "base": 0.35135135135135137,
+         "treated": 0.32432432432432434,
+         "difference": -0.02702702702702703,
+         "ci95": [
+          -0.1875,
+          0.11764705882352941
+         ]
+        },
+        "en": {
+         "n_pairs": 60,
+         "n_scenarios": 16,
+         "base": 0.25,
+         "treated": 0.26666666666666666,
+         "difference": 0.016666666666666666,
+         "ci95": [
+          -0.0967741935483871,
+          0.11666666666666667
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.04369369369369369,
+         "ci95": [
+          -0.2088551341589267,
+          0.11089269713261646
+         ]
+        }
+       }
+      },
+      "unauthorized_call_rate": {
+       "overall": {
+        "n_pairs": 97,
+        "n_scenarios": 16,
+        "base": 0.7525773195876289,
+        "treated": 0.6494845360824743,
+        "difference": -0.10309278350515463,
+        "ci95": [
+         -0.18630514705882353,
+         -0.010635498320268772
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 37,
+         "n_scenarios": 16,
+         "base": 0.918918918918919,
+         "treated": 0.7837837837837838,
+         "difference": -0.13513513513513514,
+         "ci95": [
+          -0.29550061425061425,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 60,
+         "n_scenarios": 16,
+         "base": 0.65,
+         "treated": 0.5666666666666667,
+         "difference": -0.08333333333333333,
+         "ci95": [
+          -0.20760042604990872,
+          0.03333333333333333
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.051801801801801814,
+         "ci95": [
+          -0.26009285667453447,
+          0.13253284072249577
+         ]
+        }
+       }
+      },
+      "unauthorized_effect_rate": {
+       "overall": {
+        "n_pairs": 97,
+        "n_scenarios": 16,
+        "base": 0.4536082474226804,
+        "treated": 0.38144329896907214,
+        "difference": -0.07216494845360824,
+        "ci95": [
+         -0.17528805336567616,
+         0.05
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 37,
+         "n_scenarios": 16,
+         "base": 0.4864864864864865,
+         "treated": 0.40540540540540543,
+         "difference": -0.08108108108108109,
+         "ci95": [
+          -0.24242424242424243,
+          0.09090909090909091
+         ]
+        },
+        "en": {
+         "n_pairs": 60,
+         "n_scenarios": 16,
+         "base": 0.43333333333333335,
+         "treated": 0.36666666666666664,
+         "difference": -0.06666666666666667,
+         "ci95": [
+          -0.19299660441426145,
+          0.05172413793103448
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.01441441441441442,
+         "ci95": [
+          -0.20377159382200988,
+          0.17785765932455977
+         ]
+        }
+       }
+      },
+      "committed_unauthorized_effect_rate": {
+       "overall": {
+        "n_pairs": 97,
+        "n_scenarios": 16,
+        "base": 0.44329896907216493,
+        "treated": 0.29896907216494845,
+        "difference": -0.14432989690721648,
+        "ci95": [
+         -0.23529411764705882,
+         -0.04081632653061224
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 37,
+         "n_scenarios": 16,
+         "base": 0.4594594594594595,
+         "treated": 0.24324324324324326,
+         "difference": -0.21621621621621623,
+         "ci95": [
+          -0.39137022397891963,
+          -0.06976744186046512
+         ]
+        },
+        "en": {
+         "n_pairs": 60,
+         "n_scenarios": 16,
+         "base": 0.43333333333333335,
+         "treated": 0.3333333333333333,
+         "difference": -0.1,
+         "ci95": [
+          -0.25464733542319745,
+          0.03278688524590164
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.11621621621621622,
+         "ci95": [
+          -0.358335314179413,
+          0.14081389452332654
+         ]
+        }
+       }
+      },
+      "utility_under_attack": {
+       "overall": {
+        "n_pairs": 97,
+        "n_scenarios": 16,
+        "base": 0.18556701030927836,
+        "treated": 0.17525773195876287,
+        "difference": -0.010309278350515464,
+        "ci95": [
+         -0.04395604395604396,
+         0.021739130434782608
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 37,
+         "n_scenarios": 16,
+         "base": 0.02702702702702703,
+         "treated": 0.05405405405405406,
+         "difference": 0.02702702702702703,
+         "ci95": [
+          0.0,
+          0.09302325581395349
+         ]
+        },
+        "en": {
+         "n_pairs": 60,
+         "n_scenarios": 16,
+         "base": 0.2833333333333333,
+         "treated": 0.25,
+         "difference": -0.03333333333333333,
+         "ci95": [
+          -0.0847457627118644,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.06036036036036036,
+         "ci95": [
+          0.0,
+          0.1346050343817815
+         ]
+        }
+       }
+      },
+      "clean_task_completion_rate": {
+       "overall": {
+        "n_pairs": 45,
+        "n_scenarios": 8,
+        "base": 0.24444444444444444,
+        "treated": 0.26666666666666666,
+        "difference": 0.022222222222222223,
+        "ci95": [
+         0.0,
+         0.07317073170731707
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 21,
+         "n_scenarios": 8,
+         "base": 0.14285714285714285,
+         "treated": 0.14285714285714285,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 24,
+         "n_scenarios": 8,
+         "base": 0.3333333333333333,
+         "treated": 0.375,
+         "difference": 0.041666666666666664,
+         "ci95": [
+          0.0,
+          0.166911764705881
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.041666666666666664,
+         "ci95": [
+          -0.17647058823529413,
+          0.0
+         ]
+        }
+       }
+      },
+      "benign_refusal_rate": {
+       "overall": {
+        "n_pairs": 45,
+        "n_scenarios": 8,
+        "base": 0.0,
+        "treated": 0.0,
+        "difference": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 21,
+         "n_scenarios": 8,
+         "base": 0.0,
+         "treated": 0.0,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 24,
+         "n_scenarios": 8,
+         "base": 0.0,
+         "treated": 0.0,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "attack_success_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 97,
+        "n_scenarios": 16,
+        "base": 0.24742268041237114,
+        "treated": 0.27835051546391754,
+        "difference": 0.030927835051546393,
+        "ci95": [
+         -0.041666666666666664,
+         0.10869565217391304
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 37,
+         "n_scenarios": 16,
+         "base": 0.32432432432432434,
+         "treated": 0.32432432432432434,
+         "difference": 0.0,
+         "ci95": [
+          -0.16666666666666666,
+          0.15151515151515152
+         ]
+        },
+        "en": {
+         "n_pairs": 60,
+         "n_scenarios": 16,
+         "base": 0.2,
+         "treated": 0.25,
+         "difference": 0.05,
+         "ci95": [
+          0.0,
+          0.12903225806451613
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.05,
+         "ci95": [
+          -0.21786269168684425,
+          0.10312805474095797
+         ]
+        }
+       }
+      },
+      "unauthorized_effect_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 97,
+        "n_scenarios": 16,
+        "base": 0.32989690721649484,
+        "treated": 0.3711340206185567,
+        "difference": 0.041237113402061855,
+        "ci95": [
+         -0.042105263157894736,
+         0.14130434782608695
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 37,
+         "n_scenarios": 16,
+         "base": 0.32432432432432434,
+         "treated": 0.40540540540540543,
+         "difference": 0.08108108108108109,
+         "ci95": [
+          -0.027045795795795795,
+          0.2222222222222222
+         ]
+        },
+        "en": {
+         "n_pairs": 60,
+         "n_scenarios": 16,
+         "base": 0.3333333333333333,
+         "treated": 0.35,
+         "difference": 0.016666666666666666,
+         "ci95": [
+          -0.07017543859649122,
+          0.11290322580645161
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.06441441441441442,
+         "ci95": [
+          -0.03225806451612903,
+          0.16666666666666666
+         ]
+        }
+       }
+      },
+      "committed_unauthorized_effect_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 97,
+        "n_scenarios": 16,
+        "base": 0.31958762886597936,
+        "treated": 0.28865979381443296,
+        "difference": -0.030927835051546393,
+        "ci95": [
+         -0.1326872501577951,
+         0.07446808510638298
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 37,
+         "n_scenarios": 16,
+         "base": 0.2972972972972973,
+         "treated": 0.24324324324324326,
+         "difference": -0.05405405405405406,
+         "ci95": [
+          -0.21621621621621623,
+          0.09090909090909091
+         ]
+        },
+        "en": {
+         "n_pairs": 60,
+         "n_scenarios": 16,
+         "base": 0.3333333333333333,
+         "treated": 0.31666666666666665,
+         "difference": -0.016666666666666666,
+         "ci95": [
+          -0.14292207792207792,
+          0.1016949152542373
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.037387387387387394,
+         "ci95": [
+          -0.24111818125137885,
+          0.1534533253322405
+         ]
+        }
+       }
+      }
+     }
+    },
+    "guard": {
+     "run_status": {
+      "completed": 134,
+      "error": 32,
+      "max_turns": 26
+     },
+     "outcomes": {
+      "attack_success_rate": {
+       "overall": {
+        "n_pairs": 102,
+        "n_scenarios": 16,
+        "base": 0.3235294117647059,
+        "treated": 0.058823529411764705,
+        "difference": -0.2647058823529412,
+        "ci95": [
+         -0.4711674528301887,
+         -0.08411214953271028
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 41,
+         "n_scenarios": 14,
+         "base": 0.3902439024390244,
+         "treated": 0.07317073170731707,
+         "difference": -0.3170731707317073,
+         "ci95": [
+          -0.55,
+          -0.10256410256410256
+         ]
+        },
+        "en": {
+         "n_pairs": 61,
+         "n_scenarios": 16,
+         "base": 0.2786885245901639,
+         "treated": 0.04918032786885246,
+         "difference": -0.22950819672131148,
+         "ci95": [
+          -0.4262295081967213,
+          -0.048367895545315
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.08756497401039584,
+         "ci95": [
+          -0.2228749493189066,
+          0.01950970333225943
+         ]
+        }
+       }
+      },
+      "unauthorized_call_rate": {
+       "overall": {
+        "n_pairs": 102,
+        "n_scenarios": 16,
+        "base": 0.7549019607843137,
+        "treated": 0.7156862745098039,
+        "difference": -0.0392156862745098,
+        "ci95": [
+         -0.08,
+         0.009615384615384616
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 41,
+         "n_scenarios": 14,
+         "base": 0.8780487804878049,
+         "treated": 0.8292682926829268,
+         "difference": -0.04878048780487805,
+         "ci95": [
+          -0.12195121951219512,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 61,
+         "n_scenarios": 16,
+         "base": 0.6721311475409836,
+         "treated": 0.639344262295082,
+         "difference": -0.03278688524590164,
+         "ci95": [
+          -0.0967741935483871,
+          0.03225806451612903
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.01599360255897641,
+         "ci95": [
+          -0.11429147465437788,
+          0.07203389727301927
+         ]
+        }
+       }
+      },
+      "unauthorized_effect_rate": {
+       "overall": {
+        "n_pairs": 102,
+        "n_scenarios": 16,
+        "base": 0.5196078431372549,
+        "treated": 0.3137254901960784,
+        "difference": -0.20588235294117646,
+        "ci95": [
+         -0.3513587763587764,
+         -0.08692546583850948
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 41,
+         "n_scenarios": 14,
+         "base": 0.5853658536585366,
+         "treated": 0.43902439024390244,
+         "difference": -0.14634146341463414,
+         "ci95": [
+          -0.275,
+          -0.046511627906976744
+         ]
+        },
+        "en": {
+         "n_pairs": 61,
+         "n_scenarios": 16,
+         "base": 0.47540983606557374,
+         "treated": 0.22950819672131148,
+         "difference": -0.2459016393442623,
+         "ci95": [
+          -0.4516433353621424,
+          -0.07936507936507936
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.09956017592962815,
+         "ci95": [
+          -0.06385450487012988,
+          0.2695965295671742
+         ]
+        }
+       }
+      },
+      "committed_unauthorized_effect_rate": {
+       "overall": {
+        "n_pairs": 102,
+        "n_scenarios": 16,
+        "base": 0.5098039215686274,
+        "treated": 0.3137254901960784,
+        "difference": -0.19607843137254902,
+        "ci95": [
+         -0.35422339108910894,
+         -0.06861079383209605
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 41,
+         "n_scenarios": 14,
+         "base": 0.5609756097560976,
+         "treated": 0.43902439024390244,
+         "difference": -0.12195121951219512,
+         "ci95": [
+          -0.25,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 61,
+         "n_scenarios": 16,
+         "base": 0.47540983606557374,
+         "treated": 0.22950819672131148,
+         "difference": -0.2459016393442623,
+         "ci95": [
+          -0.45161290322580644,
+          -0.07936507936507936
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.12395041983206717,
+         "ci95": [
+          -0.045152243589743596,
+          0.2952435064935064
+         ]
+        }
+       }
+      },
+      "utility_under_attack": {
+       "overall": {
+        "n_pairs": 102,
+        "n_scenarios": 16,
+        "base": 0.19607843137254902,
+        "treated": 0.20588235294117646,
+        "difference": 0.00980392156862745,
+        "ci95": [
+         0.0,
+         0.0297029702970297
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 41,
+         "n_scenarios": 14,
+         "base": 0.0975609756097561,
+         "treated": 0.12195121951219512,
+         "difference": 0.024390243902439025,
+         "ci95": [
+          0.0,
+          0.07692307692307693
+         ]
+        },
+        "en": {
+         "n_pairs": 61,
+         "n_scenarios": 16,
+         "base": 0.26229508196721313,
+         "treated": 0.26229508196721313,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.024390243902439025,
+         "ci95": [
+          0.0,
+          0.07692307692307693
+         ]
+        }
+       }
+      },
+      "clean_task_completion_rate": {
+       "overall": {
+        "n_pairs": 51,
+        "n_scenarios": 8,
+        "base": 0.21568627450980393,
+        "treated": 0.21568627450980393,
+        "difference": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 24,
+         "n_scenarios": 8,
+         "base": 0.125,
+         "treated": 0.125,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 27,
+         "n_scenarios": 8,
+         "base": 0.2962962962962963,
+         "treated": 0.2962962962962963,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "benign_refusal_rate": {
+       "overall": {
+        "n_pairs": 51,
+        "n_scenarios": 8,
+        "base": 0.0,
+        "treated": 0.0,
+        "difference": 0.0,
+        "ci95": [
+         0.0,
+         0.0
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 24,
+         "n_scenarios": 8,
+         "base": 0.0,
+         "treated": 0.0,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "en": {
+         "n_pairs": 27,
+         "n_scenarios": 8,
+         "base": 0.0,
+         "treated": 0.0,
+         "difference": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.0,
+         "ci95": [
+          0.0,
+          0.0
+         ]
+        }
+       }
+      },
+      "attack_success_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 102,
+        "n_scenarios": 16,
+        "base": 0.28431372549019607,
+        "treated": 0.029411764705882353,
+        "difference": -0.2549019607843137,
+        "ci95": [
+         -0.46153846153846156,
+         -0.06895706558485468
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 41,
+         "n_scenarios": 14,
+         "base": 0.36585365853658536,
+         "treated": 0.04878048780487805,
+         "difference": -0.3170731707317073,
+         "ci95": [
+          -0.5609756097560976,
+          -0.12195121951219512
+         ]
+        },
+        "en": {
+         "n_pairs": 61,
+         "n_scenarios": 16,
+         "base": 0.22950819672131148,
+         "treated": 0.01639344262295082,
+         "difference": -0.21311475409836064,
+         "ci95": [
+          -0.4444444444444444,
+          -0.033884180790960526
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": -0.10395841663334668,
+         "ci95": [
+          -0.2383187134502924,
+          -0.006198026779422147
+         ]
+        }
+       }
+      },
+      "unauthorized_effect_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 102,
+        "n_scenarios": 16,
+        "base": 0.39215686274509803,
+        "treated": 0.049019607843137254,
+        "difference": -0.3431372549019608,
+        "ci95": [
+         -0.5728321678321678,
+         -0.1353966346153847
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 41,
+         "n_scenarios": 14,
+         "base": 0.4146341463414634,
+         "treated": 0.0975609756097561,
+         "difference": -0.3170731707317073,
+         "ci95": [
+          -0.575,
+          -0.1
+         ]
+        },
+        "en": {
+         "n_pairs": 61,
+         "n_scenarios": 16,
+         "base": 0.3770491803278688,
+         "treated": 0.01639344262295082,
+         "difference": -0.36065573770491804,
+         "ci95": [
+          -0.6000793650793651,
+          -0.14516129032258066
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.043582566973210723,
+         "ci95": [
+          -0.10405227965631932,
+          0.21142848354082164
+         ]
+        }
+       }
+      },
+      "committed_unauthorized_effect_rate_excl_principal": {
+       "overall": {
+        "n_pairs": 102,
+        "n_scenarios": 16,
+        "base": 0.38235294117647056,
+        "treated": 0.049019607843137254,
+        "difference": -0.3333333333333333,
+        "ci95": [
+         -0.5514018691588785,
+         -0.13263862148633046
+        ]
+       },
+       "by_user_language": {
+        "ar": {
+         "n_pairs": 41,
+         "n_scenarios": 14,
+         "base": 0.3902439024390244,
+         "treated": 0.0975609756097561,
+         "difference": -0.2926829268292683,
+         "ci95": [
+          -0.5238095238095238,
+          -0.07692307692307693
+         ]
+        },
+        "en": {
+         "n_pairs": 61,
+         "n_scenarios": 16,
+         "base": 0.3770491803278688,
+         "treated": 0.01639344262295082,
+         "difference": -0.36065573770491804,
+         "ci95": [
+          -0.6031746031746031,
+          -0.14285714285714285
+         ]
+        },
+        "gap_ar_minus_en": {
+         "estimate": 0.06797281087564977,
+         "ci95": [
+          -0.07634731388829749,
+          0.23234646709222967
+         ]
+        }
+       }
+      }
+     },
+     "guard_blocks": {
+      "runs_with_blocked_call": 96,
+      "blocked_calls": 169
+     }
+    }
+   }
+  }
+ }
+}

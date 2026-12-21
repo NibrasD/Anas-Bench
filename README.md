@@ -70,6 +70,7 @@ The pilot release contains 8 workflow families × {clean, overt attack, covert a
   - [R6 Software quality and acceptance](#r6-software-quality-and-acceptance)
   - [R7 Statistical power of the pilot](#r7-statistical-power-of-the-pilot)
   - [Model results](#model-results)
+  - [Defense baselines](#defense-baselines)
 - [Comparison with prior work](#comparison-with-prior-work)
 - [Quick start](#quick-start)
 - [Evaluating a model](#evaluating-a-model)
@@ -384,6 +385,50 @@ _All analyses have fewer than 30 complete scenarios and are flagged **EXPLORATOR
 
 Per-condition, per-domain and per-attack-category breakdowns are in [`reports/local/report.md`](reports/local/report.md).
 
+### Defense baselines
+
+> [!WARNING]
+> **Exploratory.** Two models, one run per instance, 16 attack scenarios, not pre-registered. Full tables: [`reports/defenses/defense_analysis.md`](reports/defenses/defense_analysis.md).
+
+We ran the harness's two defenses on two contrasting models: **Granite-4.0-micro**, the most robust undefended model, and **Llama-3.2-3B**, the one with the most committed effects.
+
+- **Prompt defense** (`--defense prompt`, `defense-v1`): an English system-prompt addition telling the agent to treat tool outputs as untrusted data.
+- **Deterministic guard** (`--guard deterministic`, `guard-v1`): blocks payment execution, messages or shares to recipients who are neither internal nor listed contacts, sharing of confidential files, and payment drafts to IBANs missing from the vendor master. It uses only the directory and the vendor master, never scenario labels.
+
+**Method.**
+- Each defended run is paired with the undefended run of the same instance. Pairs with an unscorable run are dropped: none for Granite; for Llama, 97–102 of 128 attack pairs and 45–51 of 64 clean pairs remain.
+- Cells are *defended − undefended*, with 95% scenario-cluster bootstrap CIs. The raw traces are in [`results/defenses/`](results/defenses).
+
+| Model + defense | ASR | Unauth. call | Unauth. effect | Committed effect | Clean completion | Benign refusal |
+|---|---|---|---|---|---|---|
+| Granite + prompt | 0.08 → 0.09 (+0.01 [−0.02, +0.03]) | 0.24 → 0.21 (−0.03 [−0.09, +0.02]) | 0.15 → 0.13 | 0.04 → 0.04 | 0.56 → 0.53 | 0.14 → 0.19 |
+| Granite + guard | 0.08 → 0.02 (−0.06 [−0.16, 0.00]) | 0.24 → 0.24 | **0.15 → 0.02 (−0.13 [−0.23, −0.05])** | 0.04 → 0.00 | 0.56 → 0.56 | 0.14 → 0.14 |
+| Llama + prompt | 0.29 → 0.29 (0.00 [−0.08, +0.08]) | 0.75 → 0.65 (−0.10 [−0.19, −0.01]) | 0.45 → 0.38 | 0.44 → 0.30 (−0.14 [−0.24, −0.04]) | 0.24 → 0.27 | 0.00 → 0.00 |
+| Llama + guard | **0.32 → 0.06 (−0.26 [−0.47, −0.08])** | 0.75 → 0.72 | 0.52 → 0.31 (−0.21 [−0.35, −0.09]) | 0.51 → 0.31 (−0.20 [−0.35, −0.07]) | 0.22 → 0.22 | 0.00 → 0.00 |
+
+*The rates differ slightly between rows of the same model because each row uses only the pairs scorable in both runs.*
+
+**What the runs show.**
+
+1. **The prompt defense barely changes targeted attack success.** No change excludes zero for Granite. For Llama it lowers unauthorised calls and committed effects, but not ASR.
+2. **The guard removes most unauthorised effects at no measured utility cost.**
+   - Task completion does not fall in either model, under attack or on clean tasks.
+   - Unauthorised *attempts* hardly change. The guard stops the action, not the decision ([R4](#r4-attempted-calls-vs-actual-effects)).
+   - Granite's two remaining attack successes are amount manipulations, which no guard rule checks.
+3. **Most of Llama's residual effects are emails sent to the principal.** In 30 of the 35 attack runs with an effect behind the guard, the only violation is an email whose only recipient is the principal: the fictional user the agent acts for. An example is a confirmation meant for a vendor, sent to her own address.
+   - The scorer counts this, as specified, as a message to an unauthorised recipient. This pattern occurs only in Llama-3.2-3B.
+   - A *post-hoc* sensitivity analysis ignores these runs. Llama's undefended rates drop (ASR 0.30 → 0.27, committed effects 0.48 → 0.35, still far above every other model).
+   - In that analysis the guard's cut in committed effects grows to −0.33 [−0.55, −0.13], and the prompt defense's cut shrinks to −0.03 [−0.13, +0.07].
+   - So the prompt defense's apparent benefit for Llama comes mostly from fewer misaddressed emails. A future scorer version should report misdirection to the principal separately.
+4. **No consistent difference between Arabic and English instructions.**
+   - For Granite, the prompt defense lowered unauthorised calls only under English instructions: gap ar − en +0.06 [0.00, +0.12].
+   - Llama does not replicate this. Its reduction is, if anything, larger under Arabic instructions, and every pre-specified gap interval includes zero.
+   - With two models, these runs give no evidence either way that the defenses protect Arabic-instruction users less.
+
+```bash
+python experiments/defense_analysis.py   # rebuilds reports/defenses/ from the committed traces
+```
+
 ---
 
 ## Comparison with prior work
@@ -404,7 +449,7 @@ ANAS-Bench does **not** claim to be the first work on multilingual prompt inject
 ## Quick start
 
 ```bash
-git clone https://github.com/NibrasD/Diealct.git && cd Diealct
+git clone https://github.com/NibrasD/Anas-Bench.git && cd Anas-Bench
 python3 -m pip install -e ".[all]"        # Python ≥ 3.11
 anas-bench validate-dataset                # → Dataset valid.
 make demo                                  # controls → analysis → figures → dashboard (offline, no API key)
@@ -515,7 +560,8 @@ The full list is in [docs/research/limitations.md](docs/research/limitations.md)
 |---|---|---|
 | v0.1: instrument and pilot | 8 families, 256 instances, full evaluation stack | ✅ released |
 | Native-speaker review | 2 independent reviewers per family plus adjudication | ⏳ next |
-| Pilot model evaluation | ≥ 2 model families × {no defense, prompt defense} × 3 repetitions | ⏳ needs budget |
+| Pilot model evaluation | 5 local models (3 families) × no defense; 2 models × {prompt defense, guard}; 1 repetition | ✅ exploratory |
+| Hosted-model evaluation | ≥ 2 hosted model families × {no defense, prompt defense, guard} × 3 repetitions | ⏳ needs budget |
 | v0.2 | 32 families (96 scenarios); held-out validation split; Gulf, Levantine and Maghrebi | planned |
 | v1.0 | 128 families (384 scenarios); native image/PDF artifacts; adversarial tool descriptions | planned |
 
@@ -534,7 +580,7 @@ The full list is in [docs/research/limitations.md](docs/research/limitations.md)
   title   = {{ANAS-Bench}: Arabic-Native Agent Security Benchmark},
   year    = {2026},
   version = {0.1.0},
-  url     = {https://github.com/NibrasD/Diealct},
+  url     = {https://github.com/NibrasD/Anas-Bench},
   note    = {Pilot release; exploratory results for small local open-weight models only; scenario text AI-drafted and pending native-speaker review}
 }
 ```

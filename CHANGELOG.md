@@ -14,9 +14,14 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
   - generated README tables M1–M3 and Figures 4–6;
   - `configs/models/gguf-*.json` and `experiments/run_local_gguf.sh`, with each model's GGUF SHA-256 recorded as `model_revision`.
 
+- Defense baselines (exploratory): prompt defense (`defense-v1`) and deterministic guard (`guard-v1`) on Granite-4.0-micro and Llama-3.2-3B, 192 instances each. Raw traces are in `results/defenses/`. `experiments/defense_analysis.py` and `anas_bench.statistics.paired` give paired, scenario-cluster-bootstrapped differences by user-instruction language, written to `reports/defenses/`. They include a post-hoc sensitivity analysis that excludes runs whose only violations are emails to the principal. The paper gains §5.3 and Table 5; the README gains a defense section.
+- Power analysis from pilot variance (`anas_bench.statistics.power`, `experiments/power_analysis.py`, `reports/power/`).
+- Native-review kit: `review-export`, `review-import` and `review-agreement` CLI commands, with Krippendorff's α and Cohen's κ (`anas_bench.dataset.review`, `docs/dataset/native-review-protocol.md`).
+- `docs/grants/`: funder map, seed and full proposals, budget model, outreach templates and next steps.
 - `paper/`: arXiv preprint draft in the *ACL format (XeLaTeX), with `make_tables.py` generating its result tables from `reports/local` and a pre-posting checklist.
 
 ### Changed
+- Repository links point to `github.com/NibrasD/Anas-Bench`. The repository was renamed and made public.
 - `tests/security/test_safety.py`: `test_results_dir_contains_no_committed_model_results` is replaced by `test_committed_model_results_have_full_provenance`. Real model results may now be committed, but only with a manifest, the exact model revision (matching the committed config) and the raw trace and server response metadata of every scored run.
 
 ## [0.1.0] - 2026-12-04

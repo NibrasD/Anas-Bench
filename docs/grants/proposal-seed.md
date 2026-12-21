@@ -8,7 +8,7 @@ items marked [APPLICANT] before submitting.*
 agreed.]
 **Requested:** [APPLICANT: amount from [budget.md](budget.md), seed column]
 **Duration:** 6 months
-**Code and data:** https://github.com/NibrasD/Diealct [APPLICANT: make it public before submitting]
+**Code and data:** https://github.com/NibrasD/Anas-Bench
 **Preprint:** [APPLICANT: arXiv identifier after posting `paper/`]
 
 ## 1. Problem
@@ -53,7 +53,17 @@ eight language versions of a scenario differ only in the factor being varied.
    with English.
 4. Model family matters more than size. Granite at 3B beats Qwen2.5-7B on most security and utility metrics, but refuses benign tasks more often.
 
-[TO ADD WHEN AVAILABLE: prompt-defense and guard results on two models. The runs were in progress on 2026-12-20.]
+**First defense baselines** (exploratory, Granite-4.0-micro and Llama-3.2-3B, paired runs):
+
+5. A deterministic tool-call guard removes most unauthorised effects at no measured utility cost. With the guard,
+   unauthorised effects fall from 0.15 to 0.02 for Granite, and targeted attack success falls from 0.32 to 0.06
+   for Llama (−0.26 [−0.47, −0.08]).
+6. A prompt-level defense barely changes targeted attack success (+0.01 and 0.00).
+7. We found no consistent difference between Arabic and English instructions in how much either defense helps. The
+   intervals are wide, and testing this properly is one aim of this proposal.
+8. The defense runs also exposed a measurement issue that the next scorer version will fix. Most of Llama's
+   remaining violations are emails addressed to the user herself, and the scorer counts these as unauthorised
+   recipients. Details are in the paper, §5.3.
 
 ## 3. Why the pilot is not enough
 

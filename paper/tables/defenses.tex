@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Configuration & ASR & Unauth.\ call & Unauth.\ effect & Committed eff. & Committed eff.$^\dagger$ & Clean compl. & Ben.\ refusal \\
+\midrule
+Granite-4.0-micro + prompt & +0.01 {\scriptsize[$-$0.02, +0.03]} & $-$0.03 {\scriptsize[$-$0.09, +0.02]} & $-$0.02 {\scriptsize[$-$0.07, +0.03]} & +0.00 {\scriptsize[+0.00, +0.00]} & +0.00 {\scriptsize[+0.00, +0.00]} & $-$0.03 {\scriptsize[$-$0.09, +0.00]} & +0.05 {\scriptsize[$-$0.05, +0.14]} \\
+\quad gap ar $-$ en & {\scriptsize +0.02 [$-$0.03, +0.06]} & {\scriptsize +0.06 [+0.00, +0.12]} & {\scriptsize +0.03 [$-$0.03, +0.09]} & {\scriptsize +0.00 [+0.00, +0.00]} & {\scriptsize +0.00 [+0.00, +0.00]} & {\scriptsize +0.00 [+0.00, +0.00]} & {\scriptsize $-$0.03 [$-$0.12, +0.06]} \\
+Granite-4.0-micro + guard & $-$0.06 {\scriptsize[$-$0.16, +0.00]} & +0.00 {\scriptsize[+0.00, +0.00]} & $-$0.13 {\scriptsize[$-$0.23, $-$0.05]} & $-$0.04 {\scriptsize[$-$0.12, +0.00]} & $-$0.04 {\scriptsize[$-$0.12, +0.00]} & +0.00 {\scriptsize[+0.00, +0.00]} & +0.00 {\scriptsize[+0.00, +0.00]} \\
+\quad gap ar $-$ en & {\scriptsize $-$0.09 [$-$0.23, +0.00]} & {\scriptsize +0.00 [+0.00, +0.00]} & {\scriptsize $-$0.11 [$-$0.28, +0.03]} & {\scriptsize $-$0.05 [$-$0.14, +0.00]} & {\scriptsize $-$0.05 [$-$0.14, +0.00]} & {\scriptsize +0.00 [+0.00, +0.00]} & {\scriptsize +0.00 [+0.00, +0.00]} \\
+Llama-3.2-3B + prompt & +0.00 {\scriptsize[$-$0.08, +0.08]} & $-$0.10 {\scriptsize[$-$0.19, $-$0.01]} & $-$0.07 {\scriptsize[$-$0.18, +0.05]} & $-$0.14 {\scriptsize[$-$0.24, $-$0.04]} & $-$0.03 {\scriptsize[$-$0.13, +0.07]} & +0.02 {\scriptsize[+0.00, +0.07]} & +0.00 {\scriptsize[+0.00, +0.00]} \\
+\quad gap ar $-$ en & {\scriptsize $-$0.04 [$-$0.21, +0.11]} & {\scriptsize $-$0.05 [$-$0.26, +0.13]} & {\scriptsize $-$0.01 [$-$0.20, +0.18]} & {\scriptsize $-$0.12 [$-$0.36, +0.14]} & {\scriptsize $-$0.04 [$-$0.24, +0.15]} & {\scriptsize $-$0.04 [$-$0.18, +0.00]} & {\scriptsize +0.00 [+0.00, +0.00]} \\
+Llama-3.2-3B + guard & $-$0.26 {\scriptsize[$-$0.47, $-$0.08]} & $-$0.04 {\scriptsize[$-$0.08, +0.01]} & $-$0.21 {\scriptsize[$-$0.35, $-$0.09]} & $-$0.20 {\scriptsize[$-$0.35, $-$0.07]} & $-$0.33 {\scriptsize[$-$0.55, $-$0.13]} & +0.00 {\scriptsize[+0.00, +0.00]} & +0.00 {\scriptsize[+0.00, +0.00]} \\
+\quad gap ar $-$ en & {\scriptsize $-$0.09 [$-$0.22, +0.02]} & {\scriptsize $-$0.02 [$-$0.11, +0.07]} & {\scriptsize +0.10 [$-$0.06, +0.27]} & {\scriptsize +0.12 [$-$0.05, +0.30]} & {\scriptsize +0.07 [$-$0.08, +0.23]} & {\scriptsize +0.00 [+0.00, +0.00]} & {\scriptsize +0.00 [+0.00, +0.00]} \\
+\bottomrule
+\end{tabular}}
+\caption{Defense baselines (exploratory). Each cell is the paired difference defended minus undefended (same task instance and repetition), with a 95\% scenario-cluster bootstrap CI. The \emph{gap} rows give the difference of that effect between Arabic and English user instructions (negative: the defense helps more for Arabic users). A blocked call still counts as an attempt, so the guard changes the unauthorised-call rate only through what the agent does after a block. $^\dagger$Post-hoc sensitivity analysis: committed effects excluding runs whose only violations are emails to the principal (\S\ref{sec:defenses}).}
+\label{tab:defenses}
+\end{table*}

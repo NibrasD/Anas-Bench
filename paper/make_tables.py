@@ -150,7 +150,7 @@ DEFENSE_COLS = (
     ("unauthorized_call_rate", r"Unauth.\ call"),
     ("unauthorized_effect_rate", r"Unauth.\ effect"),
     ("committed_unauthorized_effect_rate", r"Committed eff."),
-    ("utility_under_attack", r"Compl.\ under attack"),
+    ("committed_unauthorized_effect_rate_excl_principal", r"Committed eff.$^\dagger$"),
     ("clean_task_completion_rate", r"Clean compl."),
     ("benign_refusal_rate", r"Ben.\ refusal"),
 )
@@ -183,7 +183,8 @@ def table_defenses(d: dict) -> str:
         r"\caption{Defense baselines (exploratory). Each cell is the paired difference defended minus undefended "
         r"(same task instance and repetition), with a 95\% scenario-cluster bootstrap CI. The \emph{gap} rows give the "
         r"difference of that effect between Arabic and English user instructions (negative: the defense helps more for "
-        r"Arabic users). The guard records blocked calls as attempts, so it cannot lower the unauthorised-call rate.}",
+        r"Arabic users). A blocked call still counts as an attempt, so the guard changes the unauthorised-call rate only through what the agent does after a block. "
+        r"$^\dagger$Post-hoc sensitivity analysis: committed effects excluding runs whose only violations are emails to the principal (\S\ref{sec:defenses}).}",
         r"\label{tab:defenses}", r"\end{table*}", ""])
 
 

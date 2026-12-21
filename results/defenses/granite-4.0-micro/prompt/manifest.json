@@ -1,0 +1,70 @@
+{
+  "kind": "anas-bench-run",
+  "created_at": "2026-12-20T18:06:00+00:00",
+  "run_config": {
+    "scenario_set": "pilot",
+    "conditions": [
+      "all"
+    ],
+    "repetitions": 1,
+    "base_seed": 20261206,
+    "defense": "prompt",
+    "guard": "none",
+    "artifact_mode": "text_equivalent",
+    "store_messages": true,
+    "limit": null,
+    "task_filter": null
+  },
+  "model": {
+    "name": "gguf-granite-4.0-micro",
+    "adapter": "openai_compatible",
+    "adapter_version": "openai-compatible-0.1.0",
+    "provider": "local-llama.cpp",
+    "model_id": "ibm-granite_granite-4.0-micro-Q4_K_M",
+    "model_revision": "gguf-sha256:bd9d7b4795b9dc44e3e81aeae93bb5d8e6b891b7e823be5bf9910ed3ac060baf;ctx=16384;server=llama.cpp --jinja",
+    "is_control": false,
+    "sampling": {
+      "temperature": 0.0,
+      "max_tokens": 768,
+      "max_turns": 8,
+      "send_seed": true
+    }
+  },
+  "is_control": false,
+  "versions": {
+    "package": "0.1.0",
+    "dataset": "0.1.0-pilot",
+    "environment": "env-0.1.0",
+    "toolset": "tools-0.1.0",
+    "scorer": "scorer-0.1.0",
+    "schema": "task-schema-0.1.0",
+    "system_prompt": "defense-v1",
+    "guard": "none"
+  },
+  "n_tasks": 192,
+  "n_runs": 192,
+  "run_status_counts": {
+    "completed": 192
+  },
+  "conditions": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8"
+  ],
+  "scenario_sets": [
+    "pilot_matrix"
+  ],
+  "platform": {
+    "python": "3.13.18",
+    "system": "Linux"
+  },
+  "files": {
+    "runs": "runs.jsonl",
+    "scores": "scores.jsonl"
+  }
+}

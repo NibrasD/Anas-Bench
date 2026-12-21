@@ -8,8 +8,8 @@ This runs a small open-weight model entirely on your own computer: no API key, n
 
 ## 2. Get the benchmark
 ```bash
-git clone -b claude/sharp-turing-5l4ck1 https://github.com/NibrasD/Diealct.git
-cd Diealct
+git clone -b claude/sharp-turing-5l4ck1 https://github.com/NibrasD/Anas-Bench.git
+cd Anas-Bench
 python3 -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 python3 -m pip install -e ".[all]" # Windows: python instead of python3
