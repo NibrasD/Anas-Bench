@@ -34,10 +34,13 @@ the README tables. Numbers in the prose were copied from those tables and from t
 - [x] Author block: Mostafa Lotfy, CEO, mehnalabs (`mostafalotfy@mehnalabs.com`), matching the arXiv account.
 - [ ] Read the whole paper and confirm every statement. The "Use of AI assistants" paragraph states that the
       author reviewed the outputs, so this must be true before posting.
-- [ ] Check the remaining `[NV]` fields in `references.bib`: the AgentDojo venue, Holm (1979) and the Granite
-      model-card year. All other entries were checked on 2026-12-17 against the arXiv API, the ACL Anthology
-      and Crossref.
+- [ ] Check Holm (1979) against the journal: it is the only `[NV]` entry left in `references.bib`. AgentDojo and
+      the Granite model card were verified on 2026-12-20, and all other entries on 2026-12-17, against the arXiv
+      API, the ACL Anthology, Crossref and Hugging Face.
 - [ ] Optionally read MAMORI (IEEE IDAP 2026). The paper cites it by title only, because its full text could not be read.
-- [ ] Make the repository public, or change the availability URL, before posting.
+- [x] Repository public at `github.com/NibrasD/Anas-Bench` (the availability URL in the paper).
+- [x] Pre-posting review (2026-12-24): every number in the text checked against `reports/`, and the abstract cut
+      to 1,835 characters to fit arXiv's 1,920-character limit. Paste `paper/arxiv-abstract.txt` into the arXiv
+      abstract field.
 - [ ] Choose the arXiv categories (likely cs.CL with cs.CR cross-list) and check whether an endorsement is needed.
 - [ ] Optional for v2: native-review sample, Arabic system-prompt condition, dialect extension, repetitions.
