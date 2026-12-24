@@ -42,5 +42,5 @@ the README tables. Numbers in the prose were copied from those tables and from t
 - [x] Pre-posting review (2026-12-24): every number in the text checked against `reports/`, and the abstract cut
       to 1,835 characters to fit arXiv's 1,920-character limit. Paste `paper/arxiv-abstract.txt` into the arXiv
       abstract field.
-- [ ] Choose the arXiv categories (likely cs.CL with cs.CR cross-list) and check whether an endorsement is needed.
+- [ ] Submit from the author's arXiv account, following `paper/arxiv-submission.md` (cs.CL primary, cs.CR cross-list, CC BY 4.0, every metadata field). If arXiv asks for an endorsement, the steps are there too.
 - [ ] Optional for v2: native-review sample, Arabic system-prompt condition, dialect extension, repetitions.

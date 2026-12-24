@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex >/dev/null
 OUT=$(mktemp -d)
 mkdir -p "$OUT/figures" "$OUT/tables"
-cp main.tex main.bbl acl.sty acl_natbib.bst references.bib arabic_example.pdf "$OUT/"
+cp main.tex main.bbl acl.sty arabic_example.pdf "$OUT/"   # the .bbl replaces references.bib and the .bst on arXiv
 for f in $(grep -o "figures/[A-Za-z0-9_]*\.png" main.tex | sort -u); do cp "$f" "$OUT/figures/"; done
 cp tables/*.tex "$OUT/tables/"
 # arXiv runs pdfLaTeX twice with the supplied .bbl; reproduce that here.
